@@ -436,7 +436,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <script src="js/navbar.js"></script>
-<link rel="stylesheet" href="landing-page/css/landingpage.min_v%3D1794482963.css?v=20261231">
+<link rel="stylesheet" href="landing-page/css/landingpage.min_v%3D1794482963.css?v=20261231b">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
  <defs>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></symbol>
@@ -549,10 +549,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
              (which never interacts) finishes before any video byte moves. Save-Data / slow
              connections / reduced-motion users keep the poster and load no video bytes.
              H.264 MP4 only (VP9 at a matching size was visibly worse — VMAF 86 vs 97). -->
+        <video id="heroBgIntro" class="banner-bg-video banner-bg-video--intro" muted="" playsinline="" preload="none" poster="landing-page/videos/banner-video-poster.avif" data-mp4="landing-page/videos/banner-intro-1080.mp4" data-mp4-sm="landing-page/videos/banner-intro-720.mp4" aria-hidden="true" tabindex="-1"></video>
+        <video id="heroBgLoop" class="banner-bg-video banner-bg-video--loop" muted="" playsinline="" preload="none" loop="" data-mp4="landing-page/videos/banner-loop-1080.mp4" data-mp4-sm="landing-page/videos/banner-loop-720.mp4" aria-hidden="true" tabindex="-1"></video>
+        <!-- Ambient paw scatter top + center sides (shared .letter-bg-paw pattern) -->
+        <div class="banner-section-paws" aria-hidden="true">
+            <span class="letter-bg-paw banner-paw-a"></span>
+            <span class="letter-bg-paw banner-paw-b"></span>
+            <span class="letter-bg-paw banner-paw-c"></span>
+            <span class="letter-bg-paw banner-paw-d"></span>
+            <span class="letter-bg-paw banner-paw-e"></span>
+            <span class="letter-bg-paw banner-paw-f"></span>
+        </div>
         <div class="container">
             <div class="banner-wrapper">
                 <div class="banner-content">
-                    <div class="banner-trust-pill"><span class="banner-trust-dot" aria-hidden="true"></span>HIPAA-Compliant Telehealth · Licensed in All 50 States + DC</div>
                     <!-- Hero copy + CTAs follow the redesign template: sentence-case headline,
                          primary (paw + arrow) and outline buttons, check-mark refund line. -->
                     <h1>Get a legitimate <span class="keyword-highlight">ESA letter</span> in 24 hours</h1>
@@ -2441,7 +2451,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </form>
 
             <form id="otp_form" class="otpForm" action="#" method="post">
-                <div class="headImgWrapper" id="headImgWrapper" data-src="https://www.realesaletter.com/shared/authModal/images/otp-popup-head.gif">
+                <div class="headImgWrapper" id="headImgWrapper" data-src="shared/authModal/images/otp-popup-head.gif">
                     <div class="headImgSkeleton" id="headImgSkeleton"></div>
                 </div>
                 <p class="formHead">Check Your Email to Verify Your Account</p>

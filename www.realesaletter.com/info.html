@@ -192,7 +192,6 @@
   </header>
 
   <section class="pg-hero">
-    <span class="pg-pill" id="infoCategory">RealESALetter.com Resource Hub</span>
     <h1 id="infoTitle">Clinical Information &amp; Resources</h1>
     <p id="infoSubtitle">Evidence-based ESA housing guides, clinical standards, client policies, and support resources — all verified by licensed mental health professionals.</p>
   </section>
@@ -524,14 +523,14 @@
 
       if (entry) {
         document.title = entry.title.replace(/&amp;/g, '&') + ' | RealESALetter.com';
-        catEl.textContent = entry.cat;
+        if (catEl) catEl.textContent = entry.cat;
         titleEl.innerHTML = entry.title;
         subEl.textContent = entry.sub;
         bodyEl.innerHTML = entry.body;
       } else {
         const readable = rawSlug.replace(/[-_]+/g, ' ').replace(/\b\w/g, function (m) { return m.toUpperCase(); });
         document.title = readable + ' | RealESALetter.com';
-        catEl.textContent = 'ESA Resource Guide';
+        if (catEl) catEl.textContent = 'ESA Resource Guide';
         titleEl.textContent = readable;
         subEl.textContent = 'Clinical guidance and Fair Housing Act information from RealESALetter.com.';
         bodyEl.innerHTML =

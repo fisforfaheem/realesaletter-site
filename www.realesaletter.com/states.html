@@ -193,7 +193,6 @@
   </header>
 
   <section class="pg-hero" id="heroSection">
-    <span class="pg-pill" id="heroPill">All 50 States + Washington, DC · Updated 2026</span>
     <h1 id="heroTitle">State-by-State ESA &amp; PSD Laws Directory</h1>
     <p id="heroDesc">Federal Fair Housing Act protections apply nationwide, while certain states enforce specific clinical relationship rules and landlord verification guidelines. Select your state below for tailored compliance details.</p>
   </section>
@@ -315,7 +314,8 @@
           laws: name + ' ESA & Assistance Animal Laws (2026)'
         };
         document.title = typeLabels[type] + ' | RealESALetter.com';
-        document.getElementById('heroPill').textContent = name + ' (' + abbr + ') · Active State-Licensed LMHPs Available';
+        const heroPillEl = document.getElementById('heroPill');
+        if (heroPillEl) heroPillEl.textContent = name + ' (' + abbr + ') · Active State-Licensed LMHPs Available';
         document.getElementById('heroTitle').textContent = typeLabels[type];
         document.getElementById('heroDesc').textContent =
           'Understand your housing accommodations, pet fee exemptions, landlord verification standards, and clinician licensing rules in ' + name + '.';
