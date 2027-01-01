@@ -1,0 +1,16 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Back letter (offset, navy outline) -->
+<rect x="6.5" y="4.5" width="19" height="24" rx="2.5" fill="#FFF6EE" stroke="#0E145F" stroke-width="1.8"/>
+<line x1="10.5" y1="9.5" x2="21.5" y2="9.5" stroke="#0E145F" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="10.5" y1="13.5" x2="21.5" y2="13.5" stroke="#0E145F" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="10.5" y1="17.5" x2="17.5" y2="17.5" stroke="#0E145F" stroke-width="1.6" stroke-linecap="round"/>
+<!-- Front letter (offset down-right, navy outline) -->
+<rect x="14.5" y="11.5" width="19" height="24" rx="2.5" fill="#FFFFFF" stroke="#0E145F" stroke-width="1.8"/>
+<line x1="18.5" y1="16.5" x2="29.5" y2="16.5" stroke="#0E145F" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="18.5" y1="20.5" x2="29.5" y2="20.5" stroke="#0E145F" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="18.5" y1="24.5" x2="25.5" y2="24.5" stroke="#0E145F" stroke-width="1.6" stroke-linecap="round"/>
+<!-- "+" bundle badge (orange) -->
+<circle cx="31" cy="9" r="6.5" fill="#FF5B2E"/>
+<line x1="31" y1="5.5" x2="31" y2="12.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="27.5" y1="9" x2="34.5" y2="9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
