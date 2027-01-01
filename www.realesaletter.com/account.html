@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Account Portal | RealESALetter</title>
+  <meta name="description" content="Sign in or create an account to manage your Emotional Support Animal (ESA) and Psychiatric Service Dog (PSD) assessments, letter status, and clinical documentation.">
+  <link rel="icon" type="image/x-icon" sizes="any" href="favicon_v%3D7.ico">
+  <link rel="icon" type="image/svg+xml" href="images/favicon_v%3D7.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon_v%3D7.png">
+  <link rel="preload" href="fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="fonts/Literata-Regular.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="css/style.min_v%3D1789711723.css?v=20261231">
+  <link rel="stylesheet" href="css/pages.css?v=20261231">
+  <style>
+    :root {
+      --mcw-pine: #133A2E;
+      --mcw-pine-dark: #0D2A21;
+      --mcw-terracotta: #C85A32;
+      --mcw-terracotta-hover: #B04B26;
+      --mcw-alabaster: #FAF8F4;
+      --mcw-sage: #EDF3F0;
+      --mcw-emerald: #1D7A4E;
+      --mcw-ink: #1C2622;
+      --mcw-muted: #52635C;
+      --mcw-border: #DCE5E0;
+      --mcw-surface: #FFFFFF;
+      --mcw-shadow: 0 12px 32px rgba(19, 58, 46, 0.08);
+      --mcw-radius: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body.acct-page {
+      margin: 0;
+      background: var(--mcw-alabaster);
+      color: var(--mcw-ink);
+      font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .acct-heading,
+    h1, h2, h3 {
+      font-family: 'Literata', Georgia, 'Times New Roman', serif;
+      color: var(--mcw-pine);
+      margin-top: 0;
+    }
+
+    /* Top Navigation */
+    .acct-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 244, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--mcw-border);
+    }
+
+    .acct-nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .acct-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .acct-logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .acct-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .acct-nav-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--mcw-pine);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .acct-nav-links a:hover {
+      background: var(--mcw-sage);
+    }
+
+    .acct-nav-links a.is-active {
+      background: var(--mcw-pine);
+      color: #FFFFFF;
+    }
+
+    .acct-nav-toggle {
+      display: none;
+      background: var(--mcw-surface);
+      border: 1px solid var(--mcw-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: var(--mcw-pine);
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .acct-main {
+      flex: 1;
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    /* Auth View */
+    .acct-auth-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+      gap: 40px;
+      align-items: start;
+      margin-top: 8px;
+    }
+
+    .acct-auth-intro {
+      padding: 16px 8px 16px 0;
+    }
+
+    .acct-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--mcw-sage);
+      color: var(--mcw-pine);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .acct-eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mcw-emerald);
+    }
+
+    .acct-auth-intro h1 {
+      font-size: clamp(2rem, 3.2vw, 2.65rem);
+      line-height: 1.18;
+      margin-bottom: 16px;
+    }
+
+    .acct-auth-intro p {
+      font-size: 1.05rem;
+      color: var(--mcw-muted);
+      margin-bottom: 28px;
+      max-width: 52ch;
+    }
+
+    .acct-trust-list {
+      display: grid;
+      gap: 14px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .acct-trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--mcw-surface);
+      border: 1px solid var(--mcw-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .acct-trust-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--mcw-sage);
+      color: var(--mcw-emerald);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .acct-trust-item strong {
+      display: block;
+      color: var(--mcw-pine);
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    .acct-trust-item span {
+      display: block;
+      color: var(--mcw-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Auth Card */
+    .acct-card {
+      background: var(--mcw-surface);
+      border: 1px solid var(--mcw-border);
+      border-radius: var(--mcw-radius);
+      box-shadow: var(--mcw-shadow);
+      overflow: hidden;
+    }
+
+    .acct-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--mcw-sage);
+      padding: 6px;
+      gap: 6px;
+    }
+
+    .acct-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--mcw-pine);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .acct-tab-btn.is-active {
+      background: var(--mcw-surface);
+      color: var(--mcw-pine);
+      box-shadow: 0 2px 8px rgba(19, 58, 46, 0.1);
+    }
+
+    .acct-card-body {
+      padding: 28px;
+    }
+
+    .acct-alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .acct-alert.is-visible {
+      display: block;
+    }
+
+    .acct-alert.is-success {
+      background: #E8F5EE;
+      color: var(--mcw-emerald);
+      border: 1px solid #BCE2CC;
+    }
+
+    .acct-alert.is-error {
+      background: #FDF0EC;
+      color: #A83B1B;
+      border: 1px solid #F2C3B5;
+    }
+
+    .acct-form-group {
+      margin-bottom: 16px;
+    }
+
+    .acct-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .acct-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--mcw-pine);
+      margin-bottom: 6px;
+    }
+
+    .acct-input,
+    .acct-select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--mcw-border);
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--mcw-ink);
+      font-size: 0.96rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .acct-input:focus,
+    .acct-select:focus {
+      outline: none;
+      border-color: var(--mcw-pine);
+      box-shadow: 0 0 0 3px rgba(19, 58, 46, 0.12);
+    }
+
+    .acct-checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--mcw-muted);
+      margin: 14px 0 18px;
+    }
+
+    .acct-checkbox-row input {
+      margin-top: 3px;
+      accent-color: var(--mcw-pine);
+    }
+
+    .acct-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      font-family: inherit;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
+    }
+
+    .acct-btn:active {
+      transform: translateY(1px);
+    }
+
+    .acct-btn-primary {
+      background: var(--mcw-terracotta);
+      color: #FFFFFF;
+    }
+
+    .acct-btn-primary:hover {
+      background: var(--mcw-terracotta-hover);
+      color: #FFFFFF;
+    }
+
+    .acct-btn-pine {
+      background: var(--mcw-pine);
+      color: #FFFFFF;
+    }
+
+    .acct-btn-pine:hover {
+      background: var(--mcw-pine-dark);
+      color: #FFFFFF;
+    }
+
+    .acct-btn-secondary {
+      background: var(--mcw-sage);
+      color: var(--mcw-pine);
+      border-color: var(--mcw-border);
+    }
+
+    .acct-btn-secondary:hover {
+      background: #E1ECE6;
+      color: var(--mcw-pine);
+    }
+
+    .acct-btn-ghost {
+      background: transparent;
+      color: var(--mcw-pine);
+      border-color: var(--mcw-border);
+    }
+
+    .acct-btn-ghost:hover {
+      background: var(--mcw-sage);
+    }
+
+    .acct-btn-block {
+      width: 100%;
+    }
+
+    .acct-helper-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .acct-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--mcw-terracotta);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .acct-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--mcw-alabaster);
+      border: 1px solid var(--mcw-border);
+      font-size: 0.84rem;
+      color: var(--mcw-muted);
+    }
+
+    /* Dashboard View */
+    .acct-dash-hero {
+      background: var(--mcw-pine);
+      color: #FFFFFF;
+      border-radius: var(--mcw-radius);
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--mcw-shadow);
+    }
+
+    .acct-dash-user {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .acct-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: rgba(237, 243, 240, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      font-family: 'Literata', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .acct-dash-hero h1 {
+      color: #FFFFFF;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      margin-bottom: 4px;
+    }
+
+    .acct-dash-meta {
+      color: rgba(250, 248, 244, 0.82);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .acct-dash-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .acct-btn-signout {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .acct-btn-signout:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .acct-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .acct-stat-card {
+      background: var(--mcw-surface);
+      border: 1px solid var(--mcw-border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .acct-stat-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--mcw-muted);
+      margin-bottom: 6px;
+    }
+
+    .acct-stat-value {
+      font-family: 'Literata', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--mcw-pine);
+    }
+
+    .acct-dash-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .acct-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .acct-section-header h2 {
+      font-size: 1.45rem;
+      margin: 0;
+    }
+
+    .acct-assessments-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .acct-assessment-card {
+      background: var(--mcw-surface);
+      border: 1px solid var(--mcw-border);
+      border-radius: var(--mcw-radius);
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(19, 58, 46, 0.05);
+    }
+
+    .acct-assessment-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--mcw-border);
+    }
+
+    .acct-assessment-title {
+      font-size: 1.18rem;
+      margin: 0 0 4px;
+    }
+
+    .acct-assessment-ref {
+      font-size: 0.86rem;
+      color: var(--mcw-muted);
+    }
+
+    .acct-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .acct-badge--approved {
+      background: #E7F6EE;
+      color: var(--mcw-emerald);
+    }
+
+    .acct-badge--review {
+      background: #FDF2E9;
+      color: var(--mcw-terracotta);
+    }
+
+    .acct-badge--submitted {
+      background: var(--mcw-sage);
+      color: var(--mcw-pine);
+    }
+
+    .acct-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .acct-detail-box {
+      background: var(--mcw-alabaster);
+      border: 1px solid var(--mcw-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .acct-detail-box span {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--mcw-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .acct-detail-box strong {
+      display: block;
+      color: var(--mcw-pine);
+      font-size: 0.95rem;
+    }
+
+    .acct-assessment-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Empty State */
+    .acct-empty {
+      background: var(--mcw-surface);
+      border: 1px dashed #BFD0C7;
+      border-radius: var(--mcw-radius);
+      padding: 44px 28px;
+      text-align: center;
+    }
+
+    .acct-empty-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: var(--mcw-sage);
+      color: var(--mcw-pine);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .acct-empty h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .acct-empty p {
+      color: var(--mcw-muted);
+      max-width: 44ch;
+      margin: 0 auto 22px;
+    }
+
+    .acct-empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Profile Side Panel */
+    .acct-side-card {
+      background: var(--mcw-surface);
+      border: 1px solid var(--mcw-border);
+      border-radius: var(--mcw-radius);
+      padding: 24px;
+    }
+
+    .acct-side-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 14px;
+    }
+
+    /* Printable Summary Modal */
+    .acct-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 42, 33, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .acct-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .acct-modal {
+      background: var(--mcw-surface);
+      border-radius: var(--mcw-radius);
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(13, 42, 33, 0.28);
+      border: 1px solid var(--mcw-border);
+    }
+
+    .acct-modal-header {
+      background: var(--mcw-pine);
+      color: #FFFFFF;
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .acct-modal-header h3 {
+      color: #FFFFFF;
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .acct-modal-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .acct-modal-body {
+      padding: 28px 26px;
+    }
+
+    .acct-letter-sheet {
+      border: 1px solid var(--mcw-border);
+      border-radius: 12px;
+      padding: 24px;
+      background: var(--mcw-alabaster);
+    }
+
+    .acct-letter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 2px solid var(--mcw-pine);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .acct-letter-meta {
+      text-align: right;
+      font-size: 0.85rem;
+      color: var(--mcw-muted);
+    }
+
+    .acct-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Footer */
+    .acct-footer {
+      background: var(--mcw-pine);
+      color: rgba(250, 248, 244, 0.85);
+      margin-top: auto;
+    }
+
+    .acct-footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 36px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .acct-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .acct-footer-links a {
+      color: rgba(250, 248, 244, 0.88);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    .acct-footer-links a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .acct-footer-copy {
+      font-size: 0.85rem;
+      color: rgba(250, 248, 244, 0.68);
+      margin: 6px 0 0;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 920px) {
+      .acct-auth-grid,
+      .acct-dash-layout {
+        grid-template-columns: 1fr;
+      }
+      .acct-stats,
+      .acct-detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .acct-nav-toggle {
+        display: inline-flex;
+      }
+      .acct-nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--mcw-alabaster);
+        border-bottom: 1px solid var(--mcw-border);
+        flex-direction: column;
+        padding: 12px 24px 18px;
+        align-items: stretch;
+      }
+      .acct-nav-links.is-open {
+        display: flex;
+      }
+      .acct-form-row {
+        grid-template-columns: 1fr;
+      }
+      .acct-dash-hero {
+        padding: 24px;
+      }
+    }
+
+    @media print {
+      .acct-header,
+      .acct-footer,
+      .acct-main,
+      .acct-modal-header,
+      .acct-modal-actions {
+        display: none !important;
+      }
+      .acct-modal-backdrop {
+        position: static;
+        background: #FFFFFF;
+        display: block !important;
+        padding: 0;
+      }
+      .acct-modal {
+        box-shadow: none;
+        border: none;
+        max-height: none;
+        max-width: 100%;
+      }
+      .acct-letter-sheet {
+        border: none;
+        background: #FFFFFF;
+      }
+    }
+  </style>
+</head>
+<body class="acct-page">
+  <header class="acct-header">
+    <nav class="acct-nav-inner" aria-label="Primary Navigation">
+      <a href="./" class="acct-logo" aria-label="RealESALetter Home">
+        <img src="images/real-esa-letter-logo.svg" width="134" height="46" alt="RealESALetter">
+      </a>
+      <button type="button" class="acct-nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNavLinks" aria-label="Toggle navigation">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <ul class="acct-nav-links" id="primaryNavLinks">
+        <li><a href="qualify.html">Qualify</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="clinicians.html">Clinicians</a></li>
+        <li><a href="verify.html">Verify</a></li>
+        <li><a href="account.html" class="is-active" aria-current="page">Account</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="acct-main">
+    <!-- SIGNED-OUT VIEW -->
+    <section id="authSection" class="acct-auth-grid" aria-label="Account Authentication">
+      <div class="acct-auth-intro">
+        <span class="acct-eyebrow"><span class="acct-eyebrow-dot"></span> Patient Portal</span>
+        <h1>Manage your ESA &amp; PSD documentation in one secure place.</h1>
+        <p>Sign in or create your patient account to track clinical evaluation status, review submitted pet and state details, and print your assessment summary anytime.</p>
+        <ul class="acct-trust-list">
+          <li class="acct-trust-item">
+            <div class="acct-trust-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            </div>
+            <div>
+              <strong>Licensed Clinicians in All 50 States + DC</strong>
+              <span>Every ESA &amp; PSD evaluation is aligned with Fair Housing Act (FHA) and state telehealth standards.</span>
+            </div>
+          </li>
+          <li class="acct-trust-item">
+            <div class="acct-trust-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+            </div>
+            <div>
+              <strong>Private, On-Domain Session</strong>
+              <span>Your portal profile and assessment drafts are stored locally in your browser with instant access.</span>
+            </div>
+          </li>
+          <li class="acct-trust-item">
+            <div class="acct-trust-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </div>
+            <div>
+              <strong>Printable Letter Summaries</strong>
+              <span>View letter status badges, clinician review details, and printable summaries right from your dashboard.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="acct-card">
+        <div class="acct-tabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" class="acct-tab-btn is-active" id="tabSignIn" role="tab" aria-selected="true" aria-controls="panelSignIn">Sign In</button>
+          <button type="button" class="acct-tab-btn" id="tabSignUp" role="tab" aria-selected="false" aria-controls="panelSignUp">Create Account</button>
+        </div>
+
+        <div class="acct-card-body">
+          <div id="authAlert" class="acct-alert" role="alert" aria-live="polite"></div>
+
+          <!-- Sign In Form -->
+          <form id="panelSignIn" role="tabpanel" aria-labelledby="tabSignIn" novalidate>
+            <div class="acct-form-group">
+              <label class="acct-label" for="signinEmail">Email Address</label>
+              <input class="acct-input" id="signinEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <div class="acct-form-group">
+              <label class="acct-label" for="signinPassword">Password</label>
+              <input class="acct-input" id="signinPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            </div>
+            <div class="acct-helper-row">
+              <span style="color: var(--mcw-muted);">Returning or demo patient?</span>
+              <button type="button" class="acct-link-btn" id="showResetBtn">Forgot password?</button>
+            </div>
+            <button type="submit" class="acct-btn acct-btn-primary acct-btn-block">Sign In to Patient Portal</button>
+            <div class="acct-note">
+              First-time visitor? Enter any email and password (4+ characters) to preview the portal immediately, or switch to <strong>Create Account</strong> to save your full profile.
+            </div>
+          </form>
+
+          <!-- Create Account Form -->
+          <form id="panelSignUp" class="is-hidden" role="tabpanel" aria-labelledby="tabSignUp" novalidate>
+            <div class="acct-form-group">
+              <label class="acct-label" for="signupName">Full Name</label>
+              <input class="acct-input" id="signupName" name="name" type="text" autocomplete="name" placeholder="Jordan Taylor" required>
+            </div>
+            <div class="acct-form-group">
+              <label class="acct-label" for="signupEmail">Email Address</label>
+              <input class="acct-input" id="signupEmail" name="email" type="email" autocomplete="email" placeholder="jordan@example.com" required>
+            </div>
+            <div class="acct-form-row">
+              <div class="acct-form-group">
+                <label class="acct-label" for="signupPhone">Phone (Optional)</label>
+                <input class="acct-input" id="signupPhone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 234-5678">
+              </div>
+              <div class="acct-form-group">
+                <label class="acct-label" for="signupState">State (Optional)</label>
+                <select class="acct-select" id="signupState" name="state">
+                  <option value="">Select state</option>
+                </select>
+              </div>
+            </div>
+            <div class="acct-form-row">
+              <div class="acct-form-group">
+                <label class="acct-label" for="signupPassword">Password</label>
+                <input class="acct-input" id="signupPassword" name="password" type="password" autocomplete="new-password" placeholder="Min. 6 characters" required>
+              </div>
+              <div class="acct-form-group">
+                <label class="acct-label" for="signupPasswordConfirm">Confirm Password</label>
+                <input class="acct-input" id="signupPasswordConfirm" name="password_confirmation" type="password" autocomplete="new-password" placeholder="Re-enter password" required>
+              </div>
+            </div>
+            <label class="acct-checkbox-row">
+              <input type="checkbox" id="signupTerms" required>
+              <span>I agree to create a local patient portal session to manage my ESA/PSD assessments and documentation.</span>
+            </label>
+            <button type="submit" class="acct-btn acct-btn-pine acct-btn-block">Create Patient Account</button>
+          </form>
+
+          <!-- Local Password Reset Panel -->
+          <form id="panelReset" class="is-hidden" novalidate>
+            <h2 style="font-size: 1.15rem; margin-bottom: 8px;">Reset Account Access</h2>
+            <p style="font-size: 0.9rem; color: var(--mcw-muted); margin-top: 0; margin-bottom: 16px;">Enter the email address associated with your local patient account.</p>
+            <div class="acct-form-group">
+              <label class="acct-label" for="resetEmail">Email Address</label>
+              <input class="acct-input" id="resetEmail" type="email" placeholder="you@example.com" required>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button type="submit" class="acct-btn acct-btn-pine" style="flex: 1;">Verify Account</button>
+              <button type="button" class="acct-btn acct-btn-ghost" id="backToSignInBtn">Back</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNED-IN DASHBOARD VIEW -->
+    <section id="dashboardSection" class="is-hidden" aria-label="Patient Portal Dashboard">
+      <div class="acct-dash-hero">
+        <div class="acct-dash-user">
+          <div class="acct-avatar" id="dashAvatar" aria-hidden="true">PT</div>
+          <div>
+            <h1 id="dashWelcome">Welcome back</h1>
+            <p class="acct-dash-meta" id="dashEmail">patient@example.com</p>
+          </div>
+        </div>
+        <div class="acct-dash-actions">
+          <a href="qualify.html" class="acct-btn acct-btn-primary">Start New Assessment</a>
+          <button type="button" class="acct-btn acct-btn-signout" id="signOutBtn">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="acct-stats">
+        <div class="acct-stat-card">
+          <div class="acct-stat-label">Submitted Assessments</div>
+          <div class="acct-stat-value" id="statTotal">0</div>
+        </div>
+        <div class="acct-stat-card">
+          <div class="acct-stat-label">Active / Ready Letters</div>
+          <div class="acct-stat-value" id="statActive">0</div>
+        </div>
+        <div class="acct-stat-card">
+          <div class="acct-stat-label">Portal Status</div>
+          <div class="acct-stat-value" style="color: var(--mcw-emerald); font-size: 1.35rem; padding-top: 6px;">Active &amp; Verified</div>
+        </div>
+      </div>
+
+      <div class="acct-dash-layout">
+        <div id="assessments">
+          <div class="acct-section-header">
+            <h2>Your ESA &amp; PSD Assessments</h2>
+            <a href="qualify.html" class="acct-btn acct-btn-secondary">New Evaluation</a>
+          </div>
+          <div id="assessmentsContainer" class="acct-assessments-list"></div>
+        </div>
+
+        <aside id="profile" class="acct-side-card" aria-label="Patient Profile">
+          <h2 style="font-size: 1.18rem; margin-bottom: 14px;">Patient Profile</h2>
+          <div id="profileAlert" class="acct-alert" role="alert" aria-live="polite"></div>
+          <form id="profileForm" novalidate>
+            <div class="acct-form-group">
+              <label class="acct-label" for="profileName">Full Name</label>
+              <input class="acct-input" id="profileName" type="text" required>
+            </div>
+            <div class="acct-form-group">
+              <label class="acct-label" for="profileEmail">Email Address</label>
+              <input class="acct-input" id="profileEmail" type="email" disabled style="background: var(--mcw-alabaster); color: var(--mcw-muted);">
+            </div>
+            <div class="acct-form-group">
+              <label class="acct-label" for="profilePhone">Phone</label>
+              <input class="acct-input" id="profilePhone" type="tel" placeholder="(555) 234-5678">
+            </div>
+            <div class="acct-form-group">
+              <label class="acct-label" for="profileState">State of Residence</label>
+              <select class="acct-select" id="profileState">
+                <option value="">Select state</option>
+              </select>
+            </div>
+            <button type="submit" class="acct-btn acct-btn-pine acct-btn-block">Save Profile</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Printable Letter Summary Modal -->
+  <div class="acct-modal-backdrop" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="summaryModalTitle">
+    <div class="acct-modal">
+      <div class="acct-modal-header">
+        <h2 id="summaryModalTitle" style="color: #FFFFFF; margin: 0; font-size: 1.2rem;">Clinical Assessment &amp; Letter Summary</h2>
+        <button type="button" class="acct-modal-close" id="closeSummaryModal" aria-label="Close summary">&times;</button>
+      </div>
+      <div class="acct-modal-body">
+        <div class="acct-letter-sheet" id="summaryModalContent"></div>
+        <div class="acct-modal-actions">
+          <button type="button" class="acct-btn acct-btn-ghost" id="closeSummaryBtn">Close</button>
+          <button type="button" class="acct-btn acct-btn-pine" id="printSummaryBtn">Print / Save PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="acct-footer">
+    <div class="acct-footer-inner">
+      <div>
+        <strong style="color: #FFFFFF; font-family: 'Literata', Georgia, serif; font-size: 1.08rem;">RealESALetter Patient Portal</strong>
+        <p class="acct-footer-copy">Fair Housing Act (FHA) compliant documentation &bull; Licensed clinicians across all 50 states + DC.</p>
+      </div>
+      <ul class="acct-footer-links">
+        <li><a href="./">Home</a></li>
+        <li><a href="qualify.html">Qualify</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="clinicians.html">Clinicians</a></li>
+        <li><a href="verify.html">Verify</a></li>
+        <li><a href="account.html">Account</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module">
+    import {
+      signin,
+      signup,
+      logout,
+      sendPasswordReset,
+      getCurrentUser,
+    } from './js/modules/auth.js';
+
+    const US_STATES = [
+      'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut',
+      'Delaware', 'District of Columbia', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois',
+      'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts',
+      'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada',
+      'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota',
+      'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina',
+      'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington',
+      'West Virginia', 'Wisconsin', 'Wyoming'
+    ];
+
+    const authSection = document.getElementById('authSection');
+    const dashboardSection = document.getElementById('dashboardSection');
+    const authAlert = document.getElementById('authAlert');
+    const profileAlert = document.getElementById('profileAlert');
+
+    const tabSignIn = document.getElementById('tabSignIn');
+    const tabSignUp = document.getElementById('tabSignUp');
+    const panelSignIn = document.getElementById('panelSignIn');
+    const panelSignUp = document.getElementById('panelSignUp');
+    const panelReset = document.getElementById('panelReset');
+
+    const summaryModal = document.getElementById('summaryModal');
+    const summaryModalContent = document.getElementById('summaryModalContent');
+
+    function populateStates(selectEl) {
+      US_STATES.forEach((st) => {
+        const opt = document.createElement('option');
+        opt.value = st;
+        opt.textContent = st;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    populateStates(document.getElementById('signupState'));
+    populateStates(document.getElementById('profileState'));
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('primaryNavLinks');
+    navToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    function showAlert(el, message, type) {
+      el.textContent = message;
+      el.className = 'acct-alert is-visible ' + (type === 'success' ? 'is-success' : 'is-error');
+    }
+
+    function clearAlert(el) {
+      el.textContent = '';
+      el.className = 'acct-alert';
+    }
+
+    function switchTab(mode) {
+      clearAlert(authAlert);
+      const isSignIn = mode === 'signin';
+      const isSignUp = mode === 'signup';
+      const isReset = mode === 'reset';
+
+      tabSignIn.classList.toggle('is-active', isSignIn);
+      tabSignIn.setAttribute('aria-selected', String(isSignIn));
+      tabSignUp.classList.toggle('is-active', isSignUp);
+      tabSignUp.setAttribute('aria-selected', String(isSignUp));
+
+      panelSignIn.classList.toggle('is-hidden', !isSignIn);
+      panelSignUp.classList.toggle('is-hidden', !isSignUp);
+      panelReset.classList.toggle('is-hidden', !isReset);
+    }
+
+    tabSignIn.addEventListener('click', () => switchTab('signin'));
+    tabSignUp.addEventListener('click', () => switchTab('signup'));
+    document.getElementById('showResetBtn').addEventListener('click', () => switchTab('reset'));
+    document.getElementById('backToSignInBtn').addEventListener('click', () => switchTab('signin'));
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getInitials(name, email) {
+      const src = (name || email || 'PT').trim();
+      const parts = src.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+      return src.slice(0, 2).toUpperCase();
+    }
+
+    function readAssessments() {
+      try {
+        const raw = localStorage.getItem('rel_assessments');
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+        if (parsed && typeof parsed === 'object') return [parsed];
+        return [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function normalizeAssessment(item, idx) {
+      const typeRaw = item.letter_type || item.letterType || item.type || item.service || 'ESA Housing Letter';
+      const statusRaw = item.status || 'Under Clinical Review';
+      const stateRaw = item.state || item.residence_state || 'Not specified';
+      const petName = item.pet_name || item.petName || (item.pet && item.pet.name) || 'Companion Pet';
+      const petType = item.pet_type || item.petType || item.animal_type || item.animalType || (item.pet && item.pet.type) || 'Dog';
+      const petBreed = item.pet_breed || item.petBreed || item.breed || (item.pet && item.pet.breed) || '';
+      const dateRaw = item.created_at || item.createdAt || item.submitted_at || item.submittedAt || item.date || new Date().toISOString();
+      const refId = item.id || item.reference || item.letter_id || item.letterId || ('REL-' + String(104200 + idx));
+
+      let formattedDate = dateRaw;
+      const parsedDate = new Date(dateRaw);
+      if (!Number.isNaN(parsedDate.getTime())) {
+        formattedDate = parsedDate.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+        });
+      }
+
+      const statusLower = String(statusRaw).toLowerCase();
+      let badgeClass = 'acct-badge--submitted';
+      if (statusLower.includes('approv') || statusLower.includes('issued') || statusLower.includes('active') || statusLower.includes('complete')) {
+        badgeClass = 'acct-badge--approved';
+      } else if (statusLower.includes('review') || statusLower.includes('pending')) {
+        badgeClass = 'acct-badge--review';
+      }
+
+      return {
+        id: refId,
+        type: typeRaw,
+        status: statusRaw,
+        badgeClass,
+        state: stateRaw,
+        petName,
+        petType,
+        petBreed,
+        petSummary: [petName, [petType, petBreed].filter(Boolean).join(' · ')].filter(Boolean).join(' — '),
+        date: formattedDate,
+        clinician: item.clinician || 'State-Licensed Mental Health Professional (LMHP)',
+        notes: item.notes || 'Evaluation submitted via RealESALetter online clinical intake.',
+      };
+    }
+
+    function openSummaryModal(assessment, user) {
+      summaryModalContent.innerHTML = `
+        <div class="acct-letter-top">
+          <div>
+            <strong style="font-family: 'Literata', Georgia, serif; font-size: 1.25rem; color: var(--mcw-pine); display: block;">RealESALetter Clinical Summary</strong>
+            <span style="font-size: 0.88rem; color: var(--mcw-muted);">Fair Housing Act (FHA) Documentation Record</span>
+          </div>
+          <div class="acct-letter-meta">
+            <div><strong>Ref:</strong> ${escapeHtml(assessment.id)}</div>
+            <div><strong>Date:</strong> ${escapeHtml(assessment.date)}</div>
+          </div>
+        </div>
+        <p style="margin: 0 0 14px; font-size: 0.95rem;">
+          <strong>Patient:</strong> ${escapeHtml(user.name)} (${escapeHtml(user.email)})<br>
+          <strong>Letter Type:</strong> ${escapeHtml(assessment.type)}<br>
+          <strong>Status:</strong> ${escapeHtml(assessment.status)}<br>
+          <strong>State of Residence:</strong> ${escapeHtml(assessment.state)}
+        </p>
+        <div class="acct-detail-box" style="background: #FFFFFF; margin-bottom: 16px;">
+          <span>Designated Support Animal</span>
+          <strong>${escapeHtml(assessment.petSummary)}</strong>
+        </div>
+        <p style="margin: 0 0 12px; font-size: 0.92rem; color: var(--mcw-muted);">
+          <strong>Assigned Reviewer:</strong> ${escapeHtml(assessment.clinician)}
+        </p>
+        <p style="margin: 0; font-size: 0.88rem; color: var(--mcw-muted); line-height: 1.6;">
+          ${escapeHtml(assessment.notes)} This summary confirms your on-domain assessment record and can be printed for your personal files or verified via the <a href="verify.html" style="color: var(--mcw-pine); font-weight: 700;">Verification Portal</a>.
+        </p>
+      `;
+      summaryModal.classList.add('is-open');
+    }
+
+    function closeSummaryModal() {
+      summaryModal.classList.remove('is-open');
+    }
+
+    document.getElementById('closeSummaryModal').addEventListener('click', closeSummaryModal);
+    document.getElementById('closeSummaryBtn').addEventListener('click', closeSummaryModal);
+    document.getElementById('printSummaryBtn').addEventListener('click', () => window.print());
+    summaryModal.addEventListener('click', (e) => {
+      if (e.target === summaryModal) closeSummaryModal();
+    });
+
+    function addSampleAssessment(user) {
+      const existing = readAssessments();
+      const sample = {
+        id: 'REL-' + Math.floor(100000 + Math.random() * 900000),
+        letter_type: 'ESA Housing Letter',
+        status: 'Approved & Ready',
+        state: user.state || 'California',
+        pet_name: 'Milo',
+        pet_type: 'Dog',
+        pet_breed: 'Golden Retriever',
+        created_at: new Date().toISOString(),
+        clinician: 'Dr. Elena Vance, LCSW (State-Licensed)',
+        notes: 'Sample FHA-compliant Emotional Support Animal clinical summary generated for portal preview.',
+      };
+      existing.unshift(sample);
+      localStorage.setItem('rel_assessments', JSON.stringify(existing));
+      renderDashboard(user);
+    }
+
+    function renderDashboard(user) {
+      authSection.classList.add('is-hidden');
+      dashboardSection.classList.remove('is-hidden');
+
+      document.getElementById('dashAvatar').textContent = getInitials(user.name, user.email);
+      document.getElementById('dashWelcome').textContent = 'Welcome back, ' + (user.name || 'Patient');
+      document.getElementById('dashEmail').textContent = user.email + (user.state ? ' · ' + user.state : '');
+
+      document.getElementById('profileName').value = user.name || '';
+      document.getElementById('profileEmail').value = user.email || '';
+      document.getElementById('profilePhone').value = user.phone || '';
+      document.getElementById('profileState').value = user.state || '';
+
+      const rawList = readAssessments();
+      const normalized = rawList.map(normalizeAssessment);
+
+      document.getElementById('statTotal').textContent = String(normalized.length);
+      const activeCount = normalized.filter((a) => a.badgeClass === 'acct-badge--approved').length;
+      document.getElementById('statActive').textContent = String(activeCount);
+
+      const container = document.getElementById('assessmentsContainer');
+      container.innerHTML = '';
+
+      if (normalized.length === 0) {
+        container.innerHTML = `
+          <div class="acct-empty">
+            <div class="acct-empty-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            </div>
+            <h3>No assessments submitted yet</h3>
+            <p>Complete our quick clinical pre-evaluation to see if you qualify for an ESA Housing Letter or Psychiatric Service Dog (PSD) letter.</p>
+            <div class="acct-empty-actions">
+              <a href="qualify.html" class="acct-btn acct-btn-primary">Start Free Assessment</a>
+              <button type="button" class="acct-btn acct-btn-secondary" id="loadSampleBtn">Load Sample Assessment</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('loadSampleBtn').addEventListener('click', () => addSampleAssessment(user));
+        return;
+      }
+
+      normalized.forEach((assessment) => {
+        const card = document.createElement('article');
+        card.className = 'acct-assessment-card';
+        card.innerHTML = `
+          <div class="acct-assessment-top">
+            <div>
+              <h3 class="acct-assessment-title">${escapeHtml(assessment.type)}</h3>
+              <div class="acct-assessment-ref">Reference ${escapeHtml(assessment.id)} &bull; Submitted ${escapeHtml(assessment.date)}</div>
+            </div>
+            <span class="acct-badge ${assessment.badgeClass}">${escapeHtml(assessment.status)}</span>
+          </div>
+          <div class="acct-detail-grid">
+            <div class="acct-detail-box">
+              <span>State</span>
+              <strong>${escapeHtml(assessment.state)}</strong>
+            </div>
+            <div class="acct-detail-box">
+              <span>Pet Name &amp; Type</span>
+              <strong>${escapeHtml(assessment.petName)} (${escapeHtml(assessment.petType)})</strong>
+            </div>
+            <div class="acct-detail-box">
+              <span>Breed / Details</span>
+              <strong>${escapeHtml(assessment.petBreed || 'Standard Companion')}</strong>
+            </div>
+          </div>
+          <div class="acct-assessment-footer">
+            <button type="button" class="acct-btn acct-btn-pine js-view-summary">View / Print Summary</button>
+            <a href="qualify.html" class="acct-btn acct-btn-ghost">Start New Assessment</a>
+          </div>
+        `;
+        card.querySelector('.js-view-summary').addEventListener('click', () => openSummaryModal(assessment, user));
+        container.appendChild(card);
+      });
+    }
+
+    function renderAuth() {
+      dashboardSection.classList.add('is-hidden');
+      authSection.classList.remove('is-hidden');
+    }
+
+    function syncView() {
+      const user = getCurrentUser();
+      if (user) {
+        renderDashboard(user);
+      } else {
+        renderAuth();
+      }
+    }
+
+    // Sign In submission
+    panelSignIn.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearAlert(authAlert);
+      const email = document.getElementById('signinEmail').value;
+      const password = document.getElementById('signinPassword').value;
+
+      signin({ email, password })
+        .then(() => {
+          panelSignIn.reset();
+          syncView();
+        })
+        .catch((err) => {
+          showAlert(authAlert, (err && err.message) || 'Unable to sign in.', 'error');
+        });
+    });
+
+    // Sign Up submission
+    panelSignUp.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearAlert(authAlert);
+
+      const termsChecked = document.getElementById('signupTerms').checked;
+      if (!termsChecked) {
+        showAlert(authAlert, 'Please agree to create your local patient portal session.', 'error');
+        return;
+      }
+
+      const payload = {
+        name: document.getElementById('signupName').value.trim(),
+        email: document.getElementById('signupEmail').value.trim(),
+        phone: document.getElementById('signupPhone').value.trim(),
+        state: document.getElementById('signupState').value,
+        password: document.getElementById('signupPassword').value,
+        password_confirmation: document.getElementById('signupPasswordConfirm').value,
+      };
+
+      if (!payload.name) {
+        showAlert(authAlert, 'Please enter your full name.', 'error');
+        return;
+      }
+
+      signup(payload)
+        .then(() => {
+          panelSignUp.reset();
+          syncView();
+        })
+        .catch((err) => {
+          showAlert(authAlert, (err && err.message) || 'Unable to create account.', 'error');
+        });
+    });
+
+    // Reset password submission
+    panelReset.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearAlert(authAlert);
+      const email = document.getElementById('resetEmail').value.trim();
+
+      sendPasswordReset({ email })
+        .then((res) => {
+          showAlert(authAlert, res.message, 'success');
+        })
+        .catch((err) => {
+          showAlert(authAlert, (err && err.message) || 'Please enter a valid email address.', 'error');
+        });
+    });
+
+    // Sign Out
+    document.getElementById('signOutBtn').addEventListener('click', () => {
+      logout().then(() => {
+        switchTab('signin');
+        showAlert(authAlert, 'You have been signed out.', 'success');
+        syncView();
+      });
+    });
+
+    // Profile Update
+    document.getElementById('profileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearAlert(profileAlert);
+      const current = getCurrentUser();
+      if (!current) return;
+
+      const updatedName = document.getElementById('profileName').value.trim() || current.name;
+      const updatedPhone = document.getElementById('profilePhone').value.trim();
+      const updatedState = document.getElementById('profileState').value;
+
+      const updatedUserRel = {
+        ...current,
+        name: updatedName,
+        phone: updatedPhone,
+        state: updatedState,
+      };
+
+      localStorage.setItem('user_rel', JSON.stringify(updatedUserRel));
+      localStorage.setItem('user_name', updatedName);
+
+      try {
+        const users = JSON.parse(localStorage.getItem('rel_users_db')) || [];
+        const idx = users.findIndex((u) => String(u.email || '').toLowerCase() === String(current.email).toLowerCase());
+        if (idx !== -1) {
+          const parts = updatedName.split(/\s+/);
+          users[idx].name = updatedName;
+          users[idx].first_name = parts[0] || updatedName;
+          users[idx].last_name = parts.slice(1).join(' ');
+          users[idx].phone = updatedPhone;
+          users[idx].state = updatedState;
+          localStorage.setItem('rel_users_db', JSON.stringify(users));
+        }
+      } catch (err) {
+        // Ignore storage parse issues
+      }
+
+      renderDashboard(updatedUserRel);
+      showAlert(profileAlert, 'Profile saved locally.', 'success');
+    });
+
+    // Handle ?action=logout query parameter
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('action') === 'logout') {
+      logout().then(() => {
+        window.history.replaceState({}, document.title, window.location.pathname);
+        showAlert(authAlert, 'You have been signed out.', 'success');
+        syncView();
+      });
+    } else {
+      syncView();
+    }
+  </script>
+</body>
+</html>

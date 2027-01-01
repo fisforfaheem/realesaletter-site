@@ -1,28 +1,60 @@
-import { signin, setLoginSession, register, sendOTP } from './auth.js';
+import {
+  signin,
+  setLoginSession,
+  register,
+  sendOTP,
+  logout,
+  sendPasswordReset,
+  getCurrentUser,
+} from './auth.js';
+
+function safeNormalizeEmail(val) {
+  if (typeof normalizeEmail === 'function') {
+    return normalizeEmail(val);
+  }
+  return String(val || '').trim().toLowerCase();
+}
+
+function saveLocalAssessmentSession(assessmentForm, userId) {
+  let sessionId = localStorage.getItem('session_id');
+  if (!sessionId) {
+    sessionId =
+      'session_' +
+      Date.now() +
+      '_' +
+      Math.random().toString(36).substring(2, 11);
+    localStorage.setItem('session_id', sessionId);
+  }
+
+  const updatedForm = Object.assign({}, assessmentForm, {
+    session_id: sessionId,
+    user_id: userId,
+    updated_at: new Date().toISOString(),
+  });
+  localStorage.setItem('assessment_form', JSON.stringify(updatedForm));
+  return updatedForm;
+}
 
 function validateLoginForm() {
   $('#loginBtn').css('display', 'none');
   $('#loginProcessingBtn').css('display', '');
 
   let data = {
-    email: normalizeEmail($('#user_id').val()),
+    email: safeNormalizeEmail($('#user_id').val()),
     password: $('#password').val(),
   };
 
-  // console.log('Sending login data:', data); // Debugging
-
   signin(data)
     .then(function (a) {
-      // console.log('Login successful', a);
-
       $('#loginBtn').css('display', '');
       $('#loginProcessingBtn').css('display', 'none');
 
       setFlashLogin(a.message, a.type);
-      // console.log('tokenSet', a.token);
 
-      if (page == 'basic') {
-        user_token = a.token;
+      if (typeof page !== 'undefined' && page == 'basic') {
+        if (typeof user_token !== 'undefined') {
+          user_token = a.token;
+        }
       }
 
       return setLoginSession({
@@ -31,177 +63,79 @@ function validateLoginForm() {
         login_session: 1,
         access_token: a.token,
       }).then(function () {
-        // Return the original login response to next then()
         return a;
       });
     })
     .then(function (a) {
-      // /results: existing user logged in after picking a plan. Apply the chosen plan
-      // to the order, then continue to /review-information.
-      if (page == 'results') {
+      const currentPage = typeof page !== 'undefined' ? page : '';
+
+      if (currentPage == 'results') {
         const userId = a.user ? a.user.id : null;
         if (typeof finishResultsAuthToReview === 'function') {
           finishResultsAuthToReview(userId);
         }
         return a;
       }
-      if (page == 'basic') {
-        // Get user ID from login response
+
+      if (currentPage == 'basic') {
         const userId = a.user ? a.user.id : null;
-        // Send assessment form data on successful login for basic page
         const assessmentForm = JSON.parse(
           localStorage.getItem('assessment_form'),
         );
+
         if (assessmentForm) {
-          // Generate or retrieve session_id
-          let sessionId = localStorage.getItem('session_id');
-          if (!sessionId) {
-            sessionId =
-              'session_' +
-              Date.now() +
-              '_' +
-              Math.random().toString(36).substr(2, 9);
-            localStorage.setItem('session_id', sessionId);
-          }
+          saveLocalAssessmentSession(assessmentForm, userId);
 
-          // Call API to save questionnaire
-          $.ajax({
-            url: apiPath + 'api/staging-save-or-edit-questionnaire-test',
-            type: 'POST',
-            data: {
-              letter_type: assessmentForm.letter_type,
-              step: assessmentForm.currentStep,
-              oid: assessmentForm.oid || null,
-              session_id: sessionId,
-              user_id: userId,
-            },
-            headers: {
-              Accept: 'application/json',
-            },
-            success: function (apiResponse) {
-              // console.log('Assessment form API success on login:', apiResponse);
+          if (
+            assessmentForm.currentStep === 0 &&
+            assessmentForm.currentSection === 'step0Section'
+          ) {
+            if (!assessmentForm.letter_type) {
+              assessmentForm.letter_type = 'ESA';
+              localStorage.setItem(
+                'assessment_form',
+                JSON.stringify(assessmentForm),
+              );
+            }
 
-              // Check if oid is null in response when user had an oid before, redirect to homepage
-              if (!assessmentForm.oid && assessmentForm.currentStep > 0) {
-                localStorage.removeItem('session_id');
-                localStorage.removeItem('assessment_form');
-                window.location.href = basePath || '/';
-                return;
-              }
-
-              // Continue with normal flow based on current step
-              if (
-                assessmentForm.currentStep === 0 &&
-                assessmentForm.currentSection === 'step0Section'
-              ) {
-                // Check if letter_type exists, if not set ESA as default
-                if (!assessmentForm.letter_type) {
-                  assessmentForm.letter_type = 'ESA';
-                  localStorage.setItem(
-                    'assessment_form',
-                    JSON.stringify(assessmentForm),
-                  );
+            if (typeof transitionSections === 'function') {
+              transitionSections('step0Section', 'step1Section-1', 100, () => {
+                $('#backBtn').show();
+                $('.progressStepsWrapper').show();
+                if (typeof setInitialProgressBarWidth === 'function') {
+                  setInitialProgressBarWidth(5);
                 }
-
-                // Trigger the transition immediately after login
-                transitionSections(
-                  'step0Section',
-                  'step1Section-1',
-                  100,
-                  () => {
-                    $('#backBtn').show();
-                    $('.progressStepsWrapper').show();
-                    setInitialProgressBarWidth(5); // Set initial 5% width with 2-second delay animation
-                    moveToNextStep(1, 'step1Section-1');
-                    $('.authForm').removeClass('show');
-                    $('#otp_form').removeClass('active');
-                    $('#login_form').addClass('show');
-
-                    // Set ESA as selected service in the UI
-                    $('.serviceCard').removeClass('selectedService');
-                    $('#ESA').addClass('selectedService');
-
-                    // Remove overflow hidden from body
-                    $('body').css('overflow', '');
-
-                    // Update header to show dashboard menu instead of login button
-                    updateHeaderAfterLogin();
-
-                    // Hide login prompt on pre-evaluation page
-                    $('#loginPrompt').hide();
-                  },
-                );
-              }
-              // Check if user is at step 5 (account creation) - navigate to results
-              else if (
-                assessmentForm.currentStep === 5 &&
-                assessmentForm.currentSection === 'step5Section'
-              ) {
-                setupUserDetails();
-              }
-              // User is at steps 1-4, just close login modal and stay on current step
-              else {
-                // Hide auth forms
+                if (typeof moveToNextStep === 'function') {
+                  moveToNextStep(1, 'step1Section-1');
+                }
                 $('.authForm').removeClass('show');
                 $('#otp_form').removeClass('active');
                 $('#login_form').addClass('show');
-
-                // Remove overflow hidden from body
                 $('body').css('overflow', '');
-
-                // Update header to show dashboard menu instead of login button
                 updateHeaderAfterLogin();
-
-                // Hide login prompt on pre-evaluation page
                 $('#loginPrompt').hide();
-
-                // console.log('User logged in successfully, staying at current step:', assessmentForm.currentStep, 'section:', assessmentForm.currentSection);
-              }
-            },
-            error: function (xhr) {
-              console.error(
-                'Assessment form API error on login:',
-                xhr.responseText,
-              );
-
-              // Check for 400 error with "Order already paid" message
-              if (xhr.status === 400) {
-                try {
-                  const response = JSON.parse(xhr.responseText);
-                  if (
-                    response.message === 'Order already paid, cannot modify'
-                  ) {
-                    Swal.fire({
-                      title: 'Order Already Paid',
-                      text: 'This order has already been paid and cannot be modified.',
-                      icon: 'error',
-                      confirmButtonText: 'OK',
-                    }).then(() => {
-                      // Remove session_id and assessment_form from localStorage
-                      localStorage.removeItem('session_id');
-                      localStorage.removeItem('assessment_form');
-                      // Redirect to homepage
-                      window.location.href = basePath || '/';
-                    });
-                    return;
-                  }
-                } catch (e) {
-                  console.error('Error parsing response:', e);
-                }
-              }
-
-              // For other errors, still allow user to continue
-              Swal.fire({
-                icon: 'error',
-                title: 'Assessment Error',
-                text: 'There was an error processing your assessment. Please try again.',
-                confirmButtonText: 'OK',
               });
-            },
-          });
+            }
+          } else if (
+            assessmentForm.currentStep === 5 &&
+            assessmentForm.currentSection === 'step5Section'
+          ) {
+            if (typeof setupUserDetails === 'function') {
+              setupUserDetails();
+            }
+          } else {
+            $('.authForm').removeClass('show');
+            $('#otp_form').removeClass('active');
+            $('#login_form').addClass('show');
+            $('body').css('overflow', '');
+            updateHeaderAfterLogin();
+            $('#loginPrompt').hide();
+          }
+        } else {
+          window.location.href = 'account.html';
         }
       } else {
-        window.location = basePath; // Redirect on successful login
+        window.location.href = 'account.html';
       }
     })
     .catch(function (error) {
@@ -211,25 +145,19 @@ function validateLoginForm() {
       $('#loginBtn').css('display', '');
       $('#loginProcessingBtn').css('display', 'none');
 
-      // Check if it's a 403 error with email verification message
-      if (error.message === 'Please verify your email first.') {
+      if (error && error.message === 'Please verify your email first.') {
         setFlashLogin(error.message, error.type);
 
-        // Send OTP to the user's email
         const userEmail = $('#user_id').val();
         sendOTP({ email: userEmail })
-          .then(function (response) {
-            // console.log('OTP sent successfully:', response);
-
-            // Store email in assessment form for OTP verification
+          .then(function () {
             let user_rel = JSON.parse(localStorage.getItem('user_rel')) || {};
             user_rel.email = userEmail;
             localStorage.setItem('user_rel', JSON.stringify(user_rel));
 
-            // Navigate to OTP form using showOther function
-            showOther('#login_form', '#otp_form');
-
-            // Start OTP timer if not already running
+            if (typeof showOther === 'function') {
+              showOther('#login_form', '#otp_form');
+            }
             if (typeof startOtpTimer === 'function') {
               startOtpTimer();
             }
@@ -242,26 +170,24 @@ function validateLoginForm() {
             );
           });
       } else {
-        setFlashLogin(error.message, error.type);
+        setFlashLogin(
+          (error && error.message) || 'Sign in failed. Please try again.',
+          (error && error.type) || 'error',
+        );
       }
     });
 }
 
 function setFlashLogin(msg, type) {
   const alertElement = $('#successSigninAlert');
-
-  // Set the message and display the alert
   alertElement.css('display', '').html(msg);
-
-  // Handle class changes based on the type
   alertElement
-    .removeClass('custom-alert-success custom-alert-error') // Remove both classes first
+    .removeClass('custom-alert-success custom-alert-error')
     .addClass(
       type === 'success' ? 'custom-alert-success' : 'custom-alert-error',
-    ) // Add appropriate class
+    )
     .show();
 
-  // Slide up after 3 seconds
   setTimeout(function () {
     alertElement.slideUp();
   }, 3000);
@@ -269,39 +195,44 @@ function setFlashLogin(msg, type) {
 
 function setFlashRegister(msg, type) {
   const alertElement = $('#successRegisterAlert');
-
-  // Set the message and display the alert
   alertElement.css('display', '').html(msg);
-
-  // Handle class changes based on the type
   alertElement
-    .removeClass('custom-alert-success custom-alert-error') // Remove both classes first
+    .removeClass('custom-alert-success custom-alert-error')
     .addClass(
       type === 'success' ? 'custom-alert-success' : 'custom-alert-error',
-    ) // Add appropriate class
+    )
     .show();
 
-  // Slide up after 3 seconds
   setTimeout(function () {
     alertElement.slideUp();
   }, 3000);
 }
-($('#login_form_modal').submit(function (a) {
-  (a.preventDefault(),
-    $('#register_form input[name=r_email]').prop('disable', !0),
-    validateLoginFormModal());
-}),
+
+if (typeof $ === 'function') {
+  $('#login_form_modal').submit(function (a) {
+    a.preventDefault();
+    $('#register_form input[name=r_email]').prop('disable', true);
+    if (typeof validateLoginFormModal === 'function') {
+      validateLoginFormModal();
+    } else {
+      validateLoginForm();
+    }
+  });
+
   $('#login_form').submit(function (a) {
-    ($('#loginBtn').css('display', 'none'),
-      $('#loginProcessingBtn').css('display', ''),
-      a.preventDefault(),
-      validateLoginForm());
-  }),
+    $('#loginBtn').css('display', 'none');
+    $('#loginProcessingBtn').css('display', '');
+    a.preventDefault();
+    validateLoginForm();
+  });
+
   $('#register_form').submit(function (a) {
-    ((document.getElementById('signUpBtn').disabled = !0),
-      a.preventDefault(),
-      validateRegisterForm());
-  }));
+    const signUpBtn = document.getElementById('signUpBtn');
+    if (signUpBtn) signUpBtn.disabled = true;
+    a.preventDefault();
+    validateRegisterForm();
+  });
+}
 
 var isInvalidFields = 1;
 
@@ -309,197 +240,131 @@ function isNumberValidate(e) {
   var charCode = e.which ? e.which : event.keyCode;
   if (
     ('Enter' == event.key &&
-      ($('#change-user-info-pass-loader').css('display', ''), changeUserInfo()),
+      ($('#change-user-info-pass-loader').css('display', ''),
+      typeof changeUserInfo === 'function' && changeUserInfo()),
     String.fromCharCode(charCode).match(/[^0-9+]/g))
   )
-    return !1;
+    return false;
 }
 
 function validateRegisterForm() {
-  // Check if terms and conditions are accepted
-
   if (!$('#term_condition').is(':checked')) {
-    checkTerm('#term_condition');
+    if (typeof checkTerm === 'function') {
+      checkTerm('#term_condition');
+    }
     return false;
   }
 
-  // Process phone number
-  let PhoneValue = $('#r_phone').val();
+  let PhoneValue = $('#r_phone').val() || '';
   var phone = PhoneValue.replace(/^(.*?)( )(.*?)( )(.*)$/, '$1$2$3$5');
   phone = phone.replaceAll('(', '');
   phone = phone.replaceAll(')', '');
   phone = phone.replaceAll('-', '');
 
-  // Disable the sign-up button and show processing indicator
-  document.getElementById('signUpBtn').disabled = true;
+  const signUpBtn = document.getElementById('signUpBtn');
+  if (signUpBtn) signUpBtn.disabled = true;
   $('#signUpBtn').css('display', 'none');
   $('#siGnUpProcessingBtn').css('display', '');
 
-  // Prepare registration data
   let data = {
-    email: normalizeEmail($('#r_email').val()),
-    name: $('#r_name').val().trim(),
-    password: $('#account_password').val().trim(),
-    password_confirmation: $('#re_account_password').val().trim(),
+    email: safeNormalizeEmail($('#r_email').val()),
+    name: ($('#r_name').val() || '').trim(),
+    password: ($('#account_password').val() || '').trim(),
+    password_confirmation: ($('#re_account_password').val() || '').trim(),
     phone: phone,
   };
 
-  // Call the register function
   register(data)
     .then(function (response) {
-      console.log('response', response);
       setFlashRegister(response.message, response.type);
+      const currentPage = typeof page !== 'undefined' ? page : '';
 
-      if (page == 'basic') {
-        console.log('test');
-        // Send assessment form data on successful login for basic page
+      if (currentPage == 'basic') {
         const assessmentForm = JSON.parse(
           localStorage.getItem('assessment_form'),
         );
-        user_token = response.token;
+        if (typeof user_token !== 'undefined') {
+          user_token = response.token;
+        }
         if (assessmentForm) {
-          // Check if currentStep is 0 and currentSection is step0Section
-
-            // Check if letter_type exists, if not set ESA as default
-            if (!assessmentForm.letter_type) {
-              assessmentForm.letter_type = 'ESA';
-              localStorage.setItem(
-                'assessment_form',
-                JSON.stringify(assessmentForm),
-              );
-            }
-
-            let sessionId = localStorage.getItem('session_id');
-            if (!sessionId) {
-              sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substring(2, 11);
-              localStorage.setItem('session_id', sessionId);
-            }
-
-            // console.log('response', response);
-            $.ajax({
-              url: apiPath + 'api/staging-save-or-edit-questionnaire-test',
-              type: 'POST',
-              data: {
-                letter_type: assessmentForm.letter_type,
-                step: assessmentForm.currentStep,
-                oid: assessmentForm.oid || null,
-                session_id: sessionId,
-                user_id: response.user.id,
-              },
-              headers: {
-                Accept: 'application/json',
-              },
-              success: function (apiResponse) {
-                // Send assessment form data on successful login for basic page
-
-                console.log('Saved user session');
-              },
-              error: function (xhr) {
-                console.error('Assessment form API error:', xhr.responseText);
-
-                // Check for 400 error with "Order already paid" message
-                if (xhr.status === 400) {
-                  try {
-                    const response = JSON.parse(xhr.responseText);
-                    if (
-                      response.message === 'Order already paid, cannot modify'
-                    ) {
-                      Swal.fire({
-                        title: 'Order Already Paid',
-                        text: 'This order has already been paid and cannot be modified.',
-                        icon: 'error',
-                        confirmButtonText: 'OK',
-                      }).then(() => {
-                        // Remove session_id and assessment_form from localStorage
-                        localStorage.removeItem('session_id');
-                        localStorage.removeItem('assessment_form');
-                        // Redirect to homepage
-                        window.location.href = basePath || '/';
-                      });
-                      return;
-                    }
-                  } catch (e) {
-                    console.error('Error parsing response:', e);
-                  }
-                }
-
-                Swal.fire({
-                  icon: 'error',
-                  title: 'Assessment Error',
-                  text: 'There was an error processing your assessment. Please try again.',
-                  confirmButtonText: 'OK',
-                });
-              },
-            });
-
-            $('#register_form').removeClass('active');
-            $('#otp_form').addClass('active');
-            startOtpTimer();
-          
-        } else {
-          // console.log('response', response);
+          if (!assessmentForm.letter_type) {
+            assessmentForm.letter_type = 'ESA';
+          }
+          saveLocalAssessmentSession(assessmentForm, response.user.id);
+        }
+        if ($('#otp_form').length) {
           $('#register_form').removeClass('active');
           $('#otp_form').addClass('active');
-          startOtpTimer();
-
-          // setupUserDetails();
+          if (typeof startOtpTimer === 'function') {
+            startOtpTimer();
+          }
+        } else {
+          window.location.href = 'account.html';
         }
       } else {
-        // window.location = basePath; // Redirect on successful login
-        // console.log("response",response)
-        $('#register_form').removeClass('active');
-        $('#otp_form').addClass('active');
-        startOtpTimer();
+        window.location.href = 'account.html';
       }
     })
     .catch(function (error) {
       console.error('Registration failed:', error);
       $('#signUpBtn').css('display', 'block').attr('type', 'button');
       $('#siGnUpProcessingBtn').css('display', 'none');
-      setFlashRegister(error.message, error.type);
-      document.getElementById('signUpBtn').disabled = false;
+      setFlashRegister(
+        (error && error.message) || 'Registration failed. Please try again.',
+        (error && error.type) || 'error',
+      );
+      if (signUpBtn) signUpBtn.disabled = false;
     });
 }
 
-function formValidation(fields, rules, pass_match = !1, form) {
+function formValidation(fields, rules, pass_match = false, form) {
   var pass_min_length,
     passwords = [];
   let mailformat =
     /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]'\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-  ($.each(fields, function (a, c) {
+  $.each(fields, function (a, c) {
     var b = rules[a];
     $.each(b, function (d, b) {
-      ('required' == b &&
-        (c.length < 1
+      if ('required' == b) {
+        c.length < 1
           ? addRemoveClass(a, 'error', 'valid')
-          : addRemoveClass(a, 'valid', 'error')),
-        'email' == b &&
-          (c.match(mailformat)
-            ? addRemoveClass(a, 'valid', 'error')
-            : addRemoveClass(a, 'error', 'valid')),
-        b.min &&
-          ((pass_min_length = b.min),
-          c.length < b.min
-            ? addRemoveClass(a, 'error', 'valid')
-            : addRemoveClass(a, 'valid', 'error')),
-        'same' == b && (passwords[a] = c));
+          : addRemoveClass(a, 'valid', 'error');
+      }
+      if ('email' == b) {
+        c.match(mailformat)
+          ? addRemoveClass(a, 'valid', 'error')
+          : addRemoveClass(a, 'error', 'valid');
+      }
+      if (b.min) {
+        pass_min_length = b.min;
+        c.length < b.min
+          ? addRemoveClass(a, 'error', 'valid')
+          : addRemoveClass(a, 'valid', 'error');
+      }
+      if ('same' == b) {
+        passwords[a] = c;
+      }
     });
-  }),
-    pass_match && passwordMatchCheck(passwords, pass_min_length),
-    checkInvalidFields(),
-    0 == isInvalidFields && eval('validate' + form + 'Form()'));
+  });
+  if (pass_match) passwordMatchCheck(passwords, pass_min_length);
+  checkInvalidFields();
+  if (0 == isInvalidFields) {
+    if (form === 'Login') validateLoginForm();
+    else if (form === 'Register') validateRegisterForm();
+  }
 }
 
 function checkInvalidFields() {
   var invalid_counter = 0;
-  ($('.error').each(function () {
+  $('.error').each(function () {
     invalid_counter++;
-  }),
-    (isInvalidFields = 0 == invalid_counter ? 0 : 1));
+  });
+  isInvalidFields = 0 == invalid_counter ? 0 : 1;
 }
 
 function addRemoveClass(field, add, remove) {
-  ($('#' + field).addClass(add), $('#' + field).removeClass(remove));
+  $('#' + field).addClass(add);
+  $('#' + field).removeClass(remove);
 }
 
 function passwordMatchCheck(passwords, pass_min_length = 4) {
@@ -522,130 +387,94 @@ function passwordMatchCheck(passwords, pass_min_length = 4) {
       $('#samePassError').css('display', 'block'),
       $('#samePassError').text('Passwords do not match'));
 }
+
 var userprofileInfo;
 function getUserInfo() {
-  $.ajax({
-    url: apiPath + 'api/user',
-    type: 'GET',
-    headers: {
-      Authorization: 'Bearer ' + localStorage.getItem('token'),
-    },
-    success: function (response) {
-      let pageNow = window.location.pathname;
-      // console.log('pageNow', pageNow);
-    },
-    error: function (response) {
-      (console.log('Error: ', response), localStorage.removeItem('token'));
-    },
-  });
+  userprofileInfo = getCurrentUser();
+  return userprofileInfo;
 }
-// Removed duplicate click handler - validation is handled by authUserSession('signup') in HTML onclick
-($('#r_phone').on('keypress', function (a) {
-  return isNumberValidate(a);
-}),
+
+if (typeof $ === 'function') {
+  $('#r_phone').on('keypress', function (a) {
+    return isNumberValidate(a);
+  });
+
   $('#forgetPassForm').submit(function (a) {
     a.preventDefault();
     forgotEmail();
-  }),
+  });
+
   $('#forgetPassLogin').submit(function (a) {
     a.preventDefault();
-  }));
+  });
+}
 
-// Function to update header after login without page reload
 function updateHeaderAfterLogin() {
-  // Replace login button with dashboard menu
   const dashboardMenuHTML = `
       <div class="dashboard-menu">
-        <a href="javascript:;" class="dashboardBtn">
-          <img src="${basePath}images/user-profile-icon.svg" width="20" height="20" alt="User profile icon" title="User profile">
+        <a href="account.html" class="dashboardBtn">
+          <img src="images/user-profile-icon.svg" width="20" height="20" alt="User profile icon" title="User profile">
         </a>
         <div class="dashboard-list">
           <ul>
             <li>
-              <a href="${basePath}order-history">Manage Orders</a>
+              <a href="account.html#assessments">Manage Orders</a>
             </li>
             <li>
-              <a href="${basePath}profile-setting">Manage Profile</a>
+              <a href="account.html#profile">Manage Profile</a>
             </li>
             <li>
-              <a href="${basePath}downloads">Download Letter</a>
+              <a href="account.html#assessments">Download Letter</a>
             </li>
             <li>
-              <a href="${basePath}logout">Logout</a>
+              <a href="account.html?action=logout" class="rel-logout-link">Logout</a>
             </li>
           </ul>
         </div>
       </div>
     `;
 
-  // Replace the login button with dashboard menu
   $('.loginBtn').replaceWith(dashboardMenuHTML);
 
-  console.log('Header updated after login');
-}
-function sendPasswordEmail(data) {
-  return new Promise(function (resolve, reject) {
-    $.ajax({
-      url: apiPath + 'api/forgot-password',
-      type: 'POST',
-      data: JSON.stringify(data),
-      contentType: 'application/json',
-      headers: {
-        Accept: 'application/json',
-      },
-    })
-      .done(function (data) {
-        console.log('API response ', data);
-        resolve(data);
-      })
-      .fail(function (jqXHR) {
-        console.log('jqXHR::', jqXHR.responseJSON);
-        reject(jqXHR.responseJSON);
+  $(document)
+    .off('click', '.rel-logout-link')
+    .on('click', '.rel-logout-link', function (e) {
+      e.preventDefault();
+      logout().then(function () {
+        window.location.href = 'account.html';
       });
-  });
+    });
 }
+
+function sendPasswordEmail(data) {
+  return sendPasswordReset(data);
+}
+
 function forgotEmail() {
   $('#sendPasswordToEmailBtn').css('display', 'block');
   $('#sendPassBtn').css('display', 'none');
 
-  var dataToSend = { email: normalizeEmail($('#recovery_email').val()) };
-  var checkIfMailSent = sendPasswordEmail(dataToSend);
-  checkIfMailSent
-    .then(
-      // resolved
-      function (response) {
-        $('#nameSpan').html(response.name);
-        $('#emailSpan').text(normalizeEmail($('#recovery_email').val()));
-        $('#forgetPassForm').removeClass('active');
-        $('.forgotModal').addClass('show');
-        $('body').css('overflow', 'hidden');
-        $('.authForm').removeClass('show');
-        $('#sendPasswordToEmailBtn').css('display', 'none');
-        $('#sendPassBtn').css('display', 'block');
-        // console.log('Response', response);
-      },
-    )
+  var dataToSend = { email: safeNormalizeEmail($('#recovery_email').val()) };
+  sendPasswordEmail(dataToSend)
+    .then(function (response) {
+      $('#nameSpan').html(response.name);
+      $('#emailSpan').text(safeNormalizeEmail($('#recovery_email').val()));
+      $('#forgetPassForm').removeClass('active');
+      $('.forgotModal').addClass('show');
+      $('body').css('overflow', 'hidden');
+      $('.authForm').removeClass('show');
+      $('#sendPasswordToEmailBtn').css('display', 'none');
+      $('#sendPassBtn').css('display', 'block');
+    })
     .catch((err) => {
       let errorMessage = '';
-
-      // console.log("Full error:", err);
-
-      const errorFromAPI = err?.errors?.email[0];
+      const errorFromAPI = err?.errors?.email?.[0];
 
       if (errorFromAPI) {
-        if (errorFromAPI.toLowerCase().includes('wait before retrying')) {
-          errorMessage = 'Please wait before retrying.';
-        } else if (errorFromAPI.toLowerCase().includes('not registered')) {
-          errorMessage = 'This email is not registered.';
-        } else {
-          errorMessage = errorFromAPI;
-        }
-      } else if (err?.responseJSON?.message) {
-        errorMessage = err.responseJSON.message;
+        errorMessage = errorFromAPI;
+      } else if (err?.message) {
+        errorMessage = err.message;
       } else {
-        // console.log('err', err);``
-        // console.log('err', err.responseJSON);
-        // console.log('err', err.message);
         errorMessage = 'An unexpected error occurred.';
       }
 
@@ -657,13 +486,6 @@ function forgotEmail() {
       setTimeout(function () {
         $('#forgeterrorAlert').slideUp();
       }, 3000);
-      // $('#forgeterrorAlert').addClass('custom-alert-error').show();
-      // $('#forgeterrorAlert').text('This email is not registered');
-
-      // setTimeout(function(){
-      //   $('#forgeterrorAlert').slideUp();
-
-      // },3000);
 
       $('#sendPasswordToEmailBtn').css('display', 'none');
       $('#sendPassBtn').css('display', 'block');

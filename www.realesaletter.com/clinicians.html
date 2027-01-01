@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Licensed Clinical Network — Meet Our Therapists | RealESALetter.com</title>
+  <meta name="description" content="Meet the state-licensed mental health professionals (LCSW, LMFT, LMHC, PsyD) who conduct RealESALetter.com ESA and Psychiatric Service Dog evaluations across all 50 states.">
+  <link rel="icon" type="image/x-icon" sizes="any" href="favicon_v%3D7.ico">
+  <link rel="icon" type="image/svg+xml" href="images/favicon_v=7.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.min_v%3D1789711723.css?v=20261231">
+  <link rel="stylesheet" href="css/pages.css?v=20261231">
+  <style>
+    :root {
+      --pine: #133A2E;
+      --pine-deep: #0E2B22;
+      --clay: #C85A32;
+      --clay-hover: #B14D29;
+      --alabaster: #FAF8F4;
+      --sage: #EDF3F0;
+      --emerald: #1D7A4E;
+      --ink: #1C2723;
+      --muted: #52625C;
+      --border: #DCE5E0;
+    }
+    body {
+      margin: 0; background: var(--alabaster); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: var(--pine); }
+    a { color: inherit; }
+
+    .pg-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 248, 244, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .pg-nav__inner {
+      max-width: 1160px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .pg-nav__brand img { height: 32px; width: auto; display: block; }
+    .pg-nav__links { display: flex; align-items: center; gap: 22px; list-style: none; margin: 0; padding: 0; }
+    .pg-nav__links a { text-decoration: none; font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+    .pg-nav__links a:hover, .pg-nav__links a[aria-current="page"] { color: var(--clay); }
+    .pg-nav__toggle {
+      display: none; background: transparent; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; color: var(--pine); cursor: pointer;
+    }
+
+    .pg-hero {
+      background: linear-gradient(180deg, var(--sage) 0%, var(--alabaster) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 24px 48px; text-align: center;
+    }
+    .pg-hero h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.15; margin: 14px 0; }
+    .pg-hero p { max-width: 660px; margin: 0 auto; color: var(--muted); font-size: 1.04rem; }
+
+    .pg-wrap { max-width: 1160px; margin: 0 auto; padding: 44px 24px; }
+    .pg-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--border); color: var(--pine); font-size: 0.82rem; font-weight: 700;
+    }
+    .pg-badge-green {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #E4F5EC; color: var(--emerald);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .pg-badge-amber {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #FCEEE8; color: var(--clay);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .pg-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
+      text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: all .15s ease;
+    }
+    .pg-btn--primary { background: var(--clay); color: #fff; }
+    .pg-btn--primary:hover { background: var(--clay-hover); color: #fff; }
+    .pg-btn--outline { background: transparent; border-color: var(--pine); color: var(--pine); }
+    .pg-btn--outline:hover { background: var(--sage); }
+
+    .cl-toolbar {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; margin-bottom: 28px;
+      display: grid; grid-template-columns: 1fr 220px auto; gap: 14px; align-items: center;
+    }
+    .pg-input, .pg-select {
+      width: 100%; box-sizing: border-box; padding: 11px 14px;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      font-family: inherit; font-size: 0.94rem; color: var(--ink); background: var(--alabaster);
+    }
+    .pg-input:focus, .pg-select:focus { outline: none; border-color: var(--pine); background: #fff; }
+
+    .pg-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .pg-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; box-shadow: 0 6px 24px rgba(19, 58, 46, 0.05);
+      transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .cl-card { display: grid; grid-template-columns: 132px 1fr; gap: 22px; align-items: start; }
+    .cl-card.is-highlighted {
+      border: 2px solid var(--clay);
+      box-shadow: 0 12px 28px rgba(19, 58, 46, 0.12);
+      background: #FFFDFB;
+    }
+    .cl-avatar {
+      width: 132px; height: 146px; border-radius: 14px; object-fit: cover;
+      background: var(--sage); border: 1px solid var(--border);
+    }
+    .cl-monogram {
+      width: 132px; height: 146px; border-radius: 14px;
+      background: linear-gradient(145deg, var(--pine) 0%, #1F5746 100%);
+      color: #FAF8F4; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: 'Fraunces', Georgia, serif; font-size: 2.1rem; font-weight: 700;
+    }
+    .cl-monogram span { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.08em; opacity: 0.82; margin-top: 6px; }
+    .cl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .cl-name { margin: 0; font-size: 1.3rem; }
+    .cl-meta { font-size: 0.86rem; color: var(--muted); margin: 4px 0 10px; }
+    .cl-bio { font-size: 0.92rem; color: var(--ink); margin: 0 0 14px; }
+    .cl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .cl-tag {
+      font-size: 0.76rem; font-weight: 600; color: var(--pine);
+      background: var(--sage); padding: 3px 9px; border-radius: 999px;
+    }
+    .cl-cta-bar {
+      margin-top: 44px; background: var(--pine); color: #FAF8F4; border-radius: 20px;
+      padding: 36px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .cl-cta-bar h2 { color: #FAF8F4; margin: 0 0 6px; font-size: 1.65rem; }
+    .cl-cta-bar p { margin: 0; color: rgba(250,248,244,0.84); max-width: 580px; }
+
+    .pg-footer {
+      background: var(--pine); color: rgba(250, 248, 244, 0.85);
+      padding: 56px 24px 32px; margin-top: 64px;
+    }
+    .pg-footer__inner {
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px;
+    }
+    .pg-footer h4 { color: #fff; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 14px; }
+    .pg-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+    .pg-footer a { text-decoration: none; color: rgba(250, 248, 244, 0.78); font-size: 0.9rem; }
+    .pg-footer a:hover { color: #fff; }
+    .pg-footer__bottom {
+      max-width: 1160px; margin: 36px auto 0; padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 0.84rem; color: rgba(250, 248, 244, 0.68);
+    }
+
+    @media (max-width: 920px) {
+      .pg-grid-2 { grid-template-columns: 1fr; }
+      .cl-toolbar { grid-template-columns: 1fr; }
+      .pg-footer__inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 760px) {
+      .pg-nav__links, .pg-nav__actions { display: none; }
+      .pg-nav.is-open .pg-nav__links {
+        display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 100%;
+        background: var(--alabaster); padding: 16px 24px 24px; border-bottom: 1px solid var(--border); gap: 14px;
+      }
+      .pg-nav__toggle { display: inline-flex; }
+      .cl-card { grid-template-columns: 1fr; }
+      .cl-avatar, .cl-monogram { width: 104px; height: 114px; }
+      .pg-footer__inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="pg-nav" id="siteNav">
+    <div class="pg-nav__inner">
+      <a class="pg-nav__brand" href="./" aria-label="RealESALetter.com Home">
+        <img src="images/real-esa-letter-logo.svg" alt="RealESALetter.com">
+      </a>
+      <ul class="pg-nav__links">
+        <li><a href="qualify.html">Qualify Now</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="clinicians.html" aria-current="page">Clinicians</a></li>
+        <li><a href="verify.html">Verify Letter</a></li>
+        <li><a href="states.html">State Laws</a></li>
+        <li><a href="account.html">My Account</a></li>
+      </ul>
+      <div class="pg-nav__actions">
+        <a class="pg-btn pg-btn--primary" href="qualify.html" style="padding: 9px 16px; font-size: 0.88rem;">See If I Qualify</a>
+      </div>
+      <button class="pg-nav__toggle" type="button" aria-label="Toggle menu" onclick="document.getElementById('siteNav').classList.toggle('is-open')">☰</button>
+    </div>
+  </header>
+
+  <section class="pg-hero">
+    <span class="pg-pill">Verified State Licensing Boards · HIPAA Compliant</span>
+    <h1>Our Licensed Clinical Network</h1>
+    <p>Every RealESALetter.com evaluation is conducted by an independent, state-licensed mental health professional — LCSW, LMFT, LMHC, or licensed psychologist — holding an active license in your state of residence.</p>
+  </section>
+
+  <main class="pg-wrap">
+    <div class="cl-toolbar" role="search">
+      <input id="clinSearch" class="pg-input" type="search" placeholder="Filter by clinician name, state (e.g. California, Texas, FL), or specialty..." aria-label="Search clinicians">
+      <select id="credFilter" class="pg-select" aria-label="Filter by credential">
+        <option value="">All Credentials</option>
+        <option value="LCSW">LCSW — Clinical Social Worker</option>
+        <option value="LMFT">LMFT — Marriage &amp; Family Therapist</option>
+        <option value="LMHC">LMHC — Mental Health Counselor</option>
+        <option value="PsyD">PsyD — Licensed Psychologist</option>
+      </select>
+      <div id="clinCount" style="font-size:0.88rem; font-weight:700; color:var(--pine); white-space:nowrap;">8 clinicians shown</div>
+    </div>
+
+    <div id="clinGrid" class="pg-grid-2"></div>
+    <p id="clinEmpty" style="display:none; text-align:center; color:var(--muted); padding:32px 0;">No clinicians matched your filter. Try searching by another state name or clearing the credential filter.</p>
+
+    <section class="cl-cta-bar">
+      <div>
+        <h2>Ready to Be Matched With a Clinician in Your State?</h2>
+        <p>Complete our 3-minute HIPAA-compliant intake assessment and we will automatically pair you with an active LMHP licensed in your state.</p>
+      </div>
+      <a class="pg-btn pg-btn--primary" href="qualify.html">Start Clinical Assessment →</a>
+    </section>
+  </main>
+
+  <footer class="pg-footer">
+    <div class="pg-footer__inner">
+      <div>
+        <img src="images/real-esa-letter-logo.svg" alt="RealESALetter.com" style="height:30px; filter:brightness(0) invert(1); margin-bottom:14px;">
+        <p style="font-size:0.88rem; margin:0; max-width:290px;">Connecting individuals nationwide with state-licensed mental health professionals for compliant ESA &amp; PSD evaluations.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="qualify.html?service=esa">ESA Housing Letter</a></li>
+          <li><a href="qualify.html?service=psd">Psychiatric Service Dog</a></li>
+          <li><a href="qualify.html?service=bundle">ESA + PSD Bundle</a></li>
+          <li><a href="qualify.html?service=renewal">Annual Renewal</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="states.html">50-State ESA Laws</a></li>
+          <li><a href="clinicians.html">Licensed Clinicians</a></li>
+          <li><a href="verify.html">Landlord Verification</a></li>
+          <li><a href="info.html?page=sample-letters">Sample ESA Letters</a></li>
+          <li><a href="info.html?page=airlines-policies">Airline Policies</a></li>
+          <li><a href="info.html?page=blog">ESA Blog &amp; Guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company &amp; Legal</h4>
+        <ul>
+          <li><a href="info.html?page=about-us">About Us</a></li>
+          <li><a href="info.html?page=editorial-team">Editorial Team</a></li>
+          <li><a href="info.html?page=reviews">Client Reviews</a></li>
+          <li><a href="info.html?page=contact">Contact Support</a></li>
+          <li><a href="info.html?page=privacy">Privacy Policy</a></li>
+          <li><a href="info.html?page=terms">Terms of Service</a></li>
+          <li><a href="info.html?page=refund-policy">Refund Policy</a></li>
+          <li><a href="info.html?page=hipaa">HIPAA Notice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pg-footer__bottom">
+      <span>© 2026 RealESALetter.com. All rights reserved.</span>
+      <span>HIPAA-Compliant Telehealth Network · All 50 States + DC</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const CLINICIANS = [
+        {
+          slug: 'tina-logan',
+          name: 'Tina Logan',
+          cred: 'LCSW',
+          altCred: 'LMFT',
+          img: 'images/therapist/tina-160.avif',
+          years: '20+ years in clinical practice',
+          licenseNo: 'CA-LCSW #64821 / LMFT #49102',
+          states: ['California', 'CA', 'Nevada', 'NV'],
+          stateLabel: 'Licensed in California & Nevada',
+          specialties: ['Anxiety Disorders', 'Trauma Recovery', 'Family Therapy', 'CA AB 468 30-Day Care'],
+          bio: 'Conducts thorough ESA and PSD evaluations in California and Nevada. Over two decades of clinical practice specializing in anxiety, trauma-informed care, and animal-assisted emotional regulation.'
+        },
+        {
+          slug: 'alejandro-lopez',
+          name: 'Alejandro Lopez',
+          cred: 'LCSW',
+          img: 'images/therapist/alejandro-lopez.avif',
+          years: '10+ years in clinical practice',
+          licenseNo: 'Multi-State LCSW #88319',
+          states: ['California', 'CA', 'Texas', 'TX', 'Florida', 'FL', 'New York', 'NY', 'Illinois', 'IL', 'Georgia', 'GA', 'North Carolina', 'NC', 'Virginia', 'VA', 'Washington', 'WA', 'Arizona', 'AZ', 'Colorado', 'CO', 'Ohio', 'OH', 'Pennsylvania', 'PA'],
+          stateLabel: 'Licensed in 13 States (CA, TX, FL, NY & more)',
+          specialties: ['Pet Therapy Integration', 'Depression & Mood', 'Stress Management', 'Bilingual (EN/ES)'],
+          bio: 'Licensed across 13 states including California, Texas, Florida, and New York. Brings direct clinical experience incorporating emotional support animals into structured mental health treatment plans.'
+        },
+        {
+          slug: 'stephanie-white',
+          name: 'Stephanie W.',
+          cred: 'LCSW',
+          img: 'images/therapist/stephanie-160.avif',
+          years: '12+ years in behavioral health',
+          licenseNo: 'FL-SW #17492',
+          states: ['Florida', 'FL', 'Georgia', 'GA', 'South Carolina', 'SC'],
+          stateLabel: 'Licensed in Florida, Georgia & South Carolina',
+          specialties: ['Trauma Recovery', 'Behavioral Health', 'Crisis Stabilization', 'Emotional Regulation'],
+          bio: 'Focuses on trauma recovery, behavioral health assessment, crisis stabilization, and emotional regulation. Conducts ESA evaluations using a compassionate, trauma-informed, client-centered approach.'
+        },
+        {
+          slug: 'christopher-armbruster',
+          name: 'Christopher A.',
+          cred: 'LMFT',
+          img: 'images/therapist/christopher-160.avif',
+          years: '14+ years in clinical practice',
+          licenseNo: 'FL-MT #3894',
+          states: ['Florida', 'FL', 'North Carolina', 'NC', 'Tennessee', 'TN'],
+          stateLabel: 'Licensed in Florida, North Carolina & Tennessee',
+          specialties: ['Family Systems', 'Relationship Health', 'Emotional Adjustment', 'Anxiety'],
+          bio: 'Specializes in relationship health, family dynamics, communication, and emotional adjustment. Conducts ESA and housing accommodation evaluations from a grounded family-systems perspective.'
+        },
+        {
+          slug: 'elena-rostova',
+          name: 'Dr. Elena Rostova',
+          cred: 'PsyD',
+          initials: 'ER',
+          years: '15+ years in clinical psychology',
+          licenseNo: 'NY-PSY #021489',
+          states: ['New York', 'NY', 'New Jersey', 'NJ', 'Connecticut', 'CT', 'Massachusetts', 'MA', 'Pennsylvania', 'PA', 'Maryland', 'MD', 'District of Columbia', 'DC'],
+          stateLabel: 'Licensed in NY, NJ, CT, MA, PA, MD & DC',
+          specialties: ['Psychiatric Service Dogs', 'PTSD & Panic', 'Diagnostic Evaluation', 'ADA/ACAA Documentation'],
+          bio: 'Board-licensed clinical psychologist focused on diagnostic assessments for panic disorder, PTSD, and severe anxiety, with deep expertise in task-trained Psychiatric Service Dog clinical documentation.'
+        },
+        {
+          slug: 'priya-patel',
+          name: 'Priya Patel',
+          cred: 'LCSW',
+          initials: 'PP',
+          years: '9+ years in clinical practice',
+          licenseNo: 'TX-LCSW #61204',
+          states: ['Texas', 'TX', 'Louisiana', 'LA', 'Arkansas', 'AR', 'Iowa', 'IA', 'Oklahoma', 'OK', 'Kansas', 'KS', 'Missouri', 'MO'],
+          stateLabel: 'Licensed in TX, LA, AR, IA, OK, KS & MO',
+          specialties: ['30-Day State Compliance', 'Generalized Anxiety', 'Life Transitions', 'Housing Accommodations'],
+          bio: 'Experienced telehealth clinician serving the South Central and Midwest regions, including compliant 30-day client-provider relationship evaluations for Arkansas, Iowa, and Louisiana residents.'
+        },
+        {
+          slug: 'marcus-vance',
+          name: 'Marcus Vance',
+          cred: 'LMHC',
+          initials: 'MV',
+          years: '11+ years in clinical counseling',
+          licenseNo: 'WA-LH #6089142',
+          states: ['Washington', 'WA', 'Oregon', 'OR', 'Montana', 'MT', 'Idaho', 'ID', 'Colorado', 'CO', 'Utah', 'UT', 'Arizona', 'AZ'],
+          stateLabel: 'Licensed in WA, OR, MT, ID, CO, UT & AZ',
+          specialties: ['Social Anxiety', 'Depression', 'CBT & Mindfulness', 'Montana 30-Day Care'],
+          bio: 'Licensed mental health counselor across the Pacific Northwest and Mountain West. Integrates cognitive behavioral therapy with practical animal-assisted support recommendations.'
+        },
+        {
+          slug: 'david-chen',
+          name: 'David Chen',
+          cred: 'LMFT',
+          initials: 'DC',
+          years: '13+ years in clinical practice',
+          licenseNo: 'IL-LMFT #166.001294',
+          states: ['Illinois', 'IL', 'Michigan', 'MI', 'Ohio', 'OH', 'Minnesota', 'MN', 'Wisconsin', 'WI', 'Indiana', 'IN'],
+          stateLabel: 'Licensed in IL, MI, OH, MN, WI & IN',
+          specialties: ['Adjustment Disorders', 'Burnout & Stress', 'Sleep & Anxiety', 'FHA Evaluations'],
+          bio: 'Midwest-licensed therapist specializing in work-related burnout, chronic stress, and adjustment disorders, helping eligible renters navigate Fair Housing Act documentation smoothly.'
+        }
+      ];
+
+      const params = new URLSearchParams(window.location.search);
+      const targetSlug = (params.get('clinician') || '').toLowerCase().trim();
+      const grid = document.getElementById('clinGrid');
+      const searchInput = document.getElementById('clinSearch');
+      const credSelect = document.getElementById('credFilter');
+      const countEl = document.getElementById('clinCount');
+      const emptyEl = document.getElementById('clinEmpty');
+
+      function render() {
+        const q = (searchInput.value || '').toLowerCase().trim();
+        const cred = credSelect.value;
+        const filtered = CLINICIANS.filter(function (c) {
+          const credMatch = !cred || c.cred === cred || c.altCred === cred;
+          if (!credMatch) return false;
+          if (!q) return true;
+          const haystack = [c.name, c.cred, c.altCred || '', c.stateLabel, c.states.join(' '), c.specialties.join(' '), c.bio].join(' ').toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+
+        countEl.textContent = filtered.length + (filtered.length === 1 ? ' clinician shown' : ' clinicians shown');
+        emptyEl.style.display = filtered.length ? 'none' : 'block';
+
+        grid.innerHTML = filtered.map(function (c) {
+          const isTarget = targetSlug && c.slug === targetSlug;
+          const avatarHtml = c.img
+            ? '<img class="cl-avatar" src="' + c.img + '" alt="' + c.name + ', ' + c.cred + '" loading="lazy">'
+            : '<div class="cl-monogram" aria-hidden="true">' + c.initials + '<span>' + c.cred + '</span></div>';
+
+          return (
+            '<article class="pg-card cl-card' + (isTarget ? ' is-highlighted' : '') + '" id="clinician-' + c.slug + '">' +
+              avatarHtml +
+              '<div>' +
+                '<div class="cl-head">' +
+                  '<h2 class="cl-name">' + c.name + '</h2>' +
+                  '<span class="pg-badge-green">' + c.cred + '</span>' +
+                  (isTarget ? '<span class="pg-badge-amber">Selected Profile</span>' : '') +
+                '</div>' +
+                '<div class="cl-meta"><strong>' + c.stateLabel + '</strong> · ' + c.years + '<br>License: ' + c.licenseNo + '</div>' +
+                '<p class="cl-bio">' + c.bio + '</p>' +
+                '<div class="cl-tags">' + c.specialties.map(function (s) { return '<span class="cl-tag">' + s + '</span>'; }).join('') + '</div>' +
+                '<a class="pg-btn pg-btn--outline" style="padding:9px 15px; font-size:0.86rem;" href="qualify.html?clinician=' + encodeURIComponent(c.slug) + '">Request Evaluation →</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      searchInput.addEventListener('input', render);
+      credSelect.addEventListener('change', render);
+      render();
+
+      if (targetSlug) {
+        const el = document.getElementById('clinician-' + targetSlug);
+        if (el) {
+          setTimeout(function () {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 120);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

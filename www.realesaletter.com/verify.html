@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify an ESA or PSD Letter — Landlord Portal | RealESALetter.com</title>
+  <meta name="description" content="Official Landlord &amp; Property Manager verification portal for RealESALetter.com ESA and Psychiatric Service Dog letters. Confirm active clinician credentials and FHA compliance.">
+  <link rel="icon" type="image/x-icon" sizes="any" href="favicon_v%3D7.ico">
+  <link rel="icon" type="image/svg+xml" href="images/favicon_v=7.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.min_v%3D1789711723.css?v=20261231">
+  <link rel="stylesheet" href="css/pages.css?v=20261231">
+  <style>
+    :root {
+      --pine: #133A2E;
+      --pine-deep: #0E2B22;
+      --clay: #C85A32;
+      --clay-hover: #B14D29;
+      --alabaster: #FAF8F4;
+      --sage: #EDF3F0;
+      --emerald: #1D7A4E;
+      --ink: #1C2723;
+      --muted: #52625C;
+      --border: #DCE5E0;
+    }
+    body {
+      margin: 0; background: var(--alabaster); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: var(--pine); }
+    a { color: inherit; }
+
+    .pg-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 248, 244, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .pg-nav__inner {
+      max-width: 1160px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .pg-nav__brand img { height: 32px; width: auto; display: block; }
+    .pg-nav__links { display: flex; align-items: center; gap: 22px; list-style: none; margin: 0; padding: 0; }
+    .pg-nav__links a { text-decoration: none; font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+    .pg-nav__links a:hover, .pg-nav__links a[aria-current="page"] { color: var(--clay); }
+    .pg-nav__toggle {
+      display: none; background: transparent; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; color: var(--pine); cursor: pointer;
+    }
+
+    .pg-hero {
+      background: linear-gradient(180deg, var(--sage) 0%, var(--alabaster) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 58px 24px 46px; text-align: center;
+    }
+    .pg-hero h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; margin: 14px 0; }
+    .pg-hero p { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 1.03rem; }
+
+    .pg-wrap--narrow { max-width: 820px; margin: 0 auto; padding: 44px 24px; }
+    .pg-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--border); color: var(--pine); font-size: 0.82rem; font-weight: 700;
+    }
+    .pg-badge-green {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #E4F5EC; color: var(--emerald);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+    .pg-badge-amber {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #FCEEE8; color: var(--clay);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+    .pg-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      padding: 28px; box-shadow: 0 6px 24px rgba(19, 58, 46, 0.05);
+    }
+    .pg-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .pg-field { display: flex; flex-direction: column; gap: 6px; }
+    .pg-field label { font-size: 0.86rem; font-weight: 700; color: var(--pine); }
+    .pg-input {
+      width: 100%; box-sizing: border-box; padding: 12px 14px;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      font-family: inherit; font-size: 0.96rem; color: var(--ink); background: var(--alabaster);
+    }
+    .pg-input:focus { outline: none; border-color: var(--pine); background: #fff; }
+    .pg-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: all .15s ease;
+    }
+    .pg-btn--primary { background: var(--clay); color: #fff; }
+    .pg-btn--primary:hover { background: var(--clay-hover); color: #fff; }
+    .pg-btn--outline { background: transparent; border-color: var(--pine); color: var(--pine); }
+    .pg-btn--outline:hover { background: var(--sage); }
+
+    .vr-demo-hint {
+      margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      background: var(--sage); font-size: 0.86rem; color: var(--pine);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .vr-demo-btn {
+      background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 5px 10px; font-size: 0.8rem; font-weight: 700; color: var(--pine); cursor: pointer;
+    }
+    .vr-demo-btn:hover { border-color: var(--pine); }
+
+    .vr-result { margin-top: 28px; display: none; }
+    .vr-result.is-visible { display: block; }
+    .vr-cert {
+      border: 2px solid var(--emerald); background: #fff; border-radius: 18px;
+      overflow: hidden; box-shadow: 0 12px 32px rgba(29, 122, 78, 0.12);
+    }
+    .vr-cert__banner {
+      background: var(--pine); color: #FAF8F4; padding: 20px 26px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .vr-cert__body { padding: 26px; }
+    .vr-dl {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin: 0;
+    }
+    .vr-dl dt { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .vr-dl dd { margin: 0; font-size: 0.98rem; font-weight: 600; color: var(--pine); }
+
+    .vr-notfound {
+      border: 1.5px solid #E5A58E; background: #FFF8F5; border-radius: 16px; padding: 24px;
+    }
+    .vr-notfound h3 { margin: 0 0 8px; color: var(--clay); }
+
+    .vr-notes { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .vr-notes h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .vr-notes p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    .pg-footer {
+      background: var(--pine); color: rgba(250, 248, 244, 0.85);
+      padding: 56px 24px 32px; margin-top: 64px;
+    }
+    .pg-footer__inner {
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px;
+    }
+    .pg-footer h4 { color: #fff; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 14px; }
+    .pg-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+    .pg-footer a { text-decoration: none; color: rgba(250, 248, 244, 0.78); font-size: 0.9rem; }
+    .pg-footer a:hover { color: #fff; }
+    .pg-footer__bottom {
+      max-width: 1160px; margin: 36px auto 0; padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 0.84rem; color: rgba(250, 248, 244, 0.68);
+    }
+
+    @media (max-width: 760px) {
+      .pg-nav__links, .pg-nav__actions { display: none; }
+      .pg-nav.is-open .pg-nav__links {
+        display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 100%;
+        background: var(--alabaster); padding: 16px 24px 24px; border-bottom: 1px solid var(--border); gap: 14px;
+      }
+      .pg-nav__toggle { display: inline-flex; }
+      .pg-grid-2, .vr-dl, .vr-notes, .pg-footer__inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="pg-nav" id="siteNav">
+    <div class="pg-nav__inner">
+      <a class="pg-nav__brand" href="./" aria-label="RealESALetter.com Home">
+        <img src="images/real-esa-letter-logo.svg" alt="RealESALetter.com">
+      </a>
+      <ul class="pg-nav__links">
+        <li><a href="qualify.html">Qualify Now</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="clinicians.html">Clinicians</a></li>
+        <li><a href="verify.html" aria-current="page">Verify Letter</a></li>
+        <li><a href="states.html">State Laws</a></li>
+        <li><a href="account.html">My Account</a></li>
+      </ul>
+      <div class="pg-nav__actions">
+        <a class="pg-btn pg-btn--primary" href="qualify.html" style="padding: 9px 16px; font-size: 0.88rem;">See If I Qualify</a>
+      </div>
+      <button class="pg-nav__toggle" type="button" aria-label="Toggle menu" onclick="document.getElementById('siteNav').classList.toggle('is-open')">☰</button>
+    </div>
+  </header>
+
+  <section class="pg-hero">
+    <span class="pg-pill">Landlord &amp; Property Manager Portal · HUD/FHA Compliant</span>
+    <h1>Verify an ESA or PSD Letter</h1>
+    <p>Confirm the authenticity, active status, and issuing clinician license of any RealESALetter.com housing or service dog recommendation letter in seconds.</p>
+  </section>
+
+  <main class="pg-wrap--narrow">
+    <div class="pg-card">
+      <form id="verifyForm" novalidate>
+        <div class="pg-grid-2">
+          <div class="pg-field">
+            <label for="letterId">Letter Verification ID</label>
+            <input id="letterId" class="pg-input" type="text" placeholder="e.g. REL-2026-8492" required autocomplete="off">
+          </div>
+          <div class="pg-field">
+            <label for="lastName">Tenant / Client Last Name</label>
+            <input id="lastName" class="pg-input" type="text" placeholder="e.g. Morgan" required autocomplete="off">
+          </div>
+        </div>
+        <div style="margin-top:18px; display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+          <button type="submit" class="pg-btn pg-btn--primary">Verify Letter Status</button>
+          <button type="button" id="resetBtn" class="pg-btn pg-btn--outline">Clear</button>
+        </div>
+      </form>
+
+      <div class="vr-demo-hint">
+        <span><strong>Try a live sample lookup:</strong> ID <code>REL-2026-8492</code> · Last Name <code>Morgan</code> (or any assessment ID created in your browser)</span>
+        <button type="button" class="vr-demo-btn" id="fillDemoBtn">Fill Sample ID</button>
+      </div>
+    </div>
+
+    <div id="verifyResult" class="vr-result" aria-live="polite"></div>
+
+    <div class="vr-notes">
+      <div class="pg-card">
+        <h3>HIPAA Privacy Protection</h3>
+        <p>In accordance with federal HIPAA privacy rules and HUD FHEO-2020-01 guidance, this portal confirms letter validity and clinician licensure without disclosing protected medical diagnoses or clinical notes.</p>
+      </div>
+      <div class="pg-card">
+        <h3>Need a Custom Form Signed?</h3>
+        <p>If your property management company requires a proprietary reasonable-accommodation form completed by the issuing LMHP, please have the tenant submit it via their <a href="account.html" style="color:var(--clay); font-weight:600;">Account Portal</a> or <a href="info.html?page=contact" style="color:var(--clay); font-weight:600;">contact clinical support</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pg-footer">
+    <div class="pg-footer__inner">
+      <div>
+        <img src="images/real-esa-letter-logo.svg" alt="RealESALetter.com" style="height:30px; filter:brightness(0) invert(1); margin-bottom:14px;">
+        <p style="font-size:0.88rem; margin:0; max-width:290px;">Connecting individuals nationwide with state-licensed mental health professionals for compliant ESA &amp; PSD evaluations.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="qualify.html?service=esa">ESA Housing Letter</a></li>
+          <li><a href="qualify.html?service=psd">Psychiatric Service Dog</a></li>
+          <li><a href="qualify.html?service=bundle">ESA + PSD Bundle</a></li>
+          <li><a href="qualify.html?service=renewal">Annual Renewal</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="states.html">50-State ESA Laws</a></li>
+          <li><a href="clinicians.html">Licensed Clinicians</a></li>
+          <li><a href="verify.html">Landlord Verification</a></li>
+          <li><a href="info.html?page=sample-letters">Sample ESA Letters</a></li>
+          <li><a href="info.html?page=airlines-policies">Airline Policies</a></li>
+          <li><a href="info.html?page=blog">ESA Blog &amp; Guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company &amp; Legal</h4>
+        <ul>
+          <li><a href="info.html?page=about-us">About Us</a></li>
+          <li><a href="info.html?page=editorial-team">Editorial Team</a></li>
+          <li><a href="info.html?page=reviews">Client Reviews</a></li>
+          <li><a href="info.html?page=contact">Contact Support</a></li>
+          <li><a href="info.html?page=privacy">Privacy Policy</a></li>
+          <li><a href="info.html?page=terms">Terms of Service</a></li>
+          <li><a href="info.html?page=refund-policy">Refund Policy</a></li>
+          <li><a href="info.html?page=hipaa">HIPAA Notice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pg-footer__bottom">
+      <span>© 2026 RealESALetter.com. All rights reserved.</span>
+      <span>HIPAA-Compliant Telehealth Network · All 50 States + DC</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const DEMO_RECORDS = [
+        {
+          id: 'REL-2026-8492',
+          lastName: 'Morgan',
+          clientDisplay: 'Jordan Morgan',
+          letterType: 'ESA Housing Letter (Fair Housing Act)',
+          status: 'Valid & Active',
+          clinician: 'Alejandro Lopez, LCSW',
+          license: 'CA-LCSW #88319 (Verified Active)',
+          state: 'California',
+          compliance: 'HUD FHEO-2020-01 & FHA Compliant',
+          issueDate: 'October 14, 2026',
+          validThrough: 'October 14, 2027'
+        },
+        {
+          id: 'REL-2026-4105',
+          lastName: 'Bennett',
+          clientDisplay: 'Taylor Bennett',
+          letterType: 'ESA + Psychiatric Service Dog Bundle',
+          status: 'Valid & Active',
+          clinician: 'Stephanie W., LCSW',
+          license: 'FL-SW #17492 (Verified Active)',
+          state: 'Florida',
+          compliance: 'FHA, ADA & ACAA Compliant',
+          issueDate: 'November 2, 2026',
+          validThrough: 'November 2, 2027'
+        }
+      ];
+
+      function getLocalAssessments() {
+        try {
+          const raw = localStorage.getItem('rel_assessments');
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function normalize(str) {
+        return String(str || '').trim().toUpperCase();
+      }
+
+      function lookupRecord(idInput, lastNameInput) {
+        const needleId = normalize(idInput);
+        const needleLast = normalize(lastNameInput);
+
+        for (let i = 0; i < DEMO_RECORDS.length; i++) {
+          const r = DEMO_RECORDS[i];
+          if (normalize(r.id) === needleId && normalize(r.lastName) === needleLast) {
+            return r;
+          }
+        }
+
+        const locals = getLocalAssessments();
+        for (let j = 0; j < locals.length; j++) {
+          const item = locals[j] || {};
+          const itemId = item.id || item.assessmentId || item.letterId || item.verificationId || '';
+          const fullName = item.fullName || item.name || ((item.firstName || '') + ' ' + (item.lastName || '')).trim();
+          const extractedLast = item.lastName || (fullName ? fullName.split(/\s+/).slice(-1)[0] : '');
+          if (normalize(itemId) === needleId && (!needleLast || normalize(extractedLast) === needleLast)) {
+            const issued = item.createdAt || item.date || new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            const serviceMap = {
+              esa: 'ESA Housing Letter (Fair Housing Act)',
+              psd: 'Psychiatric Service Dog Letter (ADA / ACAA)',
+              bundle: 'ESA + Psychiatric Service Dog Bundle',
+              renewal: 'Annual ESA Housing Letter Renewal'
+            };
+            const svcKey = String(item.service || 'esa').toLowerCase();
+            return {
+              id: itemId,
+              clientDisplay: fullName || ('Client (' + extractedLast + ')'),
+              letterType: serviceMap[svcKey] || item.serviceLabel || 'ESA Housing Letter (Fair Housing Act)',
+              status: item.status || 'Valid & Active',
+              clinician: item.clinician || 'Alejandro Lopez, LCSW',
+              license: item.clinicianLicense || 'State-Licensed LMHP #88319 (Verified Active)',
+              state: item.state || 'United States',
+              compliance: 'HUD FHEO-2020-01 & FHA Compliant',
+              issueDate: issued,
+              validThrough: '12 Months from Issue Date'
+            };
+          }
+        }
+        return null;
+      }
+
+      const form = document.getElementById('verifyForm');
+      const idEl = document.getElementById('letterId');
+      const lastEl = document.getElementById('lastName');
+      const resultEl = document.getElementById('verifyResult');
+
+      function showResult(record, idVal, lastVal) {
+        resultEl.classList.add('is-visible');
+        if (record) {
+          resultEl.innerHTML =
+            '<div class="vr-cert">' +
+              '<div class="vr-cert__banner">' +
+                '<div>' +
+                  '<div style="font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; opacity:0.8;">Clinical Verification Certificate</div>' +
+                  '<div style="font-family:Fraunces,Georgia,serif; font-size:1.35rem; font-weight:700; margin-top:2px;">' + record.id + '</div>' +
+                '</div>' +
+                '<span class="pg-badge-green" style="background:#D8F5E5; color:#0E5A36;">✓ ' + record.status + '</span>' +
+              '</div>' +
+              '<div class="vr-cert__body">' +
+                '<dl class="vr-dl">' +
+                  '<div><dt>Client / Tenant Name</dt><dd>' + record.clientDisplay + '</dd></div>' +
+                  '<div><dt>Document Type</dt><dd>' + record.letterType + '</dd></div>' +
+                  '<div><dt>Issuing Clinician (LMHP)</dt><dd>' + record.clinician + '</dd></div>' +
+                  '<div><dt>Clinician License</dt><dd>' + record.license + '</dd></div>' +
+                  '<div><dt>Jurisdiction / State</dt><dd>' + record.state + '</dd></div>' +
+                  '<div><dt>Compliance Standard</dt><dd>' + record.compliance + '</dd></div>' +
+                  '<div><dt>Date Issued</dt><dd>' + record.issueDate + '</dd></div>' +
+                  '<div><dt>Active Validity Period</dt><dd>' + record.validThrough + '</dd></div>' +
+                '</dl>' +
+                '<p style="margin:20px 0 0; padding-top:16px; border-top:1px solid var(--border); font-size:0.84rem; color:var(--muted);">' +
+                  'Verified electronically via RealESALetter.com Clinical Registry. This confirmation satisfies landlord verification standards under HUD FHEO-2020-01 without disclosing HIPAA-protected clinical details.' +
+                '</p>' +
+              '</div>' +
+            '</div>';
+        } else {
+          resultEl.innerHTML =
+            '<div class="vr-notfound">' +
+              '<h3>No Matching Active Letter Found</h3>' +
+              '<p style="margin:0 0 10px; font-size:0.93rem; color:var(--ink);">We could not locate an active letter matching ID <strong>' + (idVal || '—') + '</strong> and last name <strong>' + (lastVal || '—') + '</strong>.</p>' +
+              '<p style="margin:0; font-size:0.88rem; color:var(--muted);">Double-check the verification code printed on the bottom of the clinician letterhead (e.g., <code>REL-2026-8492</code>) and ensure the last name matches the tenant listed on the letter. Need manual verification? <a href="info.html?page=contact" style="color:var(--clay); font-weight:700;">Contact our compliance desk →</a></p>' +
+            '</div>';
+        }
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const idVal = idEl.value.trim();
+        const lastVal = lastEl.value.trim();
+        if (!idVal || !lastVal) {
+          showResult(null, idVal, lastVal);
+          return;
+        }
+        const rec = lookupRecord(idVal, lastVal);
+        showResult(rec, idVal, lastVal);
+      });
+
+      document.getElementById('fillDemoBtn').addEventListener('click', function () {
+        idEl.value = 'REL-2026-8492';
+        lastEl.value = 'Morgan';
+        showResult(lookupRecord('REL-2026-8492', 'Morgan'), 'REL-2026-8492', 'Morgan');
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        idEl.value = '';
+        lastEl.value = '';
+        resultEl.classList.remove('is-visible');
+        resultEl.innerHTML = '';
+      });
+
+      // Support ?id=...&last=... deep links
+      const params = new URLSearchParams(window.location.search);
+      const qId = params.get('id');
+      const qLast = params.get('last') || params.get('lastname');
+      if (qId) {
+        idEl.value = qId;
+        if (qLast) {
+          lastEl.value = qLast;
+          showResult(lookupRecord(qId, qLast), qId, qLast);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

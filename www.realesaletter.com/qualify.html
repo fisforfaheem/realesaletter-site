@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="fonts/Literata-Regular.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="css/style.min_v%3D1789711723.css?v=20261231">
+  <link rel="stylesheet" href="css/pages.css?v=20261231">
+  <title>Clinical Eligibility Assessment | RealESALetter</title>
+  <meta name="description" content="Complete your confidential 5-step clinical screening to see if you qualify for an ESA or Psychiatric Service Dog letter from a licensed therapist in your state.">
+  <link rel="icon" type="image/x-icon" sizes="any" href="favicon_v%3D7.ico">
+  <link rel="icon" type="image/svg+xml" href="images/favicon_v%3D7.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon_v%3D7.png">
+</head>
+<body class="pg-body">
+  <!-- Sticky Navigation -->
+  <header class="pg-nav">
+    <div class="pg-nav__inner">
+      <a class="pg-nav__brand" href="./" aria-label="RealESALetter Home">
+        <img src="images/real-esa-letter-logo.svg" width="134" height="40" alt="RealESALetter">
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="pg-nav__links">
+          <li><a class="pg-nav__link" href="pricing.html">Pricing</a></li>
+          <li><a class="pg-nav__link" href="clinicians.html">Clinicians</a></li>
+          <li><a class="pg-nav__link" href="states.html">State Laws</a></li>
+          <li><a class="pg-nav__link" href="verify.html">Verify Letter</a></li>
+          <li><a class="pg-nav__link is-active" href="qualify.html" aria-current="page">Qualify</a></li>
+        </ul>
+      </nav>
+
+      <div class="pg-nav__actions">
+        <a class="pg-nav__account" href="account.html" id="navAccountLink">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="navAccountText">Account</span>
+        </a>
+        <a class="pg-btn pg-btn--primary pg-btn--sm" href="qualify.html">See If I Qualify</a>
+        <button class="pg-nav__toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="navMobile" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="pg-nav__mobile" id="navMobile">
+      <div class="pg-nav__mobile-links">
+        <a href="./">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="clinicians.html">Clinicians</a>
+        <a href="states.html">State Laws</a>
+        <a href="verify.html">Verify Letter</a>
+        <a href="account.html">My Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pg-main">
+    <!-- Hero Header -->
+    <section class="pg-hero pg-hero--compact pg-hero--center">
+      <div class="pg-wrap pg-wrap--narrow">
+        <div class="pg-hero__eyebrow">
+          <span class="pg-hero__eyebrow-dot" aria-hidden="true"></span>
+          HIPAA-Compliant Clinical Intake
+        </div>
+        <h1 class="pg-hero__title">See If You Qualify</h1>
+        <p class="pg-hero__subtitle">
+          Complete this 2-minute clinical screening. A licensed mental health professional in your state will review your assessment confidentially.
+        </p>
+        <div class="pg-hero__meta">
+          <span class="pg-hero__meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg>
+            Licensed in all 50 states + DC
+          </span>
+          <span class="pg-hero__meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            24-hour clinician review*
+          </span>
+          <span class="pg-hero__meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            100% private &amp; encrypted
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wizard Section -->
+    <section class="pg-section pg-section--tight">
+      <div class="pg-wrap pg-wrap--narrow">
+        <div class="pg-card pg-card--lg" id="wizardCard">
+          <!-- Progress Bar -->
+          <div class="pg-progress" id="progressContainer">
+            <div class="pg-progress__meta">
+              <span class="pg-progress__step-label" id="progressStepLabel">Step 1 of 5</span>
+              <span id="progressStepName">Select Service</span>
+            </div>
+            <div class="pg-progress__track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progressTrack">
+              <div class="pg-progress__fill" id="progressFill" style="width: 20%;"></div>
+            </div>
+            <div class="pg-progress__steps" aria-hidden="true">
+              <span class="pg-progress__step is-active" data-step-indicator="1">1. Service</span>
+              <span class="pg-progress__step" data-step-indicator="2">2. State</span>
+              <span class="pg-progress__step" data-step-indicator="3">3. Companion</span>
+              <span class="pg-progress__step" data-step-indicator="4">4. Screening</span>
+              <span class="pg-progress__step" data-step-indicator="5">5. Account</span>
+            </div>
+          </div>
+
+          <form id="qualifyForm" novalidate>
+            <!-- STEP 1: SERVICE -->
+            <div class="pg-step is-active" data-step="1">
+              <h2 class="pg-step__heading">Which clinical service do you need?</h2>
+              <p class="pg-step__lead">Choose the letter or consultation that fits your housing or travel needs. You can update your plan before approval.</p>
+
+              <div class="pg-option-grid" id="serviceOptions" role="radiogroup" aria-label="Clinical service">
+                <button type="button" class="pg-option-card is-selected" data-service="esa" role="radio" aria-checked="true">
+                  <span class="pg-option-card__main">
+                    <span class="pg-option-card__radio" aria-hidden="true"></span>
+                    <span>
+                      <span class="pg-option-card__title">ESA Housing Letter</span>
+                      <span class="pg-option-card__desc">Fair Housing Act (FHA) compliant letter waiving pet rent, deposits, and breed restrictions.</span>
+                    </span>
+                  </span>
+                  <span class="pg-option-card__price">$149<small>one-time</small></span>
+                </button>
+
+                <button type="button" class="pg-option-card" data-service="psd" role="radio" aria-checked="false">
+                  <span class="pg-option-card__main">
+                    <span class="pg-option-card__radio" aria-hidden="true"></span>
+                    <span>
+                      <span class="pg-option-card__title">Psychiatric Service Dog Letter</span>
+                      <span class="pg-option-card__desc">ADA &amp; Air Carrier Access Act documentation for task-trained psychiatric service dogs.</span>
+                    </span>
+                  </span>
+                  <span class="pg-option-card__price">$199<small>one-time</small></span>
+                </button>
+
+                <button type="button" class="pg-option-card" data-service="bundle" role="radio" aria-checked="false">
+                  <span class="pg-option-card__main">
+                    <span class="pg-option-card__radio" aria-hidden="true"></span>
+                    <span>
+                      <span class="pg-option-card__title">
+                        ESA + PSD Bundle
+                        <span class="pg-badge-green" style="margin-left: 6px;">Save $99</span>
+                      </span>
+                      <span class="pg-option-card__desc">Complete clinical documentation covering both FHA housing protection and PSD eligibility.</span>
+                    </span>
+                  </span>
+                  <span class="pg-option-card__price">$249<small>one-time</small></span>
+                </button>
+
+                <button type="button" class="pg-option-card" data-service="renewal" role="radio" aria-checked="false">
+                  <span class="pg-option-card__main">
+                    <span class="pg-option-card__radio" aria-hidden="true"></span>
+                    <span>
+                      <span class="pg-option-card__title">Annual Renewal</span>
+                      <span class="pg-option-card__desc">Yearly reassessment and updated ESA housing letter for existing letter holders.</span>
+                    </span>
+                  </span>
+                  <span class="pg-option-card__price">$99<small>renewal</small></span>
+                </button>
+
+                <button type="button" class="pg-option-card" data-service="psdcon" role="radio" aria-checked="false">
+                  <span class="pg-option-card__main">
+                    <span class="pg-option-card__radio" aria-hidden="true"></span>
+                    <span>
+                      <span class="pg-option-card__title">PSD Consultation</span>
+                      <span class="pg-option-card__desc">1-on-1 clinical session to evaluate PSD eligibility and disability-related task training.</span>
+                    </span>
+                  </span>
+                  <span class="pg-option-card__price">$79<small>session</small></span>
+                </button>
+              </div>
+
+              <div class="pg-error-msg" id="errStep1">Please select a service to continue.</div>
+
+              <div class="pg-actions">
+                <a class="pg-btn pg-btn--ghost" href="pricing.html">Compare Plans</a>
+                <button type="button" class="pg-btn pg-btn--primary" data-next>
+                  Continue
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2: STATE OF RESIDENCE -->
+            <div class="pg-step" data-step="2">
+              <h2 class="pg-step__heading">What is your state of residence?</h2>
+              <p class="pg-step__lead">Federal housing rules require your evaluating therapist to hold an active license in the state where you live.</p>
+
+              <div class="pg-field">
+                <label class="pg-label" for="stateSelect">State or District</label>
+                <select class="pg-select" id="stateSelect" name="state" required>
+                  <option value="">Select your state...</option>
+                </select>
+                <span class="pg-helper">We match you with an actively licensed LMFT, LCSW, LPC, or Psychologist in your jurisdiction.</span>
+              </div>
+
+              <!-- Dynamic 30-day state law amber notice -->
+              <div class="pg-notice pg-notice--amber" id="state30DayNotice" style="display: none; margin-top: 16px;" role="status">
+                <svg class="pg-notice__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                <div>
+                  <span class="pg-notice__title" id="state30DayTitle">30-Day Client-Provider Relationship Law</span>
+                  <span id="state30DayBody">
+                    State law requires a 30-day established clinical relationship with your licensed therapist before an ESA housing letter may be issued. Your intake starts Day 1 today, and we include your required follow-up check-in at no extra fee.
+                  </span>
+                </div>
+              </div>
+
+              <!-- Standard state green notice -->
+              <div class="pg-notice pg-notice--green" id="stateStandardNotice" style="display: none; margin-top: 16px;" role="status">
+                <svg class="pg-notice__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <div>
+                  <span class="pg-notice__title" id="stateStandardTitle">Licensed clinicians available</span>
+                  <span>No 30-day waiting period applies in this state. Most eligible assessments are reviewed and delivered within 24 hours.</span>
+                </div>
+              </div>
+
+              <div class="pg-error-msg" id="errStep2">Please select your state of residence.</div>
+
+              <div class="pg-actions">
+                <button type="button" class="pg-btn pg-btn--outline" data-prev>Back</button>
+                <button type="button" class="pg-btn pg-btn--primary" data-next>
+                  Continue
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3: YOUR COMPANION ANIMAL -->
+            <div class="pg-step" data-step="3">
+              <h2 class="pg-step__heading">Tell us about your companion animal</h2>
+              <p class="pg-step__lead">This helps your clinician tailor your housing or service-animal documentation accurately.</p>
+
+              <div class="pg-field">
+                <span class="pg-label">Animal Type</span>
+                <div class="pg-option-grid pg-option-grid--3 pg-option-grid--keep-row" id="petTypeOptions" role="radiogroup" aria-label="Animal type">
+                  <button type="button" class="pg-option-card pg-option-card--center is-selected" data-pet-type="Dog" role="radio" aria-checked="true">
+                    <span class="pg-option-card__title">Dog</span>
+                  </button>
+                  <button type="button" class="pg-option-card pg-option-card--center" data-pet-type="Cat" role="radio" aria-checked="false">
+                    <span class="pg-option-card__title">Cat</span>
+                  </button>
+                  <button type="button" class="pg-option-card pg-option-card--center" data-pet-type="Other" role="radio" aria-checked="false">
+                    <span class="pg-option-card__title">Other</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pg-field">
+                <span class="pg-label">Number of Companion Animals</span>
+                <div class="pg-option-grid pg-option-grid--3 pg-option-grid--keep-row" id="petCountOptions" role="radiogroup" aria-label="Number of companion animals">
+                  <button type="button" class="pg-option-card pg-option-card--center is-selected" data-pet-count="1" role="radio" aria-checked="true">
+                    <span class="pg-option-card__title">1</span>
+                  </button>
+                  <button type="button" class="pg-option-card pg-option-card--center" data-pet-count="2" role="radio" aria-checked="false">
+                    <span class="pg-option-card__title">2</span>
+                  </button>
+                  <button type="button" class="pg-option-card pg-option-card--center" data-pet-count="3+" role="radio" aria-checked="false">
+                    <span class="pg-option-card__title">3+</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pg-grid-2" style="margin-top: 20px;">
+                <div class="pg-field" style="margin-bottom: 0;">
+                  <label class="pg-label" for="petName">Pet Name <span class="pg-label__opt">(optional)</span></label>
+                  <input class="pg-input" id="petName" name="petName" type="text" placeholder="e.g., Milo" maxlength="60">
+                </div>
+                <div class="pg-field" style="margin-bottom: 0;">
+                  <label class="pg-label" for="petBreed">Breed <span class="pg-label__opt">(optional)</span></label>
+                  <input class="pg-input" id="petBreed" name="petBreed" type="text" placeholder="e.g., Golden Retriever" maxlength="80">
+                </div>
+              </div>
+
+              <div class="pg-error-msg" id="errStep3">Please select your animal type and count.</div>
+
+              <div class="pg-actions">
+                <button type="button" class="pg-btn pg-btn--outline" data-prev>Back</button>
+                <button type="button" class="pg-btn pg-btn--primary" data-next>
+                  Continue
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 4: BRIEF CLINICAL SCREENING -->
+            <div class="pg-step" data-step="4">
+              <h2 class="pg-step__heading">Brief clinical screening</h2>
+              <p class="pg-step__lead">Your answers are protected under HIPAA and shared only with your evaluating clinician.</p>
+
+              <div class="pg-field">
+                <span class="pg-label">Current Housing Situation</span>
+                <div class="pg-option-grid pg-option-grid--2" id="housingOptions" role="radiogroup" aria-label="Housing situation">
+                  <button type="button" class="pg-option-card" data-housing="Renting" role="radio" aria-checked="false">
+                    <span class="pg-option-card__main">
+                      <span class="pg-option-card__radio" aria-hidden="true"></span>
+                      <span>
+                        <span class="pg-option-card__title">Renting</span>
+                        <span class="pg-option-card__desc">Currently in an apartment or rental home</span>
+                      </span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="pg-option-card" data-housing="Moving soon" role="radio" aria-checked="false">
+                    <span class="pg-option-card__main">
+                      <span class="pg-option-card__radio" aria-hidden="true"></span>
+                      <span>
+                        <span class="pg-option-card__title">Moving soon</span>
+                        <span class="pg-option-card__desc">Applying for a new lease or HOA</span>
+                      </span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="pg-option-card" data-housing="Current landlord request" role="radio" aria-checked="false">
+                    <span class="pg-option-card__main">
+                      <span class="pg-option-card__radio" aria-hidden="true"></span>
+                      <span>
+                        <span class="pg-option-card__title">Current landlord request</span>
+                        <span class="pg-option-card__desc">Property manager asked for documentation</span>
+                      </span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="pg-option-card" data-housing="College housing" role="radio" aria-checked="false">
+                    <span class="pg-option-card__main">
+                      <span class="pg-option-card__radio" aria-hidden="true"></span>
+                      <span>
+                        <span class="pg-option-card__title">College housing</span>
+                        <span class="pg-option-card__desc">Campus dorm or student housing office</span>
+                      </span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pg-field" style="margin-top: 24px;">
+                <span class="pg-label">Primary Support Areas <span class="pg-label__opt">(select all that apply)</span></span>
+                <div class="pg-chip-group" id="supportOptions" role="group" aria-label="Primary support areas">
+                  <button type="button" class="pg-chip" data-support="Anxiety" aria-pressed="false">
+                    <span class="pg-chip__check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    Anxiety
+                  </button>
+                  <button type="button" class="pg-chip" data-support="Stress" aria-pressed="false">
+                    <span class="pg-chip__check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    Stress
+                  </button>
+                  <button type="button" class="pg-chip" data-support="Depression" aria-pressed="false">
+                    <span class="pg-chip__check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    Depression
+                  </button>
+                  <button type="button" class="pg-chip" data-support="PTSD" aria-pressed="false">
+                    <span class="pg-chip__check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    PTSD
+                  </button>
+                  <button type="button" class="pg-chip" data-support="Sleep / Emotional regulation" aria-pressed="false">
+                    <span class="pg-chip__check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    Sleep / Emotional regulation
+                  </button>
+                </div>
+              </div>
+
+              <div class="pg-error-msg" id="errStep4">Please select your housing situation and at least one support area.</div>
+
+              <div class="pg-actions">
+                <button type="button" class="pg-btn pg-btn--outline" data-prev>Back</button>
+                <button type="button" class="pg-btn pg-btn--primary" data-next>
+                  Review &amp; Continue
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 5: CREATE YOUR ACCOUNT & REVIEW -->
+            <div class="pg-step" data-step="5">
+              <h2 class="pg-step__heading">Create your account &amp; review</h2>
+              <p class="pg-step__lead">Confirm your clinical intake details below so your state-licensed therapist can review your file and message you in your portal.</p>
+
+              <!-- Review Summary Card -->
+              <div class="pg-summary" aria-label="Assessment summary">
+                <div class="pg-summary__row">
+                  <span class="pg-summary__key">Selected Plan</span>
+                  <span class="pg-summary__val" id="sumService">—</span>
+                </div>
+                <div class="pg-summary__row">
+                  <span class="pg-summary__key">State of Residence</span>
+                  <span class="pg-summary__val" id="sumState">—</span>
+                </div>
+                <div class="pg-summary__row">
+                  <span class="pg-summary__key">Companion Animal</span>
+                  <span class="pg-summary__val" id="sumPet">—</span>
+                </div>
+                <div class="pg-summary__row">
+                  <span class="pg-summary__key">Housing Situation</span>
+                  <span class="pg-summary__val" id="sumHousing">—</span>
+                </div>
+                <div class="pg-summary__row">
+                  <span class="pg-summary__key">Support Areas</span>
+                  <span class="pg-summary__val" id="sumSupport">—</span>
+                </div>
+                <div class="pg-summary__row pg-summary__row--total">
+                  <span class="pg-summary__key">Plan Total <small style="display:block;font-weight:400;">100% refund if not approved</small></span>
+                  <span class="pg-summary__val" id="sumPrice">$149</span>
+                </div>
+              </div>
+
+              <!-- Signed-in banner (shown if user_rel exists) -->
+              <div class="pg-notice pg-notice--green" id="signedInBanner" style="display: none; margin-bottom: 20px;">
+                <svg class="pg-notice__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <div style="flex: 1;">
+                  <span class="pg-notice__title">Signed in to your account</span>
+                  <span id="signedInDetail">Submitting under your existing account.</span>
+                </div>
+                <button type="button" class="pg-btn pg-btn--outline pg-btn--sm" id="switchAccountBtn">Use another</button>
+              </div>
+
+              <div class="pg-field">
+                <label class="pg-label" for="fullName">Full Legal Name</label>
+                <input class="pg-input" id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Jane Doe" required>
+              </div>
+
+              <div class="pg-grid-2">
+                <div class="pg-field" style="margin-bottom: 0;">
+                  <label class="pg-label" for="emailInput">Email Address</label>
+                  <input class="pg-input" id="emailInput" name="email" type="email" autocomplete="email" placeholder="jane@example.com" required>
+                </div>
+                <div class="pg-field" id="passwordFieldWrap" style="margin-bottom: 0;">
+                  <label class="pg-label" for="passwordInput">Create Password</label>
+                  <input class="pg-input" id="passwordInput" name="password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required>
+                </div>
+              </div>
+
+              <p class="pg-helper" style="margin-top: 14px;">
+                By submitting, you agree to our <a href="info.html?page=terms">Terms of Service</a>, <a href="info.html?page=privacy-policy">Privacy Policy</a>, and <a href="info.html?page=refund-policy">100% Money-Back Guarantee</a>.
+              </p>
+
+              <div class="pg-error-msg" id="errStep5">Please enter your full name, a valid email address, and a password (at least 6 characters).</div>
+
+              <div class="pg-actions">
+                <button type="button" class="pg-btn pg-btn--outline" data-prev>Back</button>
+                <button type="submit" class="pg-btn pg-btn--primary pg-btn--lg" id="submitBtn">
+                  Submit Assessment
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- CONFIRMATION SCREEN -->
+          <div id="confirmScreen" style="display: none;" aria-live="polite">
+            <div style="text-align: center; padding: 8px 0 20px;">
+              <div style="width: 56px; height: 56px; border-radius: 999px; background: #EAF5EF; border: 1px solid rgba(29, 122, 78, 0.28); color: #1D7A4E; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <span class="pg-badge-green">Pending Clinician Review</span>
+              </div>
+              <h2 class="pg-step__heading" style="font-size: 30px; margin-bottom: 8px;">Your Assessment Is Submitted</h2>
+              <p class="pg-step__lead" style="max-width: 540px; margin: 0 auto 24px;">
+                We have matched your intake with a licensed mental health clinician in <strong id="confStateText">your state</strong>. You can track your review and download your letter in your account portal.
+              </p>
+            </div>
+
+            <div class="pg-summary">
+              <div class="pg-summary__row">
+                <span class="pg-summary__key">Assessment Reference ID</span>
+                <span class="pg-summary__val" id="confId" style="font-family: var(--font-mono, monospace);">REL-2026-0000</span>
+              </div>
+              <div class="pg-summary__row">
+                <span class="pg-summary__key">Status</span>
+                <span class="pg-summary__val" style="color: var(--color-emerald, #1D7A4E);">Pending Clinician Review</span>
+              </div>
+              <div class="pg-summary__row">
+                <span class="pg-summary__key">Selected Plan</span>
+                <span class="pg-summary__val" id="confService">—</span>
+              </div>
+              <div class="pg-summary__row">
+                <span class="pg-summary__key">State</span>
+                <span class="pg-summary__val" id="confState">—</span>
+              </div>
+              <div class="pg-summary__row">
+                <span class="pg-summary__key">Companion Animal</span>
+                <span class="pg-summary__val" id="confPet">—</span>
+              </div>
+              <div class="pg-summary__row">
+                <span class="pg-summary__key">Account Email</span>
+                <span class="pg-summary__val" id="confEmail">—</span>
+              </div>
+            </div>
+
+            <div class="pg-notice pg-notice--amber" id="conf30DayNote" style="display: none; margin-bottom: 24px;">
+              <svg class="pg-notice__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <div>
+                <span class="pg-notice__title">30-Day State Relationship Timeline Started</span>
+                <span>Today counts as Day 1 of your state-mandated 30-day client-provider relationship. Your assigned clinician will message you in your portal to schedule your follow-up check-in.</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px;">
+              <a class="pg-btn pg-btn--primary pg-btn--lg" href="account.html">
+                Open My Account Portal
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+              <a class="pg-btn pg-btn--outline pg-btn--lg" href="./">Return Home</a>
+            </div>
+          </div>
+        </div>
+
+        <p style="text-align: center; font-size: 12px; color: var(--pg-text-muted); margin-top: 18px;">
+          *24-hour delivery applies in 45 states + DC. State law in AR, CA, IA, LA, and MT requires a 30-day client-provider relationship prior to issuing an ESA housing letter.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="pg-footer">
+    <div class="pg-wrap">
+      <div class="pg-footer__top">
+        <div class="pg-footer__brand">
+          <a href="./" aria-label="RealESALetter Home">
+            <img src="images/real-esa-letter-logo.svg" width="124" height="36" alt="RealESALetter">
+          </a>
+          <p>FHA-compliant emotional support animal and psychiatric service dog evaluations conducted by state-licensed mental health professionals.</p>
+        </div>
+
+        <div class="pg-footer__cols">
+          <div class="pg-footer__col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="qualify.html?service=esa">ESA Housing Letter</a></li>
+              <li><a href="qualify.html?service=psd">PSD Letter</a></li>
+              <li><a href="qualify.html?service=bundle">ESA + PSD Bundle</a></li>
+              <li><a href="qualify.html?service=renewal">Annual Renewal</a></li>
+              <li><a href="pricing.html">All Plans &amp; Pricing</a></li>
+            </ul>
+          </div>
+          <div class="pg-footer__col">
+            <h4>Clinical Trust</h4>
+            <ul>
+              <li><a href="clinicians.html">Our Licensed Clinicians</a></li>
+              <li><a href="states.html">State ESA Laws</a></li>
+              <li><a href="verify.html">Verify a Letter</a></li>
+              <li><a href="account.html">Patient Portal</a></li>
+            </ul>
+          </div>
+          <div class="pg-footer__col">
+            <h4>Policies</h4>
+            <ul>
+              <li><a href="info.html?page=refund-policy">Refund Guarantee</a></li>
+              <li><a href="info.html?page=privacy-policy">Privacy Policy</a></li>
+              <li><a href="info.html?page=terms">Terms of Service</a></li>
+              <li><a href="info.html?page=hipaa">HIPAA Notice</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg-footer__bottom">
+        <span>&copy; 2026 RealESALetter. All rights reserved.</span>
+        <span>All evaluations are performed independently by licensed mental health professionals.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var SERVICES = {
+        esa: { id: 'esa', name: 'ESA Housing Letter', price: 149 },
+        psd: { id: 'psd', name: 'Psychiatric Service Dog Letter', price: 199 },
+        bundle: { id: 'bundle', name: 'ESA + PSD Bundle', price: 249 },
+        renewal: { id: 'renewal', name: 'Annual Renewal', price: 99 },
+        psdcon: { id: 'psdcon', name: 'PSD Consultation', price: 79 }
+      };
+
+      var THIRTY_DAY_STATES = {
+        AR: 'Arkansas (Act 692)',
+        CA: 'California (AB 468)',
+        IA: 'Iowa (SF 2268)',
+        LA: 'Louisiana (HB 407)',
+        MT: 'Montana (HB 703)'
+      };
+
+      var US_STATES = [
+        { code: 'AL', name: 'Alabama', slug: 'alabama' },
+        { code: 'AK', name: 'Alaska', slug: 'alaska' },
+        { code: 'AZ', name: 'Arizona', slug: 'arizona' },
+        { code: 'AR', name: 'Arkansas', slug: 'arkansas' },
+        { code: 'CA', name: 'California', slug: 'california' },
+        { code: 'CO', name: 'Colorado', slug: 'colorado' },
+        { code: 'CT', name: 'Connecticut', slug: 'connecticut' },
+        { code: 'DE', name: 'Delaware', slug: 'delaware' },
+        { code: 'DC', name: 'District of Columbia', slug: 'district-of-columbia' },
+        { code: 'FL', name: 'Florida', slug: 'florida' },
+        { code: 'GA', name: 'Georgia', slug: 'georgia' },
+        { code: 'HI', name: 'Hawaii', slug: 'hawaii' },
+        { code: 'ID', name: 'Idaho', slug: 'idaho' },
+        { code: 'IL', name: 'Illinois', slug: 'illinois' },
+        { code: 'IN', name: 'Indiana', slug: 'indiana' },
+        { code: 'IA', name: 'Iowa', slug: 'iowa' },
+        { code: 'KS', name: 'Kansas', slug: 'kansas' },
+        { code: 'KY', name: 'Kentucky', slug: 'kentucky' },
+        { code: 'LA', name: 'Louisiana', slug: 'louisiana' },
+        { code: 'ME', name: 'Maine', slug: 'maine' },
+        { code: 'MD', name: 'Maryland', slug: 'maryland' },
+        { code: 'MA', name: 'Massachusetts', slug: 'massachusetts' },
+        { code: 'MI', name: 'Michigan', slug: 'michigan' },
+        { code: 'MN', name: 'Minnesota', slug: 'minnesota' },
+        { code: 'MS', name: 'Mississippi', slug: 'mississippi' },
+        { code: 'MO', name: 'Missouri', slug: 'missouri' },
+        { code: 'MT', name: 'Montana', slug: 'montana' },
+        { code: 'NE', name: 'Nebraska', slug: 'nebraska' },
+        { code: 'NV', name: 'Nevada', slug: 'nevada' },
+        { code: 'NH', name: 'New Hampshire', slug: 'new-hampshire' },
+        { code: 'NJ', name: 'New Jersey', slug: 'new-jersey' },
+        { code: 'NM', name: 'New Mexico', slug: 'new-mexico' },
+        { code: 'NY', name: 'New York', slug: 'new-york' },
+        { code: 'NC', name: 'North Carolina', slug: 'north-carolina' },
+        { code: 'ND', name: 'North Dakota', slug: 'north-dakota' },
+        { code: 'OH', name: 'Ohio', slug: 'ohio' },
+        { code: 'OK', name: 'Oklahoma', slug: 'oklahoma' },
+        { code: 'OR', name: 'Oregon', slug: 'oregon' },
+        { code: 'PA', name: 'Pennsylvania', slug: 'pennsylvania' },
+        { code: 'RI', name: 'Rhode Island', slug: 'rhode-island' },
+        { code: 'SC', name: 'South Carolina', slug: 'south-carolina' },
+        { code: 'SD', name: 'South Dakota', slug: 'south-dakota' },
+        { code: 'TN', name: 'Tennessee', slug: 'tennessee' },
+        { code: 'TX', name: 'Texas', slug: 'texas' },
+        { code: 'UT', name: 'Utah', slug: 'utah' },
+        { code: 'VT', name: 'Vermont', slug: 'vermont' },
+        { code: 'VA', name: 'Virginia', slug: 'virginia' },
+        { code: 'WA', name: 'Washington', slug: 'washington' },
+        { code: 'WV', name: 'West Virginia', slug: 'west-virginia' },
+        { code: 'WI', name: 'Wisconsin', slug: 'wisconsin' },
+        { code: 'WY', name: 'Wyoming', slug: 'wyoming' }
+      ];
+
+      var STEP_NAMES = {
+        1: 'Select Service',
+        2: 'State of Residence',
+        3: 'Your Companion Animal',
+        4: 'Brief Clinical Screening',
+        5: 'Create Account & Review'
+      };
+
+      var state = {
+        step: 1,
+        service: 'esa',
+        stateCode: '',
+        petType: 'Dog',
+        petCount: '1',
+        petName: '',
+        petBreed: '',
+        housing: '',
+        supportAreas: [],
+        usingExistingAccount: false
+      };
+
+      // DOM refs
+      var form = document.getElementById('qualifyForm');
+      var steps = Array.prototype.slice.call(document.querySelectorAll('.pg-step'));
+      var stepIndicators = Array.prototype.slice.call(document.querySelectorAll('[data-step-indicator]'));
+      var progressContainer = document.getElementById('progressContainer');
+      var progressStepLabel = document.getElementById('progressStepLabel');
+      var progressStepName = document.getElementById('progressStepName');
+      var progressTrack = document.getElementById('progressTrack');
+      var progressFill = document.getElementById('progressFill');
+      var stateSelect = document.getElementById('stateSelect');
+      var state30DayNotice = document.getElementById('state30DayNotice');
+      var state30DayTitle = document.getElementById('state30DayTitle');
+      var state30DayBody = document.getElementById('state30DayBody');
+      var stateStandardNotice = document.getElementById('stateStandardNotice');
+      var stateStandardTitle = document.getElementById('stateStandardTitle');
+      var petNameInput = document.getElementById('petName');
+      var petBreedInput = document.getElementById('petBreed');
+      var fullNameInput = document.getElementById('fullName');
+      var emailInput = document.getElementById('emailInput');
+      var passwordInput = document.getElementById('passwordInput');
+      var passwordFieldWrap = document.getElementById('passwordFieldWrap');
+      var signedInBanner = document.getElementById('signedInBanner');
+      var signedInDetail = document.getElementById('signedInDetail');
+      var switchAccountBtn = document.getElementById('switchAccountBtn');
+      var confirmScreen = document.getElementById('confirmScreen');
+
+      // Mobile nav toggle
+      var navToggle = document.getElementById('navToggle');
+      var navMobile = document.getElementById('navMobile');
+      if (navToggle && navMobile) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = navMobile.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      // Populate state dropdown
+      US_STATES.forEach(function (st) {
+        var opt = document.createElement('option');
+        opt.value = st.code;
+        opt.textContent = st.name;
+        stateSelect.appendChild(opt);
+      });
+
+      function findStateByCode(code) {
+        return US_STATES.find(function (s) { return s.code === code; }) || null;
+      }
+
+      function findStateByParam(param) {
+        if (!param) return null;
+        var norm = String(param).trim().toLowerCase().replace(/_/g, '-');
+        return US_STATES.find(function (s) {
+          return s.slug === norm ||
+                 s.code.toLowerCase() === norm ||
+                 s.name.toLowerCase() === norm.replace(/-/g, ' ');
+        }) || null;
+      }
+
+      function setSelectedCard(containerSelector, attr, value) {
+        var cards = document.querySelectorAll(containerSelector + ' [' + attr + ']');
+        cards.forEach(function (card) {
+          var match = card.getAttribute(attr) === value;
+          card.classList.toggle('is-selected', match);
+          card.setAttribute('aria-checked', String(match));
+        });
+      }
+
+      function updateStateNotices() {
+        var st = findStateByCode(state.stateCode);
+        if (!st) {
+          state30DayNotice.style.display = 'none';
+          stateStandardNotice.style.display = 'none';
+          return;
+        }
+        if (THIRTY_DAY_STATES[st.code]) {
+          state30DayTitle.textContent = THIRTY_DAY_STATES[st.code] + ' — 30-Day Relationship Requirement';
+          state30DayBody.textContent =
+            st.name + ' law requires a 30-day established client-provider relationship with a licensed mental health clinician before an ESA housing letter can be issued. Submitting today starts Day 1, and your clinician will complete your required follow-up at no extra cost.';
+          state30DayNotice.style.display = 'flex';
+          stateStandardNotice.style.display = 'none';
+        } else {
+          stateStandardTitle.textContent = 'Licensed clinicians available in ' + st.name;
+          stateStandardNotice.style.display = 'flex';
+          state30DayNotice.style.display = 'none';
+        }
+      }
+
+      // Parse query parameters (?service=...&state=...)
+      function applyQueryParams() {
+        var params = new URLSearchParams(window.location.search);
+        var svcParam = (params.get('service') || '').trim().toLowerCase();
+        if (SERVICES[svcParam]) {
+          state.service = svcParam;
+          setSelectedCard('#serviceOptions', 'data-service', svcParam);
+        }
+        var stParam = params.get('state');
+        var matchedState = findStateByParam(stParam);
+        if (matchedState) {
+          state.stateCode = matchedState.code;
+          stateSelect.value = matchedState.code;
+          updateStateNotices();
+        }
+      }
+
+      // Hydrate signed-in user from localStorage.getItem('user_rel')
+      function hydrateSignedInUser() {
+        var raw = localStorage.getItem('user_rel');
+        if (!raw) return;
+        try {
+          var user = JSON.parse(raw);
+          if (user && (user.email || user.name)) {
+            state.usingExistingAccount = true;
+            if (user.name) {
+              fullNameInput.value = user.name;
+              var navText = document.getElementById('navAccountText');
+              if (navText) navText.textContent = user.name.split(' ')[0];
+            }
+            if (user.email) {
+              emailInput.value = user.email;
+              emailInput.readOnly = true;
+            }
+            passwordInput.required = false;
+            passwordFieldWrap.style.display = 'none';
+            signedInDetail.textContent = (user.name ? user.name + ' (' + (user.email || '') + ')' : user.email);
+            signedInBanner.style.display = 'flex';
+          }
+        } catch (e) {
+          // Ignore malformed storage
+        }
+      }
+
+      switchAccountBtn.addEventListener('click', function () {
+        state.usingExistingAccount = false;
+        signedInBanner.style.display = 'none';
+        emailInput.readOnly = false;
+        fullNameInput.value = '';
+        emailInput.value = '';
+        passwordInput.value = '';
+        passwordInput.required = true;
+        passwordFieldWrap.style.display = 'block';
+        fullNameInput.focus();
+      });
+
+      // Bind Step 1 service cards
+      document.querySelectorAll('#serviceOptions [data-service]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.service = btn.getAttribute('data-service');
+          setSelectedCard('#serviceOptions', 'data-service', state.service);
+          hideError(1);
+        });
+      });
+
+      // Bind Step 2 state select
+      stateSelect.addEventListener('change', function () {
+        state.stateCode = stateSelect.value;
+        updateStateNotices();
+        hideError(2);
+      });
+
+      // Bind Step 3 pet options
+      document.querySelectorAll('#petTypeOptions [data-pet-type]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.petType = btn.getAttribute('data-pet-type');
+          setSelectedCard('#petTypeOptions', 'data-pet-type', state.petType);
+          hideError(3);
+        });
+      });
+
+      document.querySelectorAll('#petCountOptions [data-pet-count]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.petCount = btn.getAttribute('data-pet-count');
+          setSelectedCard('#petCountOptions', 'data-pet-count', state.petCount);
+          hideError(3);
+        });
+      });
+
+      // Bind Step 4 housing & support chips
+      document.querySelectorAll('#housingOptions [data-housing]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.housing = btn.getAttribute('data-housing');
+          setSelectedCard('#housingOptions', 'data-housing', state.housing);
+          hideError(4);
+        });
+      });
+
+      document.querySelectorAll('#supportOptions [data-support]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var val = chip.getAttribute('data-support');
+          var idx = state.supportAreas.indexOf(val);
+          if (idx === -1) {
+            state.supportAreas.push(val);
+            chip.classList.add('is-selected');
+            chip.setAttribute('aria-pressed', 'true');
+          } else {
+            state.supportAreas.splice(idx, 1);
+            chip.classList.remove('is-selected');
+            chip.setAttribute('aria-pressed', 'false');
+          }
+          hideError(4);
+        });
+      });
+
+      function showError(stepNum, msg) {
+        var el = document.getElementById('errStep' + stepNum);
+        if (!el) return;
+        if (msg) el.textContent = msg;
+        el.classList.add('is-visible');
+      }
+
+      function hideError(stepNum) {
+        var el = document.getElementById('errStep' + stepNum);
+        if (el) el.classList.remove('is-visible');
+      }
+
+      function formatPetSummary() {
+        var parts = [state.petCount + ' ' + state.petType + (state.petCount === '1' ? '' : 's')];
+        var extras = [];
+        if (state.petName) extras.push(state.petName);
+        if (state.petBreed) extras.push(state.petBreed);
+        if (extras.length) parts.push('(' + extras.join(' · ') + ')');
+        return parts.join(' ');
+      }
+
+      function updateSummary() {
+        state.petName = petNameInput.value.trim();
+        state.petBreed = petBreedInput.value.trim();
+
+        var svc = SERVICES[state.service] || SERVICES.esa;
+        var st = findStateByCode(state.stateCode);
+
+        document.getElementById('sumService').textContent = svc.name;
+        var sumStateEl = document.getElementById('sumState');
+        if (st) {
+          sumStateEl.innerHTML = '';
+          sumStateEl.appendChild(document.createTextNode(st.name));
+          if (THIRTY_DAY_STATES[st.code]) {
+            var badge = document.createElement('span');
+            badge.className = 'pg-badge-amber';
+            badge.style.marginLeft = '8px';
+            badge.textContent = '30-day law';
+            sumStateEl.appendChild(badge);
+          }
+        } else {
+          sumStateEl.textContent = '—';
+        }
+        document.getElementById('sumPet').textContent = formatPetSummary();
+        document.getElementById('sumHousing').textContent = state.housing || '—';
+        document.getElementById('sumSupport').textContent = state.supportAreas.length ? state.supportAreas.join(', ') : '—';
+        document.getElementById('sumPrice').textContent = '$' + svc.price;
+      }
+
+      function validateStep(stepNum) {
+        hideError(stepNum);
+        if (stepNum === 1) {
+          if (!state.service || !SERVICES[state.service]) {
+            showError(1, 'Please select a service to continue.');
+            return false;
+          }
+          return true;
+        }
+        if (stepNum === 2) {
+          if (!state.stateCode) {
+            showError(2, 'Please select your state of residence to match with a state-licensed clinician.');
+            stateSelect.focus();
+            return false;
+          }
+          return true;
+        }
+        if (stepNum === 3) {
+          if (!state.petType || !state.petCount) {
+            showError(3, 'Please select your companion animal type and count.');
+            return false;
+          }
+          return true;
+        }
+        if (stepNum === 4) {
+          if (!state.housing) {
+            showError(4, 'Please select your current housing situation.');
+            return false;
+          }
+          if (state.supportAreas.length === 0) {
+            showError(4, 'Please select at least one primary support area.');
+            return false;
+          }
+          return true;
+        }
+        if (stepNum === 5) {
+          var name = fullNameInput.value.trim();
+          var email = emailInput.value.trim();
+          var pw = passwordInput.value;
+          var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+          if (name.length < 2) {
+            showError(5, 'Please enter your full legal name.');
+            fullNameInput.focus();
+            return false;
+          }
+          if (!emailOk) {
+            showError(5, 'Please enter a valid email address.');
+            emailInput.focus();
+            return false;
+          }
+          if (!state.usingExistingAccount && pw.length < 6) {
+            showError(5, 'Please create a password with at least 6 characters.');
+            passwordInput.focus();
+            return false;
+          }
+          return true;
+        }
+        return true;
+      }
+
+      function goToStep(targetStep) {
+        state.step = targetStep;
+        if (targetStep === 5) {
+          updateSummary();
+        }
+        steps.forEach(function (el) {
+          var num = parseInt(el.getAttribute('data-step'), 10);
+          el.classList.toggle('is-active', num === targetStep);
+        });
+        stepIndicators.forEach(function (ind) {
+          var num = parseInt(ind.getAttribute('data-step-indicator'), 10);
+          ind.classList.toggle('is-active', num === targetStep);
+          ind.classList.toggle('is-done', num < targetStep);
+        });
+        progressStepLabel.textContent = 'Step ' + targetStep + ' of 5';
+        progressStepName.textContent = STEP_NAMES[targetStep] || '';
+        progressTrack.setAttribute('aria-valuenow', String(targetStep));
+        progressFill.style.width = (targetStep * 20) + '%';
+
+        var cardTop = document.getElementById('wizardCard').getBoundingClientRect().top + window.pageYOffset - 92;
+        if (window.pageYOffset > cardTop) {
+          window.scrollTo({ top: Math.max(0, cardTop), behavior: 'smooth' });
+        }
+      }
+
+      // Next / Prev button handlers
+      document.querySelectorAll('[data-next]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (validateStep(state.step)) {
+            goToStep(Math.min(5, state.step + 1));
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-prev]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          hideError(state.step);
+          goToStep(Math.max(1, state.step - 1));
+        });
+      });
+
+      function generateAssessmentId() {
+        var digits = String(Math.floor(1000 + Math.random() * 9000));
+        return 'REL-2026-' + digits;
+      }
+
+      function safeReadJson(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      // Form Submit -> persist user + assessment to localStorage & show confirmation
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!validateStep(5)) return;
+
+        var fullName = fullNameInput.value.trim();
+        var email = emailInput.value.trim().toLowerCase();
+        var password = passwordInput.value;
+        var svc = SERVICES[state.service] || SERVICES.esa;
+        var st = findStateByCode(state.stateCode);
+        var nowIso = new Date().toISOString();
+
+        // 1. Save or update user in localStorage (rel_users_db, user_rel, token, user_name)
+        var usersDb = safeReadJson('rel_users_db', []);
+        if (!Array.isArray(usersDb)) usersDb = [];
+
+        var existingUser = usersDb.find(function (u) {
+          return u && u.email && u.email.toLowerCase() === email;
+        });
+
+        var userId;
+        if (!existingUser) {
+          userId = 'usr_' + Date.now();
+          usersDb.push({
+            id: userId,
+            name: fullName,
+            email: email,
+            password: password || '',
+            createdAt: nowIso
+          });
+          localStorage.setItem('rel_users_db', JSON.stringify(usersDb));
+        } else {
+          userId = existingUser.id || ('usr_' + Date.now());
+          if (fullName && existingUser.name !== fullName) {
+            existingUser.name = fullName;
+            localStorage.setItem('rel_users_db', JSON.stringify(usersDb));
+          }
+        }
+
+        var userRel = {
+          id: userId,
+          name: fullName,
+          email: email,
+          phone: (existingUser && existingUser.phone) || ''
+        };
+        localStorage.setItem('user_rel', JSON.stringify(userRel));
+        localStorage.setItem('user_name', fullName);
+        if (!localStorage.getItem('token') || !state.usingExistingAccount) {
+          localStorage.setItem('token', 'rel_tok_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10));
+        }
+
+        // Update nav account label immediately
+        var navText = document.getElementById('navAccountText');
+        if (navText) navText.textContent = fullName.split(' ')[0];
+
+        // 2. Save assessment to localStorage (rel_assessments)
+        var assessmentId = generateAssessmentId();
+        var assessment = {
+          id: assessmentId,
+          date: nowIso,
+          status: 'Pending Clinician Review',
+          service: svc.id,
+          serviceName: svc.name,
+          price: svc.price,
+          state: st ? st.name : state.stateCode,
+          stateCode: st ? st.code : state.stateCode,
+          stateSlug: st ? st.slug : '',
+          thirtyDayRule: Boolean(st && THIRTY_DAY_STATES[st.code]),
+          pet: {
+            type: state.petType,
+            count: state.petCount,
+            name: petNameInput.value.trim(),
+            breed: petBreedInput.value.trim()
+          },
+          housing: state.housing,
+          supportAreas: state.supportAreas.slice(),
+          userName: fullName,
+          userEmail: email
+        };
+
+        var assessments = safeReadJson('rel_assessments', []);
+        if (!Array.isArray(assessments)) assessments = [];
+        assessments.unshift(assessment);
+        localStorage.setItem('rel_assessments', JSON.stringify(assessments));
+
+        // 3. Render confirmation screen
+        document.getElementById('confId').textContent = assessmentId;
+        document.getElementById('confService').textContent = svc.name + ' ($' + svc.price + ')';
+        document.getElementById('confState').textContent = assessment.state;
+        document.getElementById('confStateText').textContent = assessment.state;
+        document.getElementById('confPet').textContent = formatPetSummary();
+        document.getElementById('confEmail').textContent = email;
+        document.getElementById('conf30DayNote').style.display = assessment.thirtyDayRule ? 'flex' : 'none';
+
+        progressContainer.style.display = 'none';
+        form.style.display = 'none';
+        confirmScreen.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Init
+      applyQueryParams();
+      hydrateSignedInUser();
+    })();
+  </script>
+</body>
+</html>

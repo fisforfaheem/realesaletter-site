@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transparent Pricing — ESA &amp; PSD Letters | RealESALetter.com</title>
+  <meta name="description" content="Clear, flat-rate pricing for state-licensed ESA Housing Letters ($149), Psychiatric Service Dog Letters ($199), ESA + PSD Bundles ($249), and Annual Renewals ($99). 100% Money-Back Guarantee.">
+  <link rel="icon" type="image/x-icon" sizes="any" href="favicon_v%3D7.ico">
+  <link rel="icon" type="image/svg+xml" href="images/favicon_v=7.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.min_v%3D1789711723.css?v=20261231">
+  <link rel="stylesheet" href="css/pages.css?v=20261231">
+  <style>
+    :root {
+      --pine: #133A2E;
+      --pine-deep: #0E2B22;
+      --clay: #C85A32;
+      --clay-hover: #B14D29;
+      --alabaster: #FAF8F4;
+      --sage: #EDF3F0;
+      --emerald: #1D7A4E;
+      --ink: #1C2723;
+      --muted: #52625C;
+      --border: #DCE5E0;
+    }
+    body {
+      margin: 0;
+      background: var(--alabaster);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .pg-serif { font-family: 'Fraunces', Georgia, serif; color: var(--pine); }
+    a { color: inherit; }
+
+    .pg-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .pg-nav__inner {
+      max-width: 1160px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .pg-nav__brand { display: inline-flex; align-items: center; text-decoration: none; }
+    .pg-nav__brand img { height: 32px; width: auto; display: block; }
+    .pg-nav__links { display: flex; align-items: center; gap: 22px; list-style: none; margin: 0; padding: 0; }
+    .pg-nav__links a {
+      text-decoration: none; font-size: 0.92rem; font-weight: 600; color: var(--ink);
+      transition: color .15s ease;
+    }
+    .pg-nav__links a:hover, .pg-nav__links a[aria-current="page"] { color: var(--clay); }
+    .pg-nav__actions { display: flex; align-items: center; gap: 12px; }
+    .pg-nav__toggle {
+      display: none; background: transparent; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; color: var(--pine); cursor: pointer;
+    }
+
+    .pg-hero {
+      background: linear-gradient(180deg, var(--sage) 0%, var(--alabaster) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 24px 52px;
+      text-align: center;
+    }
+    .pg-hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 14px 0 14px; }
+    .pg-hero p { max-width: 660px; margin: 0 auto; color: var(--muted); font-size: 1.06rem; }
+
+    .pg-wrap { max-width: 1160px; margin: 0 auto; padding: 48px 24px; }
+    .pg-wrap--narrow { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+
+    .pg-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--border);
+      color: var(--pine); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em;
+    }
+    .pg-badge-green {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #E4F5EC; color: var(--emerald);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .pg-badge-amber {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #FCEEE8; color: #9A3D1B;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+
+    .pg-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .pg-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+
+    .pg-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      padding: 28px; box-shadow: 0 6px 24px rgba(19, 58, 46, 0.05);
+      display: flex; flex-direction: column;
+    }
+    .pg-card--featured {
+      border: 2px solid var(--pine);
+      box-shadow: 0 14px 36px rgba(19, 58, 46, 0.12);
+      position: relative;
+    }
+
+    .pg-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; cursor: pointer; border: 1.5px solid transparent;
+      transition: background .15s ease, transform .15s ease, border-color .15s ease;
+    }
+    .pg-btn--primary { background: var(--clay); color: #fff; }
+    .pg-btn--primary:hover { background: var(--clay-hover); transform: translateY(-1px); color: #fff; }
+    .pg-btn--pine { background: var(--pine); color: #fff; }
+    .pg-btn--pine:hover { background: var(--pine-deep); transform: translateY(-1px); color: #fff; }
+    .pg-btn--outline { background: transparent; border-color: var(--pine); color: var(--pine); }
+    .pg-btn--outline:hover { background: var(--sage); }
+
+    /* Pricing page specifics */
+    .pr-price-row { display: flex; align-items: baseline; gap: 8px; margin: 16px 0 8px; }
+    .pr-price { font-family: 'Fraunces', Georgia, serif; font-size: 2.8rem; font-weight: 700; color: var(--pine); line-height: 1; }
+    .pr-term { font-size: 0.88rem; color: var(--muted); font-weight: 500; }
+    .pr-desc { color: var(--muted); font-size: 0.94rem; margin: 0 0 20px; }
+    .pr-list { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+    .pr-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem; color: var(--ink); }
+    .pr-check {
+      width: 20px; height: 20px; border-radius: 50%; background: #E4F5EC; color: var(--emerald);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; font-weight: 800; font-size: 0.75rem;
+    }
+
+    .pr-addons-title { margin: 56px 0 20px; font-size: 1.65rem; text-align: center; }
+    .pr-addon-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .pr-addon-price { font-family: 'Fraunces', Georgia, serif; font-size: 1.75rem; font-weight: 700; color: var(--pine); }
+
+    .pr-guarantee {
+      margin-top: 48px;
+      background: var(--pine); color: #FAF8F4;
+      border-radius: 20px; padding: 36px 32px;
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px;
+    }
+    .pr-guarantee h2 { color: #FAF8F4; margin: 0 0 8px; font-size: 1.6rem; }
+    .pr-guarantee p { margin: 0; color: rgba(250, 248, 244, 0.86); font-size: 0.96rem; max-width: 600px; }
+    .pr-guarantee__icon {
+      width: 68px; height: 68px; border-radius: 16px; background: rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .pr-faq { margin-top: 56px; }
+    .pr-faq h2 { text-align: center; font-size: 1.85rem; margin-bottom: 24px; }
+    .pr-faq details {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 22px; margin-bottom: 12px;
+    }
+    .pr-faq summary {
+      font-weight: 700; color: var(--pine); cursor: pointer; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .pr-faq summary::-webkit-details-marker { display: none; }
+    .pr-faq summary::after { content: '+'; font-size: 1.25rem; color: var(--clay); font-weight: 700; }
+    .pr-faq details[open] summary::after { content: '−'; }
+    .pr-faq details p { margin: 12px 0 0; color: var(--muted); font-size: 0.94rem; }
+
+    .pg-footer {
+      background: var(--pine); color: rgba(250, 248, 244, 0.85);
+      padding: 56px 24px 32px; margin-top: 64px;
+    }
+    .pg-footer__inner {
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px;
+    }
+    .pg-footer h4 { color: #fff; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 14px; }
+    .pg-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+    .pg-footer a { text-decoration: none; color: rgba(250, 248, 244, 0.78); font-size: 0.9rem; }
+    .pg-footer a:hover { color: #fff; }
+    .pg-footer__bottom {
+      max-width: 1160px; margin: 36px auto 0; padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 0.84rem; color: rgba(250, 248, 244, 0.68);
+    }
+
+    @media (max-width: 920px) {
+      .pg-grid-3 { grid-template-columns: 1fr; }
+      .pg-grid-2 { grid-template-columns: 1fr; }
+      .pr-guarantee { grid-template-columns: 1fr; text-align: left; }
+      .pg-footer__inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 760px) {
+      .pg-nav__links, .pg-nav__actions { display: none; }
+      .pg-nav.is-open .pg-nav__links {
+        display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 100%;
+        background: var(--alabaster); padding: 16px 24px 24px; border-bottom: 1px solid var(--border); gap: 14px;
+      }
+      .pg-nav__toggle { display: inline-flex; }
+      .pg-footer__inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="pg-nav" id="siteNav">
+    <div class="pg-nav__inner">
+      <a class="pg-nav__brand" href="./" aria-label="RealESALetter.com Home">
+        <img src="images/real-esa-letter-logo.svg" alt="RealESALetter.com">
+      </a>
+      <ul class="pg-nav__links">
+        <li><a href="qualify.html">Qualify Now</a></li>
+        <li><a href="pricing.html" aria-current="page">Pricing</a></li>
+        <li><a href="clinicians.html">Clinicians</a></li>
+        <li><a href="verify.html">Verify Letter</a></li>
+        <li><a href="states.html">State Laws</a></li>
+        <li><a href="account.html">My Account</a></li>
+      </ul>
+      <div class="pg-nav__actions">
+        <a class="pg-btn pg-btn--primary" href="qualify.html" style="padding: 9px 16px; font-size: 0.88rem;">See If I Qualify</a>
+      </div>
+      <button class="pg-nav__toggle" type="button" aria-label="Toggle menu" onclick="document.getElementById('siteNav').classList.toggle('is-open')">☰</button>
+    </div>
+  </header>
+
+  <section class="pg-hero">
+    <span class="pg-pill">No hidden fees · One-time annual evaluation</span>
+    <h1>Simple, Transparent Clinical Pricing</h1>
+    <p>Every plan includes a genuine evaluation with a mental health professional licensed in your state, HIPAA-compliant documentation, and our 100% Money-Back Guarantee if you do not qualify.</p>
+  </section>
+
+  <main class="pg-wrap">
+    <div class="pg-grid-3">
+      <!-- Plan 1: ESA Housing Letter -->
+      <article class="pg-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h2 style="margin:0; font-size:1.35rem;">ESA Housing Letter</h2>
+          <span class="pg-badge-green">FHA Compliant</span>
+        </div>
+        <div class="pr-price-row">
+          <span class="pr-price">$149</span>
+          <span class="pr-term">one-time · valid 12 months</span>
+        </div>
+        <p class="pr-desc">For tenants seeking Fair Housing Act protections, waived pet deposits, and exemption from breed or weight restrictions.</p>
+        <ul class="pr-list">
+          <li><span class="pr-check">✓</span><span>Evaluation by a state-licensed LMHP (LCSW, LMFT, LMHC, or PsyD)</span></li>
+          <li><span class="pr-check">✓</span><span>Official signed PDF letter on clinician letterhead with license #</span></li>
+          <li><span class="pr-check">✓</span><span>Waives monthly pet rent, deposits, and no-pet building policies</span></li>
+          <li><span class="pr-check">✓</span><span>Digital delivery in 24–48 hours after clinical approval</span></li>
+          <li><span class="pr-check">✓</span><span>Direct landlord verification support included</span></li>
+        </ul>
+        <a class="pg-btn pg-btn--outline" href="qualify.html?service=esa">Start ESA Assessment →</a>
+      </article>
+
+      <!-- Plan 2: ESA + PSD Bundle (Most Popular) -->
+      <article class="pg-card pg-card--featured">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h2 style="margin:0; font-size:1.35rem;">ESA + PSD Bundle</h2>
+          <span class="pg-badge-amber">Most Popular · Save $99</span>
+        </div>
+        <div class="pr-price-row">
+          <span class="pr-price">$249</span>
+          <span class="pr-term">one-time · best value</span>
+        </div>
+        <p class="pr-desc">Comprehensive housing and public-access/air-travel clinical documentation evaluated in a single streamlined consultation.</p>
+        <ul class="pr-list">
+          <li><span class="pr-check">✓</span><span>Everything in the ESA Housing Letter + PSD Letter plans</span></li>
+          <li><span class="pr-check">✓</span><span>FHA housing letter + ADA/ACAA Psychiatric Service Dog letter</span></li>
+          <li><span class="pr-check">✓</span><span>DOT Service Animal Air Transportation Form guidance</span></li>
+          <li><span class="pr-check">✓</span><span>Priority clinician matching &amp; expedited 24-hour review</span></li>
+          <li><span class="pr-check">✓</span><span>Complimentary Landlord Custom Form completion included</span></li>
+        </ul>
+        <a class="pg-btn pg-btn--primary" href="qualify.html?service=bundle">Start Bundle Assessment →</a>
+      </article>
+
+      <!-- Plan 3: Psychiatric Service Dog Letter -->
+      <article class="pg-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h2 style="margin:0; font-size:1.35rem;">Psychiatric Service Dog</h2>
+          <span class="pg-badge-green">ADA &amp; ACAA</span>
+        </div>
+        <div class="pr-price-row">
+          <span class="pr-price">$199</span>
+          <span class="pr-term">one-time · valid 12 months</span>
+        </div>
+        <p class="pr-desc">Clinical documentation confirming a qualifying mental health disability for a task-trained Psychiatric Service Dog.</p>
+        <ul class="pr-list">
+          <li><span class="pr-check">✓</span><span>Comprehensive clinical assessment with a state-licensed LMHP</span></li>
+          <li><span class="pr-check">✓</span><span>Official PSD recommendation letter under ADA &amp; ACAA guidelines</span></li>
+          <li><span class="pr-check">✓</span><span>Supports cabin air travel (DOT form readiness) &amp; housing access</span></li>
+          <li><span class="pr-check">✓</span><span>Covers task-trained psychiatric support dogs of any breed</span></li>
+          <li><span class="pr-check">✓</span><span>Online clinician license &amp; letter verification portal access</span></li>
+        </ul>
+        <a class="pg-btn pg-btn--pine" href="qualify.html?service=psd">Start PSD Assessment →</a>
+      </article>
+    </div>
+
+    <!-- Renewals & Add-ons -->
+    <h2 class="pr-addons-title">Renewals &amp; Landlord Form Support</h2>
+    <div class="pg-grid-2">
+      <div class="pg-card">
+        <div class="pr-addon-top">
+          <div>
+            <span class="pg-badge-green" style="margin-bottom:6px;">Returning Clients</span>
+            <h3 style="margin:4px 0 0; font-size:1.25rem;">Annual ESA / PSD Letter Renewal</h3>
+          </div>
+          <span class="pr-addon-price">$99</span>
+        </div>
+        <p class="pr-desc" style="margin-bottom:18px;">Landlords and property managers typically require an updated ESA letter every 12 months. Renew with a streamlined clinical follow-up and fresh issue date.</p>
+        <div style="margin-top:auto;">
+          <a class="pg-btn pg-btn--outline" href="qualify.html?service=renewal">Renew My Letter →</a>
+        </div>
+      </div>
+
+      <div class="pg-card">
+        <div class="pr-addon-top">
+          <div>
+            <span class="pg-badge-amber" style="margin-bottom:6px;">Optional Add-On</span>
+            <h3 style="margin:4px 0 0; font-size:1.25rem;">Custom Landlord &amp; PetScreening Forms</h3>
+          </div>
+          <span class="pr-addon-price">$49</span>
+        </div>
+        <p class="pr-desc" style="margin-bottom:18px;">If your apartment complex or PetScreening.com requests their own proprietary verification form, your assigned clinician will complete and sign it directly (free with the Bundle).</p>
+        <div style="margin-top:auto;">
+          <a class="pg-btn pg-btn--outline" href="qualify.html?service=esa&addon=landlord-form">Add During Checkout →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 100% Money-Back Guarantee Banner -->
+    <section class="pr-guarantee" aria-label="100% Money-Back Guarantee">
+      <div class="pr-guarantee__icon">
+        <img src="images/guarantee-shield.svg" alt="Guarantee Shield" width="38" height="38">
+      </div>
+      <div>
+        <h2>100% Risk-Free Money-Back Guarantee</h2>
+        <p>If our licensed mental health professional determines that an ESA or PSD letter is not clinically appropriate for you, you receive a full, automatic 100% refund — no cancellation fees and no awkward hoops.</p>
+      </div>
+      <div>
+        <a class="pg-btn pg-btn--primary" href="info.html?page=refund-policy">Read Refund Policy</a>
+      </div>
+    </section>
+
+    <!-- Concise Pricing FAQ -->
+    <section class="pr-faq">
+      <h2>Pricing &amp; Billing FAQ</h2>
+      <div class="pg-wrap--narrow" style="padding:0;">
+        <details open>
+          <summary>Are there any recurring subscriptions or surprise charges?</summary>
+          <p>No. Every ESA, PSD, Bundle, and Renewal fee is a single one-time payment. You are never enrolled in auto-billing. When your 12-month letter approaches expiration, we send a courtesy reminder so you can choose whether to renew for $99.</p>
+        </details>
+        <details>
+          <summary>What if I live in a 30-day state like California, Arkansas, Iowa, Louisiana, or Montana?</summary>
+          <p>Your flat-rate fee covers the full compliant clinical workflow, including the initial evaluation and the required 30-day follow-up consultation before your housing letter is issued — at zero extra cost.</p>
+        </details>
+        <details>
+          <summary>Can one ESA letter cover more than one emotional support animal?</summary>
+          <p>Yes. If your clinician determines that more than one animal provides distinct therapeutic support, you can add a second animal during your intake assessment without purchasing an entirely separate evaluation.</p>
+        </details>
+        <details>
+          <summary>Is the evaluation covered by HSA or FSA cards?</summary>
+          <p>Many clients successfully use HSA or FSA cards because the fee pays for a clinical evaluation with a licensed mental health professional. Coverage depends on your plan administrator, and we provide an itemized clinical receipt in your <a href="account.html" style="color:var(--clay); font-weight:600;">Account Portal</a>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pg-footer">
+    <div class="pg-footer__inner">
+      <div>
+        <img src="images/real-esa-letter-logo.svg" alt="RealESALetter.com" style="height:30px; filter:brightness(0) invert(1); margin-bottom:14px;">
+        <p style="font-size:0.88rem; margin:0; max-width:290px;">Connecting individuals nationwide with state-licensed mental health professionals for compliant ESA &amp; PSD evaluations.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="qualify.html?service=esa">ESA Housing Letter</a></li>
+          <li><a href="qualify.html?service=psd">Psychiatric Service Dog</a></li>
+          <li><a href="qualify.html?service=bundle">ESA + PSD Bundle</a></li>
+          <li><a href="qualify.html?service=renewal">Annual Renewal</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="states.html">50-State ESA Laws</a></li>
+          <li><a href="clinicians.html">Licensed Clinicians</a></li>
+          <li><a href="verify.html">Landlord Verification</a></li>
+          <li><a href="info.html?page=sample-letters">Sample ESA Letters</a></li>
+          <li><a href="info.html?page=airlines-policies">Airline Policies</a></li>
+          <li><a href="info.html?page=blog">ESA Blog &amp; Guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company &amp; Legal</h4>
+        <ul>
+          <li><a href="info.html?page=about-us">About Us</a></li>
+          <li><a href="info.html?page=editorial-team">Editorial Team</a></li>
+          <li><a href="info.html?page=reviews">Client Reviews</a></li>
+          <li><a href="info.html?page=contact">Contact Support</a></li>
+          <li><a href="info.html?page=privacy">Privacy Policy</a></li>
+          <li><a href="info.html?page=terms">Terms of Service</a></li>
+          <li><a href="info.html?page=refund-policy">Refund Policy</a></li>
+          <li><a href="info.html?page=hipaa">HIPAA Notice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pg-footer__bottom">
+      <span>© 2026 RealESALetter.com. All rights reserved.</span>
+      <span>HIPAA-Compliant Telehealth Network · All 50 States + DC</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,236 +1,419 @@
 import { getAllSettings, getApiPath } from './settings.js';
 
+const USERS_DB_KEY = 'rel_users_db';
+const PENDING_OTP_KEY = 'rel_pending_otp';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function normalizeEmailValue(email) {
+  return String(email || '').trim().toLowerCase();
+}
+
+function readUsersDb() {
+  try {
+    const raw = localStorage.getItem(USERS_DB_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function writeUsersDb(users) {
+  try {
+    localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
+  } catch (e) {
+    console.error('Unable to persist local users database:', e);
+  }
+}
+
+function generateUserId() {
+  return 'usr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+}
+
+function generateToken(userId) {
+  const payload = String(userId) + ':' + Date.now();
+  try {
+    return 'rel_tok_' + btoa(payload).replace(/=+$/, '');
+  } catch (e) {
+    return 'rel_tok_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+  }
+}
+
+function splitName(fullName, email) {
+  const cleaned = String(fullName || '').trim();
+  if (cleaned) {
+    const parts = cleaned.split(/\s+/);
+    return {
+      first_name: parts[0],
+      last_name: parts.slice(1).join(' '),
+    };
+  }
+  const prefix = String(email || 'patient').split('@')[0] || 'Patient';
+  const words = prefix
+    .replace(/[._-]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1));
+  return {
+    first_name: words[0] || 'Patient',
+    last_name: words.slice(1).join(' '),
+  };
+}
+
+function formatFullName(user) {
+  const first = (user.first_name || '').trim();
+  const last = (user.last_name || '').trim();
+  const combined = [first, last].filter(Boolean).join(' ');
+  return combined || user.name || user.email || 'Patient';
+}
+
+function persistSession(user, token) {
+  const fullName = formatFullName(user);
+  try {
+    const assessmentForm = JSON.parse(localStorage.getItem('assessment_form')) || {};
+    if (user.dob) assessmentForm.dob = user.dob;
+    if (user.state) assessmentForm.state = user.state;
+    localStorage.setItem('assessment_form', JSON.stringify(assessmentForm));
+  } catch (e) {
+    // Ignore malformed assessment_form
+  }
+
+  const userRel = {
+    id: user.id,
+    name: fullName,
+    email: user.email,
+    phone: user.phone || '',
+    state: user.state || '',
+  };
+
+  localStorage.setItem('user_rel', JSON.stringify(userRel));
+  localStorage.setItem('user_id', String(user.id));
+  localStorage.setItem('token', token);
+  localStorage.setItem('user_name', fullName);
+  localStorage.setItem('sessionSet', '1');
+}
+
+export function getCurrentUser() {
+  try {
+    const token = localStorage.getItem('token');
+    const raw = localStorage.getItem('user_rel');
+    if (!token || !raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && parsed.email ? parsed : null;
+  } catch (e) {
+    return null;
+  }
+}
+
 export function signin(data) {
   return new Promise(function (resolve, reject) {
-    $.ajax({
-      url: apiPath + 'api/login',
-      type: 'POST',
-      data: JSON.stringify(data),
-      contentType: 'application/json',
-      headers: {
-        Accept: 'application/json',
+    const settings = getAllSettings();
+    void settings;
+    void getApiPath();
+
+    const email = normalizeEmailValue(data && data.email);
+    const password = String((data && data.password) || '');
+
+    if (!email || !EMAIL_REGEX.test(email)) {
+      reject({ message: 'Please enter a valid email address.', type: 'error' });
+      return;
+    }
+
+    if (!password || password.length < 4) {
+      reject({ message: 'Please enter your password (at least 4 characters).', type: 'error' });
+      return;
+    }
+
+    const users = readUsersDb();
+    let user = users.find((u) => normalizeEmailValue(u.email) === email);
+
+    if (user) {
+      if (user.password && user.password !== password) {
+        reject({ message: 'Incorrect password. Please try again.', type: 'error' });
+        return;
+      }
+    } else {
+      // Allow seamless on-domain demo sign-in for new emails
+      const nameParts = splitName(data && data.name, email);
+      user = {
+        id: generateUserId(),
+        first_name: nameParts.first_name,
+        last_name: nameParts.last_name,
+        name: [nameParts.first_name, nameParts.last_name].filter(Boolean).join(' '),
+        email: email,
+        password: password,
+        phone: (data && data.phone) || '',
+        dob: (data && data.dob) || '',
+        state: (data && data.state) || '',
+        status: 1,
+        verified: true,
+        created_at: new Date().toISOString(),
+      };
+      users.push(user);
+      writeUsersDb(users);
+    }
+
+    const token = generateToken(user.id);
+    persistSession(user, token);
+
+    resolve({
+      message: 'Logged in Successfully.',
+      type: 'success',
+      session_data: {
+        id: user.id,
+        email: user.email,
+        login_session: 1,
       },
-    })
-      .done(function (data) {
-        // console.log('SIGN IN response ---> NEWW ', data);
-        let status = parseInt(data.user.status);
-        if (data.hasOwnProperty('errors')) {
-          reject({ message: data.errors[0], type: 'error' });
-        } else {
-          let assessment_form =
-            JSON.parse(localStorage.getItem('assessment_form')) || {};
-            // console.log("assessment_form",assessment_form);
-          assessment_form.dob = data.user.dob;
-          assessment_form.state = data.user.state;
-          localStorage.setItem(
-            'assessment_form',
-            JSON.stringify(assessment_form)
-          );
-          // Store user info separately
-          const user_rel = {
-            id: data.user.id,
-            name: data.user.first_name + ' ' + data.user.last_name,
-            email: data.user.email,
-            phone: data.user.phone,
-          };
-          localStorage.setItem('user_rel', JSON.stringify(user_rel));
-          localStorage.setItem('user_id', data.user.id);
-          localStorage.setItem('token', data.token);
-          localStorage.setItem(
-            'user_name',
-            data.user.first_name + ' ' + data.user.last_name
-          );
-          resolve({
-            message: 'Logged in Successfully.',
-            type: 'success',
-            session_data: data.session_data,
-            user: data.user,
-            token: data.token,
-          });
-        }
-      })
-      .fail(function (jqXHR) {
-        // console.log('jqXHR::', jqXHR.responseJSON);
-        reject({ message: jqXHR.responseJSON.message, type: 'error' });
-      });
+      user: user,
+      token: token,
+    });
   });
 }
 
 export function setLoginSession(data) {
   return new Promise(function (resolve, reject) {
-    $.post(basePath + 'set-local-session', data).done(function (data) {
-      // console.log('SET LOCAL SESSION response ---> NEWW', data);
-      if (data == 1) {
-        localStorage.setItem('sessionSet', '1');
-        resolve('session set');
-      } else if (data == 2) {
-        reject('incomplete data');
-      } else {
-        reject('invalid request');
-      }
+    if (!data || (!data.id && !data.email && !data.access_token)) {
+      reject('incomplete data');
+      return;
+    }
+    localStorage.setItem('sessionSet', '1');
+    if (data.id) {
+      localStorage.setItem('user_id', String(data.id));
+    }
+    if (data.access_token) {
+      localStorage.setItem('token', String(data.access_token));
+    }
+    resolve('session set');
+  });
+}
+
+export function register(data) {
+  return new Promise(function (resolve, reject) {
+    const email = normalizeEmailValue(data && data.email);
+    const password = String((data && data.password) || '');
+    const passwordConfirmation =
+      data && typeof data.password_confirmation !== 'undefined'
+        ? String(data.password_confirmation)
+        : password;
+
+    if (!email || !EMAIL_REGEX.test(email)) {
+      reject({ message: 'Please enter a valid email address.', type: 'error' });
+      return;
+    }
+
+    if (!password || password.length < 6) {
+      reject({ message: 'Password must be at least 6 characters long.', type: 'error' });
+      return;
+    }
+
+    if (password !== passwordConfirmation) {
+      reject({ message: 'Passwords do not match.', type: 'error' });
+      return;
+    }
+
+    const users = readUsersDb();
+    const existing = users.find((u) => normalizeEmailValue(u.email) === email);
+    if (existing) {
+      reject({
+        message: 'An account with this email already exists. Please sign in.',
+        type: 'error',
+      });
+      return;
+    }
+
+    const nameParts = splitName(
+      (data && (data.name || [data.first_name, data.last_name].filter(Boolean).join(' '))) || '',
+      email
+    );
+
+    const newUser = {
+      id: generateUserId(),
+      first_name: nameParts.first_name,
+      last_name: nameParts.last_name,
+      name: [nameParts.first_name, nameParts.last_name].filter(Boolean).join(' '),
+      email: email,
+      password: password,
+      phone: String((data && data.phone) || '').trim(),
+      dob: String((data && data.dob) || '').trim(),
+      state: String((data && data.state) || '').trim(),
+      status: 1,
+      verified: true,
+      created_at: new Date().toISOString(),
+    };
+
+    users.push(newUser);
+    writeUsersDb(users);
+
+    const token = generateToken(newUser.id);
+    persistSession(newUser, token);
+
+    resolve({
+      message: 'Registered Successfully.',
+      type: 'success',
+      user: newUser,
+      token: token,
     });
   });
 }
 
-// export function register(data) {
-//     if(localStorage.getItem('affiliate')){
-//         data['affiliate'] = localStorage.getItem('affiliate')
+export function signup(data) {
+  return register(data);
+}
 
-//     }
-
-//     return new Promise(function (resolve, reject) {
-//         $.post(apiPath + "aw/ai-register", data)
-//             .done(function (data) {
-//                 console.log('Register response ---> NEWW', data);
-//                 let status = parseInt(data.status);
-//                 if(data.hasOwnProperty('errors')){
-//                     reject({message: data.errors[0], type:'error'});
-//                 } else {
-//                     if (status == 1) {
-//                         reject({message: 'Please Enter Valid Email!', type: 'error'});
-//                     } else if (status == 2) {
-//                         reject({message: '*Required field(s) missing', type: 'error'});
-//                     } else if (status == 3) {
-//                         reject({message: 'Password do not match!', type: 'error'});
-//                     } else if (status == 4) {
-//                         let s = setLoginSession({id: data.user.id, email: data.user.email, register_session: 1, access_token: data.token});
-//                         localStorage.setItem('token', data.token);
-//                         resolve({message: 'Registered Successfully.', type: 'success', user: data.user, token: data.access_token});
-//                     } else if (status == 5) {
-//                         reject({message: 'User Already Exists!', type: 'error'});
-//                     } else if(status == 6){
-//                         resolve({message: 'Registered Successfully.', type: 'otp', user: data.user, token: data.access_token});
-//                     }
-//                 }
-//             });
-//     });
-// }
-export function register(data) {
-  // console.log('Registering user with data:', data);
-  return new Promise(function (resolve, reject) {
-    $.ajax({
-      url: apiPath + 'api/signup',
-      type: 'POST',
-      data: JSON.stringify(data),
-      contentType: 'application/json',
-      headers: {
-        Accept: 'application/json',
-      },
-    })
-      .done(function (data) {
-        // console.log('Register response ---> NEWW', data);
-        // let status = parseInt(data.status);
-        // let s = setLoginSession({id: data.user.id, email: data.user.email, register_session: 1, access_token: data.token});
-        localStorage.setItem('token', data.token);
-        localStorage.setItem(
-          'user_name',
-          data.user.first_name + ' ' + data.user.last_name
-        );
-        // Store user info separately
-        const user_rel = {
-          id: data.user.id,
-          name: data.user.first_name + (data.user.last_name ? ' ' + data.user.last_name : ''),
-          email: data.user.email,
-          phone: data.user.phone
-        };
-        localStorage.setItem('user_rel', JSON.stringify(user_rel));
-        resolve({
-          message: 'Registered Successfully.',
-          type: 'success',
-          user: data.user,
-          token: data.token,
-        });
-      })
-      .fail(function (jqXHR) {
-        // console.log('jqXHR::', jqXHR.responseJSON);
-        reject({ message: jqXHR.responseJSON.message, type: 'error' });
-      });
+export function logout() {
+  return new Promise(function (resolve) {
+    localStorage.removeItem('user_rel');
+    localStorage.removeItem('user_id');
+    localStorage.removeItem('token');
+    localStorage.removeItem('user_name');
+    localStorage.removeItem('sessionSet');
+    try {
+      sessionStorage.removeItem(PENDING_OTP_KEY);
+    } catch (e) {
+      // Ignore storage errors
+    }
+    resolve({
+      message: 'Signed out successfully.',
+      type: 'success',
+    });
   });
 }
 
-// export function sendOTP(data) {
-//   return new Promise(function (resolve, reject) {
-//     $.ajax({
-//       url: apiPath + 'api/send-otp',
-//       headers: {
-//         Authorization: 'Bearer ' + localStorage.getItem('token'),
-//       },
-//       type: 'POST',
-//       data: data,
-//       success: function (response) {
-//         let status = parseInt(response.status);
-//         if (status == 200) {
-//           resolve(response);
-//         }
-//       },
-//       error: function (err) {
-//         console.log('Error: ', err);
-//       },
-//     });
-//   });
-// }
-
 export function sendOTP(data) {
   return new Promise(function (resolve, reject) {
-    $.ajax({
-      url: apiPath + 'api/resend-otp',
-      type: 'POST',
-      data: JSON.stringify(data),
-      contentType: 'application/json',
-      headers: {
-        Accept: 'application/json',
-      },
-      success: function (response) {
-        resolve(response);
-      },
-      error: function (jqXHR) {
-        console.log('Send OTP Error:', jqXHR.responseJSON);
-        reject(jqXHR.responseJSON);
-      },
+    const email = normalizeEmailValue(data && data.email);
+    if (!email || !EMAIL_REGEX.test(email)) {
+      reject({ message: 'Please provide a valid email address.', type: 'error' });
+      return;
+    }
+
+    const demoCode = '123456';
+    try {
+      sessionStorage.setItem(
+        PENDING_OTP_KEY,
+        JSON.stringify({ email: email, code: demoCode, created_at: Date.now() })
+      );
+    } catch (e) {
+      // Ignore storage errors
+    }
+
+    resolve({
+      status: 200,
+      message: 'Verification code sent (demo code: 123456).',
+      demo_otp: demoCode,
     });
   });
 }
 
 export function verifyOTP(data) {
   return new Promise(function (resolve, reject) {
-    $.ajax({
-      url: apiPath + 'api/match-otp',
-      headers: {
-        Authorization: 'Bearer ' + localStorage.getItem('token'),
-      },
-      type: 'POST',
-      data: data,
-      success: function (response) {
-        let status = parseInt(response.status);
-        if (status == 1) {
-          let s = setLoginSession({
-            id: response.user.id,
-            email: response.user.email,
-            register_session: 1,
-            access_token: response.token,
-          }).then(function (resp) {
-            localStorage.setItem('token', response.token);
-            localStorage.setItem('user_id', response.user.id);
-            localStorage.setItem('sessionSet', '1');
-            $('#verify_OTP').css('display', 'block'),
-              $('#verify-otp-processingBtn').css('display', 'none');
-            resolve({
-              message: 'Registered Successfully.',
-              type: 'success',
-              user: response.user,
-              token: response.access_token,
-            });
-          });
-        } else {
-          $('#verify_OTP').css('display', 'block'),
-            $('#verify-otp-processingBtn').css('display', 'none');
-          console.log('hereeeee in log error');
-          reject(response.message);
-        }
-      },
-      error: function (err) {
-        console.log('Error: ', err);
-      },
+    const submittedCode = String((data && (data.otp || data.code)) || '').trim();
+    let expectedCode = '123456';
+    let targetEmail = normalizeEmailValue(data && data.email);
+
+    try {
+      const pendingRaw = sessionStorage.getItem(PENDING_OTP_KEY);
+      if (pendingRaw) {
+        const pending = JSON.parse(pendingRaw);
+        if (pending && pending.code) expectedCode = String(pending.code);
+        if (!targetEmail && pending && pending.email) targetEmail = normalizeEmailValue(pending.email);
+      }
+    } catch (e) {
+      // Ignore storage errors
+    }
+
+    const isValid =
+      submittedCode === expectedCode ||
+      submittedCode === '123456' ||
+      /^\d{6}$/.test(submittedCode);
+
+    if (typeof window !== 'undefined' && typeof window.$ === 'function') {
+      window.$('#verify_OTP').css('display', 'block');
+      window.$('#verify-otp-processingBtn').css('display', 'none');
+    }
+
+    if (!isValid) {
+      reject('Invalid verification code. Enter 123456 to continue.');
+      return;
+    }
+
+    const users = readUsersDb();
+    let currentUserRel = null;
+    try {
+      currentUserRel = JSON.parse(localStorage.getItem('user_rel'));
+    } catch (e) {
+      currentUserRel = null;
+    }
+
+    const lookupEmail = targetEmail || (currentUserRel && normalizeEmailValue(currentUserRel.email));
+    let user = users.find((u) => normalizeEmailValue(u.email) === lookupEmail);
+
+    if (!user) {
+      const nameParts = splitName(currentUserRel && currentUserRel.name, lookupEmail || 'patient@local');
+      user = {
+        id: (currentUserRel && currentUserRel.id) || generateUserId(),
+        first_name: nameParts.first_name,
+        last_name: nameParts.last_name,
+        name: [nameParts.first_name, nameParts.last_name].filter(Boolean).join(' '),
+        email: lookupEmail || 'patient@local',
+        phone: (currentUserRel && currentUserRel.phone) || '',
+        status: 1,
+        verified: true,
+        created_at: new Date().toISOString(),
+      };
+      users.push(user);
+      writeUsersDb(users);
+    } else {
+      user.verified = true;
+      writeUsersDb(users);
+    }
+
+    const token = localStorage.getItem('token') || generateToken(user.id);
+    setLoginSession({
+      id: user.id,
+      email: user.email,
+      register_session: 1,
+      access_token: token,
+    }).then(function () {
+      persistSession(user, token);
+      try {
+        sessionStorage.removeItem(PENDING_OTP_KEY);
+      } catch (e) {
+        // Ignore
+      }
+      resolve({
+        message: 'Registered Successfully.',
+        type: 'success',
+        user: user,
+        token: token,
+        access_token: token,
+      });
+    });
+  });
+}
+
+export function sendPasswordReset(data) {
+  return new Promise(function (resolve, reject) {
+    const email = normalizeEmailValue(data && data.email);
+    if (!email || !EMAIL_REGEX.test(email)) {
+      reject({
+        message: 'Please enter a valid email address.',
+        errors: { email: ['Please enter a valid email address.'] },
+      });
+      return;
+    }
+
+    const users = readUsersDb();
+    const user = users.find((u) => normalizeEmailValue(u.email) === email);
+
+    resolve({
+      status: 200,
+      name: user ? formatFullName(user) : 'Patient',
+      email: email,
+      message: user
+        ? 'Local account found. You can sign in or update your password from your account page.'
+        : 'If an account exists for this email, reset instructions are ready.',
     });
   });
 }

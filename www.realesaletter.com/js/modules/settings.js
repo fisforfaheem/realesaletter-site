@@ -1,20 +1,30 @@
-let settings = {
-    "basePath"                       : basePath,
-    "apiPath"                        : apiPath,
-    "BASE_PATH_LIVE"                 : basePath,
-    "BASE_PATH_LOCAL"                : "https://localhost/revamp-mpw",
-    "siteName"                       : sitename,
-    "siteLink"                       : siteLink
+const resolvedBasePath =
+  typeof window !== 'undefined' && window.location
+    ? window.location.origin + window.location.pathname.replace(/[^/]*$/, '')
+    : './';
+
+const resolvedSiteLink =
+  typeof window !== 'undefined' && window.location
+    ? window.location.host
+    : '';
+
+const settings = {
+  basePath: resolvedBasePath,
+  apiPath: '',
+  BASE_PATH_LIVE: resolvedBasePath,
+  BASE_PATH_LOCAL: resolvedBasePath,
+  siteName: 'RealESALetter',
+  siteLink: resolvedSiteLink,
 };
 
 export function getAllSettings() {
-    return settings;
+  return settings;
 }
 
-export function getBasePath(){
-    return settings.basePath;
+export function getBasePath() {
+  return settings.basePath;
 }
 
-export function getApiPath(){
-    return settings.apiPath;
+export function getApiPath() {
+  return settings.apiPath;
 }

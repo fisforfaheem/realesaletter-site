@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources, Guides &amp; Policies | RealESALetter.com</title>
+  <meta name="description" content="Official RealESALetter.com company information, editorial standards, ESA guides, airline policies, sample letters, contact support, and legal/HIPAA policies.">
+  <link rel="icon" type="image/x-icon" sizes="any" href="favicon_v%3D7.ico">
+  <link rel="icon" type="image/svg+xml" href="images/favicon_v=7.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.min_v%3D1789711723.css?v=20261231">
+  <link rel="stylesheet" href="css/pages.css?v=20261231">
+  <style>
+    :root {
+      --pine: #133A2E;
+      --pine-deep: #0E2B22;
+      --clay: #C85A32;
+      --clay-hover: #AD4924;
+      --clay-text: #9A3D1B;
+      --alabaster: #FAF8F4;
+      --sage: #EDF3F0;
+      --emerald: #1D7A4E;
+      --emerald-text: #135E3A;
+      --ink: #1C2723;
+      --muted: #4A5A54;
+      --border: #DCE5E0;
+    }
+    body {
+      margin: 0; background: var(--alabaster); color: var(--ink);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: 'Newsreader', Georgia, serif; color: var(--pine); line-height: 1.22; }
+    a { color: inherit; }
+
+    .pg-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 248, 244, 0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .pg-nav__inner {
+      max-width: 1160px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .pg-nav__brand img { height: 32px; width: auto; display: block; }
+    .pg-nav__links { display: flex; align-items: center; gap: 22px; list-style: none; margin: 0; padding: 0; }
+    .pg-nav__links a { text-decoration: none; font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+    .pg-nav__links a:hover, .pg-nav__links a[aria-current="page"] { color: var(--clay-text); }
+    .pg-nav__toggle {
+      display: none; background: transparent; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; color: var(--pine); cursor: pointer;
+    }
+
+    .pg-hero {
+      background: linear-gradient(180deg, var(--sage) 0%, var(--alabaster) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 24px 44px; text-align: center;
+    }
+    .pg-hero h1 { font-size: clamp(2rem, 4vw, 2.85rem); margin: 14px 0; }
+    .pg-hero p { max-width: 680px; margin: 0 auto; color: var(--muted); font-size: 1.06rem; }
+
+    .pg-wrap { max-width: 1160px; margin: 0 auto; padding: 44px 24px; }
+    .pg-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--border); color: var(--pine); font-size: 0.84rem; font-weight: 700;
+    }
+    .pg-badge-green {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #E2F4EA; color: var(--emerald-text);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+    .pg-badge-amber {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #FCEEE8; color: var(--clay-text);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+    .pg-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      padding: 30px; box-shadow: 0 6px 24px rgba(19, 58, 46, 0.05);
+    }
+    .pg-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: all .15s ease;
+    }
+    .pg-btn--primary { background: var(--clay); color: #fff; }
+    .pg-btn--primary:hover { background: var(--clay-hover); color: #fff; }
+    .pg-btn--outline { background: transparent; border-color: var(--pine); color: var(--pine); }
+    .pg-btn--outline:hover { background: var(--sage); }
+
+    .inf-layout { display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start; }
+    .inf-sidebar {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      position: sticky; top: 82px;
+    }
+    .inf-sidebar h2 { margin: 8px 0 8px; font-size: 0.84rem; font-family: inherit; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .inf-nav-list { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-direction: column; gap: 4px; }
+    .inf-nav-list a {
+      display: block; padding: 7px 11px; border-radius: 8px; text-decoration: none;
+      font-size: 0.92rem; font-weight: 600; color: var(--ink);
+    }
+    .inf-nav-list a:hover { background: var(--sage); color: var(--pine); }
+    .inf-nav-list a.is-active { background: var(--pine); color: #fff; }
+
+    .inf-prose h2 { font-size: 1.5rem; margin: 26px 0 10px; }
+    .inf-prose h2:first-child { margin-top: 0; }
+    .inf-prose p { margin: 0 0 14px; font-size: 1rem; color: var(--ink); }
+    .inf-prose ul { margin: 0 0 18px; padding-left: 20px; }
+    .inf-prose li { margin-bottom: 8px; }
+    .inf-sample-box {
+      background: var(--alabaster); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 24px; font-size: 0.94rem; margin: 18px 0;
+    }
+    .inf-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 18px 0; }
+    .inf-mini { background: var(--sage); padding: 18px; border-radius: 14px; }
+    .inf-mini h3 { margin: 0 0 6px; font-size: 1.08rem; }
+    .inf-mini p { margin: 0; font-size: 0.92rem; color: var(--ink); }
+
+    .pg-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .pg-field label { font-size: 0.88rem; font-weight: 700; color: var(--pine); }
+    .pg-input, .pg-select {
+      width: 100%; box-sizing: border-box; padding: 11px 14px;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      font-family: inherit; font-size: 0.96rem; color: var(--ink); background: var(--alabaster);
+    }
+    .pg-input:focus, .pg-select:focus { outline: none; border-color: var(--pine); background: #fff; }
+
+    .inf-cta {
+      margin-top: 28px; padding: 24px; border-radius: 16px;
+      background: var(--pine); color: #FAF8F4;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .inf-cta h3 { color: #FAF8F4; margin: 0 0 4px; font-size: 1.3rem; }
+    .inf-cta p { margin: 0; color: rgba(250,248,244,0.88); font-size: 0.94rem; }
+
+    .pg-footer {
+      background: var(--pine); color: rgba(250, 248, 244, 0.9);
+      padding: 56px 24px 32px; margin-top: 64px;
+    }
+    .pg-footer__inner {
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px;
+    }
+    .pg-footer h4 { color: #fff; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 14px; }
+    .pg-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+    .pg-footer a { text-decoration: none; color: rgba(250, 248, 244, 0.85); font-size: 0.92rem; }
+    .pg-footer a:hover { color: #fff; }
+    .pg-footer__bottom {
+      max-width: 1160px; margin: 36px auto 0; padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 0.86rem; color: rgba(250, 248, 244, 0.85);
+    }
+
+    @media (max-width: 920px) {
+      .inf-layout { grid-template-columns: 1fr; }
+      .inf-sidebar { position: static; }
+      .pg-footer__inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 760px) {
+      .pg-nav__links, .pg-nav__actions { display: none; }
+      .pg-nav.is-open .pg-nav__links {
+        display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 100%;
+        background: var(--alabaster); padding: 16px 24px 24px; border-bottom: 1px solid var(--border); gap: 14px;
+      }
+      .pg-nav__toggle { display: inline-flex; }
+      .inf-grid-2, .pg-footer__inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="pg-nav" id="siteNav">
+    <div class="pg-nav__inner">
+      <a class="pg-nav__brand" href="./" aria-label="RealESALetter.com Home">
+        <img src="images/real-esa-letter-logo.svg" alt="RealESALetter.com">
+      </a>
+      <ul class="pg-nav__links">
+        <li><a href="qualify.html">Qualify Now</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="clinicians.html">Clinicians</a></li>
+        <li><a href="verify.html">Verify Letter</a></li>
+        <li><a href="states.html">State Laws</a></li>
+        <li><a href="account.html">My Account</a></li>
+      </ul>
+      <div class="pg-nav__actions">
+        <a class="pg-btn pg-btn--primary" href="qualify.html" style="padding: 9px 16px; font-size: 0.9rem;">See If I Qualify</a>
+      </div>
+      <button class="pg-nav__toggle" type="button" aria-label="Toggle menu" onclick="document.getElementById('siteNav').classList.toggle('is-open')">☰</button>
+    </div>
+  </header>
+
+  <section class="pg-hero">
+    <span class="pg-pill" id="infoCategory">RealESALetter.com Resource Hub</span>
+    <h1 id="infoTitle">Clinical Information &amp; Resources</h1>
+    <p id="infoSubtitle">Evidence-based ESA housing guides, clinical standards, client policies, and support resources — all verified by licensed mental health professionals.</p>
+  </section>
+
+  <main class="pg-wrap">
+    <div class="inf-layout">
+      <aside class="inf-sidebar" aria-label="Resource navigation">
+        <h2>Company</h2>
+        <ul class="inf-nav-list">
+          <li><a href="info.html?page=about-us" data-slug="about-us">About Us</a></li>
+          <li><a href="info.html?page=why-us" data-slug="why-us">Why Choose Us</a></li>
+          <li><a href="info.html?page=editorial-team" data-slug="editorial-team">Editorial Team</a></li>
+          <li><a href="info.html?page=reviews" data-slug="reviews">Client Reviews</a></li>
+          <li><a href="info.html?page=contact" data-slug="contact">Contact Support</a></li>
+        </ul>
+        <h2>Guides &amp; Resources</h2>
+        <ul class="inf-nav-list">
+          <li><a href="info.html?page=blog" data-slug="blog">ESA Blog &amp; Guides</a></li>
+          <li><a href="info.html?page=esa-news" data-slug="esa-news">ESA Law News</a></li>
+          <li><a href="info.html?page=sample-letters" data-slug="sample-letters">Sample ESA Letters</a></li>
+          <li><a href="info.html?page=airlines-policies" data-slug="airlines-policies">Airline Policies</a></li>
+        </ul>
+        <h2>Legal &amp; Compliance</h2>
+        <ul class="inf-nav-list">
+          <li><a href="info.html?page=privacy" data-slug="privacy">Privacy Policy</a></li>
+          <li><a href="info.html?page=terms" data-slug="terms">Terms of Service</a></li>
+          <li><a href="info.html?page=refund-policy" data-slug="refund-policy">Refund Policy</a></li>
+          <li><a href="info.html?page=hipaa" data-slug="hipaa">HIPAA Notice</a></li>
+        </ul>
+      </aside>
+
+      <article class="pg-card inf-prose">
+        <div id="infoBody"></div>
+        <div class="inf-cta">
+          <div>
+            <h3>Ready to Check Your Eligibility?</h3>
+            <p>Complete our confidential 3-minute intake and connect with a licensed clinician in your state.</p>
+          </div>
+          <a class="pg-btn pg-btn--primary" href="qualify.html">See If I Qualify →</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="pg-footer">
+    <div class="pg-footer__inner">
+      <div>
+        <img src="images/real-esa-letter-logo.svg" alt="RealESALetter.com" style="height:30px; filter:brightness(0) invert(1); margin-bottom:14px;">
+        <p style="font-size:0.9rem; margin:0; max-width:290px;">Connecting individuals nationwide with state-licensed mental health professionals for compliant ESA &amp; PSD evaluations.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="qualify.html?service=esa">ESA Housing Letter</a></li>
+          <li><a href="qualify.html?service=psd">Psychiatric Service Dog</a></li>
+          <li><a href="qualify.html?service=bundle">ESA + PSD Bundle</a></li>
+          <li><a href="qualify.html?service=renewal">Annual Renewal</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="states.html">50-State ESA Laws</a></li>
+          <li><a href="clinicians.html">Licensed Clinicians</a></li>
+          <li><a href="verify.html">Landlord Verification</a></li>
+          <li><a href="info.html?page=sample-letters">Sample ESA Letters</a></li>
+          <li><a href="info.html?page=airlines-policies">Airline Policies</a></li>
+          <li><a href="info.html?page=blog">ESA Blog &amp; Guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company &amp; Legal</h4>
+        <ul>
+          <li><a href="info.html?page=about-us">About Us</a></li>
+          <li><a href="info.html?page=editorial-team">Editorial Team</a></li>
+          <li><a href="info.html?page=reviews">Client Reviews</a></li>
+          <li><a href="info.html?page=contact">Contact Support</a></li>
+          <li><a href="info.html?page=privacy">Privacy Policy</a></li>
+          <li><a href="info.html?page=terms">Terms of Service</a></li>
+          <li><a href="info.html?page=refund-policy">Refund Policy</a></li>
+          <li><a href="info.html?page=hipaa">HIPAA Notice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pg-footer__bottom">
+      <span>© 2026 RealESALetter.com. All rights reserved.</span>
+      <span>HIPAA-Compliant Telehealth Network · All 50 States + DC</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PAGES = {
+        'about-us': {
+          cat: 'Company',
+          title: 'About RealESALetter.com',
+          sub: 'Built to make legitimate, state-licensed Emotional Support Animal and Psychiatric Service Dog evaluations accessible, ethical, and HUD-compliant.',
+          body:
+            '<h2>Our Clinical Mission</h2>' +
+            '<p>RealESALetter.com connects individuals experiencing anxiety, depression, PTSD, and other qualifying mental health conditions with independent, state-licensed mental health professionals (LMHPs) across all 50 states and Washington, DC.</p>' +
+            '<p>Too many renters encounter questionable instant-certificate websites that landlords rightfully reject. We built our telehealth network around strict adherence to HUD FHEO-2020-01 guidelines, state licensing board rules, and HIPAA privacy standards.</p>' +
+            '<div class="inf-grid-2">' +
+              '<div class="inf-mini"><h3>100% State-Licensed LMHPs</h3><p>Every evaluation is reviewed by an LCSW, LMFT, LMHC, or licensed psychologist actively credentialed in your state.</p></div>' +
+              '<div class="inf-mini"><h3>Built for Landlord Acceptance</h3><p>Letters include verifiable license numbers, issue dates, clinician letterhead, and access to our <a href="verify.html" style="color:var(--clay-text); font-weight:700;">Verification Portal</a>.</p></div>' +
+            '</div>'
+        },
+        'why-us': {
+          cat: 'Company',
+          title: 'Why Choose RealESALetter.com',
+          sub: 'How our clinical network protects tenants from fake registries and ensures smooth landlord approval.',
+          body:
+            '<h2>What Sets Our Evaluations Apart</h2>' +
+            '<ul>' +
+              '<li><strong>Real Clinical Review — Never Automated Certificates:</strong> Every assessment is individually evaluated by a licensed clinician.</li>' +
+              '<li><strong>Full 30-Day State Compliance:</strong> Residents of Arkansas, California, Iowa, Louisiana, and Montana receive compliant 30-day client-provider care included at no extra charge.</li>' +
+              '<li><strong>Transparent Flat-Rate Pricing:</strong> One-time fee with zero hidden subscriptions — view all plans on our <a href="pricing.html" style="color:var(--clay-text); font-weight:700;">Pricing page</a>.</li>' +
+              '<li><strong>100% Money-Back Guarantee:</strong> If your clinician determines you do not qualify, your evaluation fee is refunded in full.</li>' +
+            '</ul>'
+        },
+        'editorial-team': {
+          cat: 'Clinical Standards',
+          title: 'Editorial &amp; Clinical Review Team',
+          sub: 'Every housing law guide, state summary, and mental health article is reviewed for clinical and statutory accuracy.',
+          body:
+            '<h2>Our Editorial Integrity Standards</h2>' +
+            '<p>Housing accommodation rules and state telehealth statutes evolve regularly. Our editorial team collaborates directly with licensed clinicians from our <a href="clinicians.html" style="color:var(--clay-text); font-weight:700;">Clinical Network</a> to keep every guide accurate and plain-spoken.</p>' +
+            '<div class="inf-grid-2">' +
+              '<div class="inf-mini"><h3>Clinical Accuracy</h3><p>Mental health terminology and evaluation workflows are reviewed by practicing LCSWs, LMFTs, and PsyDs.</p></div>' +
+              '<div class="inf-mini"><h3>Statutory Tracking</h3><p>We monitor HUD Fair Housing guidance, DOT ACAA service animal rules, and state 30-day ESA legislation.</p></div>' +
+            '</div>'
+        },
+        'contact': {
+          cat: 'Support',
+          title: 'Contact Clinical &amp; Client Support',
+          sub: 'Questions about your assessment, landlord forms, or letter verification? Send us a message directly below.',
+          body:
+            '<h2>Send a Support Message</h2>' +
+            '<p>Our client care and landlord compliance team responds within 1 business day (Monday–Saturday, 8:00 AM – 8:00 PM EST).</p>' +
+            '<form id="contactForm" style="margin-top:16px;">' +
+              '<div class="inf-grid-2" style="margin-bottom:0;">' +
+                '<div class="pg-field"><label for="cName">Full Name</label><input id="cName" class="pg-input" type="text" required placeholder="Alex Rivera"></div>' +
+                '<div class="pg-field"><label for="cEmail">Email Address</label><input id="cEmail" class="pg-input" type="email" required placeholder="alex@example.com"></div>' +
+              '</div>' +
+              '<div class="pg-field"><label for="cTopic">Topic</label>' +
+                '<select id="cTopic" class="pg-select">' +
+                  '<option>General Eligibility Question</option>' +
+                  '<option>Landlord Form / Verification Help</option>' +
+                  '<option>Existing Assessment or Renewal</option>' +
+                  '<option>Billing &amp; Refund Support</option>' +
+                '</select>' +
+              '</div>' +
+              '<div class="pg-field"><label for="cMsg">How can we help?</label><textarea id="cMsg" class="pg-input" rows="4" required placeholder="Share your question or verification ID..."></textarea></div>' +
+              '<button type="submit" class="pg-btn pg-btn--primary">Send Message</button>' +
+            '</form>' +
+            '<div id="contactConfirm" style="display:none; margin-top:16px; padding:16px 18px; border-radius:12px; background:#E2F4EA; color:#135E3A; font-weight:600;"></div>'
+        },
+        'reviews': {
+          cat: 'Client Stories',
+          title: 'Verified Client Reviews',
+          sub: 'Hear from renters and families who secured compliant ESA and PSD letters through our licensed network.',
+          body:
+            '<h2>Trusted by Renters Nationwide</h2>' +
+            '<div class="inf-grid-2">' +
+              '<div class="inf-mini"><span class="pg-badge-green">★★★★★ · California</span><h3 style="margin-top:8px;">Jennifer H.</h3><p>"My apartment complex used PetScreening and required a California-licensed therapist. RealESALetter walked me through the AB 468 steps and my dog was approved with zero pet rent."</p></div>' +
+              '<div class="inf-mini"><span class="pg-badge-green">★★★★★ · Texas</span><h3 style="margin-top:8px;">Sandra M.</h3><p>"Fast, compassionate, and completely legit. My landlord verified the letter online in two minutes and waived the $400 pet deposit immediately."</p></div>' +
+              '<div class="inf-mini"><span class="pg-badge-green">★★★★★ · Florida</span><h3 style="margin-top:8px;">Rena K.</h3><p>"Stephanie was warm and thorough during my consultation. Having a real clinician letterhead with her Florida license number made moving stress-free."</p></div>' +
+              '<div class="inf-mini"><span class="pg-badge-green">★★★★★ · New York</span><h3 style="margin-top:8px;">Marcus D.</h3><p>"I got the ESA + PSD Bundle and received clear guidance on both my lease accommodation and airline DOT documentation. Worth every penny."</p></div>' +
+            '</div>'
+        },
+        'blog': {
+          cat: 'Guides & Articles',
+          title: 'ESA Blog &amp; Housing Guides',
+          sub: 'Clear, practical guides on Fair Housing Act rights, Psychiatric Service Dogs, and landlord documentation.',
+          body:
+            '<h2>Featured Clinical &amp; Legal Guides</h2>' +
+            '<div class="inf-grid-2">' +
+              '<div class="inf-mini"><h3><a href="info.html?page=what-is-an-emotional-support-animal-letter" style="text-decoration:none;">What Is an Emotional Support Animal Letter?</a></h3><p>Everything landlords look for on a valid FHA housing letter, and how to avoid fake registries.</p></div>' +
+              '<div class="inf-mini"><h3><a href="info.html?page=what-is-an-emotional-support-animal" style="text-decoration:none;">What Qualifies as an Emotional Support Animal?</a></h3><p>How ESAs differ from pets and service dogs under federal housing and disability law.</p></div>' +
+              '<div class="inf-mini"><h3><a href="info.html?page=psychiatric-service-dog-letter" style="text-decoration:none;">Psychiatric Service Dog (PSD) Letter Guide</a></h3><p>Understand task-training requirements, ADA public access, and DOT airline cabin travel.</p></div>' +
+              '<div class="inf-mini"><h3><a href="info.html?page=esa-letter-rejected" style="text-decoration:none;">What to Do If Your ESA Letter Is Rejected</a></h3><p>Step-by-step checklist for responding to unlawful landlord denials and HUD complaints.</p></div>' +
+              '<div class="inf-mini"><h3><a href="info.html?page=hud-esa-enforcement-guide" style="text-decoration:none;">HUD FHEO-2020-01 Enforcement Guide</a></h3><p>A plain-English breakdown of federal HUD guidance on reasonable accommodation requests.</p></div>' +
+              '<div class="inf-mini"><h3><a href="states.html" style="text-decoration:none;">50-State ESA Laws Directory</a></h3><p>Check your state’s specific rules, including 30-day client-provider relationship states.</p></div>' +
+            '</div>'
+        },
+        'esa-news': {
+          cat: 'Policy Updates',
+          title: 'ESA &amp; Fair Housing Law News (2026)',
+          sub: 'Key updates affecting tenants, landlords, and telehealth ESA evaluations across the United States.',
+          body:
+            '<h2>Key 2026 Compliance Highlights</h2>' +
+            '<ul>' +
+              '<li><strong>30-Day Relationship Enforcement:</strong> Arkansas, California, Iowa, Louisiana, and Montana actively enforce 30-day client-provider relationship statutes. Instant-approval sites that skip this step produce invalid letters.</li>' +
+              '<li><strong>PetScreening &amp; Property Portals:</strong> More national property managers now verify clinician license numbers directly. RealESALetter.com supports direct verification via <a href="verify.html" style="color:var(--clay-text); font-weight:700;">verify.html</a>.</li>' +
+              '<li><strong>Air Travel Rules Remain PSD-Only:</strong> Under U.S. DOT Air Carrier Access Act rules, only trained Service Dogs (including Psychiatric Service Dogs) fly in-cabin free of pet fees.</li>' +
+            '</ul>'
+        },
+        'airlines-policies': {
+          cat: 'Travel Guide',
+          title: 'Airline Policies for ESAs &amp; Psychiatric Service Dogs',
+          sub: 'Current U.S. Department of Transportation (DOT) rules for flying with a Psychiatric Service Dog vs. an Emotional Support Animal.',
+          body:
+            '<h2>ESA vs. PSD on Commercial Flights</h2>' +
+            '<p>Under U.S. DOT Air Carrier Access Act (ACAA) regulations, airlines are no longer required to treat Emotional Support Animals as service animals. ESAs travel under standard airline pet policies (carrier and pet fee required).</p>' +
+            '<p><strong>Task-trained Psychiatric Service Dogs (PSDs)</strong>, however, are legally protected as service animals and fly in the cabin free of charge on Delta, United, American, Southwest, Alaska, and JetBlue when accompanied by a completed DOT Service Animal Air Transportation Form.</p>' +
+            '<p>Need clinical documentation for a PSD? Explore our <a href="pricing.html" style="color:var(--clay-text); font-weight:700;">PSD Letter ($199) or ESA + PSD Bundle ($249)</a>.</p>'
+        },
+        'sample-letters': {
+          cat: 'Documentation',
+          title: 'Sample HUD-Compliant ESA Housing Letter',
+          sub: 'See the exact clinical elements landlords and property managers require under Fair Housing Act guidance.',
+          body:
+            '<h2>What a Valid ESA Letter Contains</h2>' +
+            '<p>A legitimate ESA housing letter must be written on the clinician’s official letterhead and include their active state license number, license type, issue date, and signature — without exposing your private medical diagnosis.</p>' +
+            '<div class="inf-sample-box">' +
+              '<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px;">' +
+                '<strong>[Clinician Official Letterhead — Licensed Mental Health Professional]</strong>' +
+                '<span>Date: October 14, 2026</span>' +
+              '</div>' +
+              '<p><strong>To Whom It May Concern (Housing Provider / Property Management):</strong></p>' +
+              '<p>I am a state-licensed mental health professional currently evaluating and treating <strong>[Client Full Name]</strong>. Based on my clinical assessment, my client has a qualifying mental or emotional disability recognized under the Fair Housing Act (42 U.S.C. § 3601 et seq.) that substantially limits one or more major life activities.</p>' +
+              '<p>In my professional opinion, the presence of an Emotional Support Animal is clinically necessary to alleviate one or more identified symptoms of this condition and afford my client equal opportunity to use and enjoy their dwelling. I respectfully request that you grant a reasonable accommodation waiving no-pet policies, pet deposits, and monthly pet fees.</p>' +
+              '<p style="margin-bottom:0;"><strong>Signed:</strong> [Clinician Signature], LCSW · <strong>License #:</strong> [State Active License #] · <strong>Verification ID:</strong> REL-2026-8492</p>' +
+            '</div>'
+        },
+        'terms': {
+          cat: 'Legal',
+          title: 'Terms of Service',
+          sub: 'Effective January 1, 2026 · Plain-language terms governing your use of RealESALetter.com.',
+          body:
+            '<h2>1. Telehealth Matching Platform</h2>' +
+            '<p>RealESALetter.com operates a HIPAA-compliant telehealth platform connecting adult users (18+) with independent, state-licensed mental health professionals. RealESALetter.com does not guarantee clinical approval; all diagnostic and letter-issuance decisions rest solely with your assigned clinician.</p>' +
+            '<h2>2. Accurate Client Information</h2>' +
+            '<p>You agree to provide truthful, accurate personal and clinical intake information. Misrepresenting symptoms or falsifying verification documents is strictly prohibited.</p>' +
+            '<h2>3. Refunds &amp; Cancellations</h2>' +
+            '<p>If your evaluating clinician determines you do not qualify for an ESA or PSD letter, you receive an automatic 100% refund per our <a href="info.html?page=refund-policy" style="color:var(--clay-text); font-weight:700;">Refund Policy</a>.</p>'
+        },
+        'privacy': {
+          cat: 'Legal',
+          title: 'Privacy Policy',
+          sub: 'Effective January 1, 2026 · How we safeguard your personal and clinical intake data.',
+          body:
+            '<h2>How We Protect Your Data</h2>' +
+            '<p>We collect only the information necessary to match you with a state-licensed clinician, conduct your evaluation, and issue verifiable documentation. All health intake records are encrypted in transit and at rest.</p>' +
+            '<ul>' +
+              '<li>We never sell or rent your personal or health information to third-party marketers.</li>' +
+              '<li>Landlord verification through <a href="verify.html" style="color:var(--clay-text); font-weight:700;">verify.html</a> confirms letter authenticity only and never reveals clinical diagnoses.</li>' +
+              '<li>You may request export or deletion of non-mandated account data at any time via <a href="info.html?page=contact" style="color:var(--clay-text); font-weight:700;">Contact Support</a>.</li>' +
+            '</ul>'
+        },
+        'refund-policy': {
+          cat: 'Legal',
+          title: '100% Money-Back Guarantee &amp; Refund Policy',
+          sub: 'Clear, zero-hassle refund protection for every client.',
+          body:
+            '<h2>When You Receive a 100% Refund</h2>' +
+            '<ul>' +
+              '<li><strong>Clinician Non-Approval:</strong> If your licensed clinician determines an ESA or PSD letter is not clinically appropriate, we issue a full 100% refund to your original payment method within 3–5 business days.</li>' +
+              '<li><strong>Before Evaluation Begins:</strong> Cancel anytime before your clinician reviews your intake for a full refund.</li>' +
+              '<li><strong>Landlord Compliance Support:</strong> If a housing provider requests clarification or verification, our team assists at no extra charge before any refund is needed.</li>' +
+            '</ul>'
+        },
+        'hipaa': {
+          cat: 'Compliance',
+          title: 'HIPAA Notice of Privacy Practices',
+          sub: 'Your federal rights regarding Protected Health Information (PHI).',
+          body:
+            '<h2>Your Rights Under HIPAA</h2>' +
+            '<p>RealESALetter.com and our affiliated licensed mental health professionals follow the Health Insurance Portability and Accountability Act (HIPAA) Privacy and Security Rules to protect your confidential clinical records.</p>' +
+            '<ul>' +
+              '<li><strong>Confidentiality:</strong> Your clinical questionnaire and consultation notes are accessible only to your assigned LMHP and authorized compliance personnel.</li>' +
+              '<li><strong>Minimum Necessary Disclosure:</strong> Housing accommodation letters state only the disability-related need required by HUD, never your private medical history.</li>' +
+              '<li><strong>Right to Access:</strong> You may access your issued letters and receipts anytime in your <a href="account.html" style="color:var(--clay-text); font-weight:700;">Account Portal</a>.</li>' +
+            '</ul>'
+        },
+        'what-is-an-emotional-support-animal-letter': {
+          cat: 'ESA Guide',
+          title: 'What Is an Emotional Support Animal Letter?',
+          sub: 'A complete guide to HUD-compliant ESA letters, Fair Housing Act protections, and how clinical evaluations work.',
+          body:
+            '<h2>Definition of a Valid ESA Letter</h2>' +
+            '<p>An Emotional Support Animal (ESA) letter is an official clinical recommendation written and signed by a licensed mental health professional (LCSW, LMFT, LMHC, or psychologist) licensed in your state. Under the federal Fair Housing Act, it entitles eligible tenants to live with their ESA without pet fees, deposits, or breed restrictions.</p>' +
+            '<h2>How to Get One Legally</h2>' +
+            '<p>Complete an intake assessment, consult with a state-licensed clinician, and receive your signed PDF letter on official letterhead — ready to present to your landlord or property manager.</p>'
+        },
+        'what-is-an-emotional-support-animal': {
+          cat: 'ESA Guide',
+          title: 'What Is an Emotional Support Animal?',
+          sub: 'Understanding how emotional support animals provide therapeutic relief for qualifying mental health conditions.',
+          body:
+            '<h2>Therapeutic Companionship Under Federal Law</h2>' +
+            '<p>An Emotional Support Animal (ESA) is a companion animal — most commonly a dog or cat — whose presence alleviates symptoms of an emotional or mental health disability such as generalized anxiety, depression, PTSD, or panic disorder. Unlike service dogs, ESAs do not require specialized task training, and their legal protections focus on residential housing under the Fair Housing Act.</p>'
+        },
+        'psychiatric-service-dog-letter': {
+          cat: 'PSD Guide',
+          title: 'Psychiatric Service Dog (PSD) Letter Guide',
+          sub: 'Clinical documentation, ADA public access rights, and DOT air travel requirements for task-trained PSDs.',
+          body:
+            '<h2>What Makes a Dog a Psychiatric Service Dog?</h2>' +
+            '<p>A Psychiatric Service Dog (PSD) is individually trained to perform specific disability-mitigating tasks — such as deep pressure therapy during panic attacks, interrupting dissociative episodes, or medication reminders. A PSD letter from a licensed clinician documents your qualifying psychiatric disability to support housing accommodations and airline DOT form preparation.</p>'
+        },
+        'esa-letter-rejected': {
+          cat: 'Tenant Rights',
+          title: 'What to Do If Your ESA Letter Is Rejected',
+          sub: 'Know your Fair Housing Act rights and how to resolve landlord pushback calmly and effectively.',
+          body:
+            '<h2>Common Reasons for Pushback &amp; Next Steps</h2>' +
+            '<p>Under HUD FHEO-2020-01, a housing provider may only deny a valid ESA request if the specific animal poses a direct threat to safety, would cause substantial property damage, or creates an undue financial burden — never simply because of a "no-pets" policy or breed stereotype.</p>' +
+            '<p>Direct your landlord to our <a href="verify.html" style="color:var(--clay-text); font-weight:700;">Verification Portal</a>, request any reasonable-accommodation form in writing, or <a href="info.html?page=contact" style="color:var(--clay-text); font-weight:700;">contact our compliance desk</a> for clinician-backed support.</p>'
+        },
+        'hud-esa-enforcement-guide': {
+          cat: 'Legal Guide',
+          title: 'HUD FHEO-2020-01 Enforcement Guide',
+          sub: 'How the U.S. Department of Housing and Urban Development evaluates reasonable accommodation requests.',
+          body:
+            '<h2>Key Takeaways from HUD Notice FHEO-2020-01</h2>' +
+            '<p>HUD’s landmark guidance clarifies that online "ESA registries" and instant certificates are not reliable documentation, whereas letters from state-licensed healthcare professionals conducting legitimate telehealth evaluations are fully valid under the Fair Housing Act. Landlords should respond to reasonable accommodation requests promptly — generally within 10 days.</p>'
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const rawSlug = (params.get('page') || 'about-us').toLowerCase().trim();
+      const entry = PAGES[rawSlug];
+
+      const catEl = document.getElementById('infoCategory');
+      const titleEl = document.getElementById('infoTitle');
+      const subEl = document.getElementById('infoSubtitle');
+      const bodyEl = document.getElementById('infoBody');
+
+      if (entry) {
+        document.title = entry.title.replace(/&amp;/g, '&') + ' | RealESALetter.com';
+        catEl.textContent = entry.cat;
+        titleEl.innerHTML = entry.title;
+        subEl.textContent = entry.sub;
+        bodyEl.innerHTML = entry.body;
+      } else {
+        const readable = rawSlug.replace(/[-_]+/g, ' ').replace(/\b\w/g, function (m) { return m.toUpperCase(); });
+        document.title = readable + ' | RealESALetter.com';
+        catEl.textContent = 'ESA Resource Guide';
+        titleEl.textContent = readable;
+        subEl.textContent = 'Clinical guidance and Fair Housing Act information from RealESALetter.com.';
+        bodyEl.innerHTML =
+          '<h2>' + readable + '</h2>' +
+          '<p>Every Emotional Support Animal (ESA) and Psychiatric Service Dog (PSD) evaluation at RealESALetter.com is conducted by an active, state-licensed mental health professional in full compliance with federal Fair Housing Act (FHA) and HUD FHEO-2020-01 standards.</p>' +
+          '<p>Explore our <a href="states.html" style="color:var(--clay-text); font-weight:700;">50-State ESA Laws Directory</a>, review <a href="pricing.html" style="color:var(--clay-text); font-weight:700;">transparent pricing</a>, or browse all guides in our <a href="info.html?page=blog" style="color:var(--clay-text); font-weight:700;">ESA Blog</a>.</p>';
+      }
+
+      // Highlight active sidebar link
+      document.querySelectorAll('.inf-nav-list a[data-slug]').forEach(function (a) {
+        if (a.getAttribute('data-slug') === rawSlug) {
+          a.classList.add('is-active');
+        }
+      });
+
+      // Wire up interactive contact form if rendered
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('cName').value.trim() || 'there';
+          const topic = document.getElementById('cTopic').value;
+          const box = document.getElementById('contactConfirm');
+          box.style.display = 'block';
+          box.textContent = 'Thank you, ' + name + '! Your inquiry regarding "' + topic + '" has been received. A clinical support specialist will reply within 1 business day.';
+          contactForm.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
